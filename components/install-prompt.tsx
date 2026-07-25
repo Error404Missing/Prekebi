@@ -53,8 +53,7 @@ export function InstallPrompt() {
    }
 
    const handleDownloadAPK = () => {
-      // GitHub releases link - update this when you upload APK
-      window.open("https://github.com/Error404Missing/PUBG/releases/latest/download/PUBG_Arena_v1.0.apk", "_blank")
+      window.open("/PUBG_Arena_v1.0.apk", "_blank")
       handleDismiss()
    }
 
