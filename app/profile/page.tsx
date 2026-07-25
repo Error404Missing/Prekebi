@@ -76,7 +76,7 @@ export default function ProfilePage() {
       if ((isDefaultName || isDefaultAvatar || isMissingDiscordName) && (discordName || discordAvatar)) {
          const targetUsername = (!isDefaultName && profileData?.username) ? profileData.username : (discordName || "OPERATOR")
          const targetDiscordName = profileData?.discord_username || discordName || ""
-         const targetAvatar = (!isDefaultAvatar && profileData?.avatar_url) ? profileData.avatar_url : (discordAvatar || "https://i.ibb.co/vzD7Z0M/default-avatar-dark.png")
+         const targetAvatar = (!isDefaultAvatar && profileData?.avatar_url && !profileData.avatar_url.includes("ibb.co")) ? profileData.avatar_url : (discordAvatar || "https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena")
 
          const { data: updatedProfile } = await supabase
             .from("profiles")
@@ -292,7 +292,7 @@ export default function ProfilePage() {
             <div
                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
                style={{
-                  backgroundImage: `url(${profile?.banner_url || 'https://i.ibb.co/vYm0C2M/default-banner-dark.jpg'})`,
+                  backgroundImage: `url(${profile?.banner_url && !profile.banner_url.includes("ibb.co") ? profile.banner_url : 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1000'})`,
                }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
@@ -314,7 +314,7 @@ export default function ProfilePage() {
                   <div className="relative group overflow-hidden">
                      <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] glass border-4 border-background overflow-hidden relative z-10 transition-transform hover:scale-105 duration-500">
                         <img
-                           src={isEditing ? (editData.avatar_url || 'https://i.ibb.co/vzD7Z0M/default-avatar-dark.png') : (profile?.avatar_url || 'https://i.ibb.co/vzD7Z0M/default-avatar-dark.png')}
+                           src={isEditing ? (editData.avatar_url && !editData.avatar_url.includes("ibb.co") ? editData.avatar_url : 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena') : (profile?.avatar_url && !profile.avatar_url.includes("ibb.co") ? profile.avatar_url : 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena')}
                            className={`w-full h-full object-cover ${isUploading.type === 'avatar' ? 'opacity-30 blur-sm' : ''}`}
                         />
                         {isEditing && (
@@ -462,7 +462,7 @@ export default function ProfilePage() {
                               <label className="text-[10px] font-black text-white/30 uppercase tracking-widest italic ml-2">Unit_Avatar</label>
                               <div className="relative group aspect-square rounded-[3rem] overflow-hidden border-2 border-dashed border-white/10 hover:border-primary/50 transition-all cursor-pointer">
                                  <img 
-                                    src={editData.avatar_url || 'https://i.ibb.co/vzD7Z0M/default-avatar-dark.png'} 
+                                    src={editData.avatar_url && !editData.avatar_url.includes("ibb.co") ? editData.avatar_url : 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena'} 
                                     className={`w-full h-full object-cover ${isUploading.type === 'avatar' ? 'opacity-30 blur-sm' : ''}`}
                                  />
                                  <label className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20">
@@ -482,7 +482,7 @@ export default function ProfilePage() {
                               <label className="text-[10px] font-black text-white/30 uppercase tracking-widest italic ml-2">Tactical_Banner</label>
                               <div className="relative group aspect-square rounded-[3rem] overflow-hidden border-2 border-dashed border-white/10 hover:border-primary/50 transition-all cursor-pointer">
                                  <img 
-                                    src={editData.banner_url || 'https://i.ibb.co/vYm0C2M/default-banner-dark.jpg'} 
+                                    src={editData.banner_url && !editData.banner_url.includes("ibb.co") ? editData.banner_url : 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1000'} 
                                     className={`w-full h-full object-cover ${isUploading.type === 'banner' ? 'opacity-30 blur-sm' : ''}`}
                                  />
                                  <label className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer z-20">

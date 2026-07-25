@@ -17,7 +17,7 @@ export async function GET(request: Request) {
         if (user) {
           const meta = user.user_metadata || {}
           const discordName = meta.global_name || meta.full_name || meta.name || meta.username || user.email?.split('@')[0] || "User"
-          const discordAvatar = meta.avatar_url || meta.picture || "https://i.ibb.co/vzD7Z0M/default-avatar-dark.png"
+          const discordAvatar = meta.avatar_url || meta.picture || "https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena"
 
           const { data: existingProfile } = await supabase
             .from("profiles")
