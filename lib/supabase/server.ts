@@ -4,7 +4,10 @@ import { cookies } from "next/headers"
 export async function createServerClient() {
   const cookieStore = await cookies()
 
-  return createSupabaseServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  let url = process.env.NEXT_PUBLIC_SUPABASE_URL || ""
+  url = url.replace(/\/rest\/v1\/?$/, "").replace(/\/$/, "")
+
+  return createSupabaseServerClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
     global: {
       fetch: (url, options) => fetch(url, { ...options, cache: 'no-store' }),
     },
