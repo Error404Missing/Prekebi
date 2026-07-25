@@ -22,10 +22,19 @@ export const viewport = {
 export const metadata: Metadata = {
   title: "ARENA | Cyber-Luxury Scrims",
   description: "ელიტარული PUBG ტურნირები და სკრიმები. შექმენი შენი გუნდი და გახდი ჩემპიონი.",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "PUBG Arena",
+  },
   icons: {
     icon: "/favicon.png",
-    apple: "/favicon.png",
+    apple: "/icon-512.png",
     shortcut: "/favicon.png",
+  },
+  other: {
+    "mobile-web-app-capable": "yes",
   },
 }
 
@@ -63,6 +72,13 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="ka" className="dark">
+      <head>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="PUBG Arena" />
+        <link rel="apple-touch-icon" href="/icon-512.png" />
+        <meta name="theme-color" content="#020617" />
+      </head>
       <body className={`font-sans antialiased bg-background min-h-screen relative overflow-x-hidden`}>
         <div className="fixed inset-0 bg-mesh -z-20 opacity-50" />
         <UserActivity />
@@ -77,6 +93,17 @@ export default async function RootLayout({
         <SupportChat />
         <Analytics />
         <Toaster position="top-right" theme="dark" richColors />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function() {
+                  navigator.serviceWorker.register('/sw.js');
+                });
+              }
+            `,
+          }}
+        />
       </body>
     </html>
   )
