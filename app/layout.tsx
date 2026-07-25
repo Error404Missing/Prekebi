@@ -7,6 +7,7 @@ import { Navigation } from "@/components/navigation"
 import { SupportChat } from "@/components/support-chat"
 import { UserActivity } from "@/components/user-activity"
 import { BannedScreen } from "@/components/banned-screen"
+import { InstallPrompt } from "@/components/install-prompt"
 import { createClient } from "@/lib/supabase/server"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -91,6 +92,7 @@ export default async function RootLayout({
           </Suspense>
         </main>
         <SupportChat />
+        <InstallPrompt />
         <Analytics />
         <Toaster position="top-right" theme="dark" richColors />
         <script
