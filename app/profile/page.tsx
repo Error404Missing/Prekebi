@@ -58,11 +58,44 @@ export default function ProfilePage() {
       }
 
       // Fetch Profile
-      const { data: profileData, error: profileError } = await supabase
+      let { data: profileData } = await supabase
          .from("profiles")
          .select("*")
          .eq("id", user.id)
          .maybeSingle()
+
+      // Auto-sync Discord profile data (username & avatar) if missing or default
+      const meta = user.user_metadata || {}
+      const discordName = meta.global_name || meta.full_name || meta.name || meta.username || user.email?.split('@')[0]
+      const discordAvatar = meta.avatar_url || meta.picture
+
+      const needsSync = !profileData || 
+                        !profileData.avatar_url || 
+                        profileData.username === "OPERATOR" || 
+                        !profileData.discord_username
+
+      if (needsSync && (discordName || discordAvatar)) {
+         const targetUsername = (profileData?.username && profileData.username !== "OPERATOR") ? profileData.username : (discordName || "OPERATOR")
+         const targetDiscordName = profileData?.discord_username || discordName || ""
+         const targetAvatar = profileData?.avatar_url || discordAvatar || "https://i.ibb.co/vzD7Z0M/default-avatar-dark.png"
+
+         const { data: updatedProfile } = await supabase
+            .from("profiles")
+            .upsert({
+               id: user.id,
+               email: user.email || "",
+               username: targetUsername,
+               discord_username: targetDiscordName,
+               avatar_url: targetAvatar,
+               updated_at: new Date().toISOString()
+            })
+            .select("*")
+            .single()
+
+         if (updatedProfile) {
+            profileData = updatedProfile
+         }
+      }
 
       if (profileData) {
          setProfile(profileData)
