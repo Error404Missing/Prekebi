@@ -66,18 +66,17 @@ export default function ProfilePage() {
 
       // Auto-sync Discord profile data (username & avatar) if missing or default
       const meta = user.user_metadata || {}
-      const discordName = meta.global_name || meta.full_name || meta.name || meta.username || user.email?.split('@')[0]
+      const discordName = meta.global_name || meta.full_name || meta.name || meta.username
       const discordAvatar = meta.avatar_url || meta.picture
 
-      const needsSync = !profileData || 
-                        !profileData.avatar_url || 
-                        profileData.username === "OPERATOR" || 
-                        !profileData.discord_username
+      const isDefaultName = !profileData?.username || profileData.username === "OPERATOR" || profileData.username === "ოპერატორი"
+      const isDefaultAvatar = !profileData?.avatar_url || profileData.avatar_url.includes("default-avatar-dark.png")
+      const isMissingDiscordName = !profileData?.discord_username
 
-      if (needsSync && (discordName || discordAvatar)) {
-         const targetUsername = (profileData?.username && profileData.username !== "OPERATOR") ? profileData.username : (discordName || "OPERATOR")
+      if ((isDefaultName || isDefaultAvatar || isMissingDiscordName) && (discordName || discordAvatar)) {
+         const targetUsername = (!isDefaultName && profileData?.username) ? profileData.username : (discordName || "OPERATOR")
          const targetDiscordName = profileData?.discord_username || discordName || ""
-         const targetAvatar = profileData?.avatar_url || discordAvatar || "https://i.ibb.co/vzD7Z0M/default-avatar-dark.png"
+         const targetAvatar = (!isDefaultAvatar && profileData?.avatar_url) ? profileData.avatar_url : (discordAvatar || "https://i.ibb.co/vzD7Z0M/default-avatar-dark.png")
 
          const { data: updatedProfile } = await supabase
             .from("profiles")
@@ -177,6 +176,27 @@ export default function ProfilePage() {
          setToast({ message: "მონაცემები წარმატებით განახლდა", type: 'success' })
          await fetchUserData()
          setIsEditing(false)
+      }
+   }
+
+   const handleSyncDiscord = async () => {
+      const { data: { user: authUser } } = await supabase.auth.getUser()
+      if (!authUser) return
+
+      const meta = authUser.user_metadata || {}
+      const dName = meta.global_name || meta.full_name || meta.name || meta.username
+      const dAvatar = meta.avatar_url || meta.picture
+
+      if (dName || dAvatar) {
+         setEditData(prev => ({
+            ...prev,
+            username: dName || prev.username,
+            discord_username: dName || prev.discord_username,
+            avatar_url: dAvatar || prev.avatar_url
+         }))
+         setToast({ message: "Discord-ის მონაცემები ჩაიტვირთა, შესანახად დააჭირეთ 'შენახვას'", type: 'success' })
+      } else {
+         setToast({ message: "Discord-ის მონაცემები ვერ მოიძებნა", type: 'error' })
       }
    }
 
@@ -423,7 +443,17 @@ export default function ProfilePage() {
                               <h2 className="text-3xl font-black text-white italic uppercase tracking-tighter">პროფილის რედაქტირება</h2>
                               <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.4em] italic mt-2">Edit_Unit_Profile_Data</p>
                            </div>
-                           <Badge variant="gold" className="px-4 py-1.5 font-black text-[10px] tracking-widest uppercase italic">Secure_Link</Badge>
+                            <div className="flex items-center gap-3">
+                               <Button
+                                  type="button"
+                                  onClick={handleSyncDiscord}
+                                  variant="outline"
+                                  className="h-10 px-4 text-[10px] font-black uppercase tracking-widest bg-[#5865F2]/10 border-[#5865F2]/30 text-[#5865F2] hover:bg-[#5865F2]/20 rounded-xl"
+                               >
+                                  Discord სინქრონიზაცია
+                               </Button>
+                               <Badge variant="gold" className="px-4 py-1.5 font-black text-[10px] tracking-widest uppercase italic">Secure_Link</Badge>
+                            </div>
                         </div>
 
                         {/* Direct Media Upload Area */}
