@@ -206,10 +206,21 @@ ALTER TABLE public.user_vip_status ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.scrim_requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.global_messages ENABLE ROW LEVEL SECURITY;
 
+-- Helper function to prevent infinite RLS recursion
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT COALESCE(is_admin, false) OR role = 'admin' FROM public.profiles WHERE id = auth.uid();
+$$;
+
 -- Profiles
 CREATE POLICY "Public profiles are viewable by everyone" ON public.profiles FOR SELECT USING (true);
 CREATE POLICY "Users can update own profile" ON public.profiles FOR UPDATE USING (auth.uid() = id);
-CREATE POLICY "Admins can manage profiles" ON public.profiles FOR ALL USING (EXISTS (SELECT 1 FROM public.profiles WHERE id = auth.uid() AND (is_admin = true OR role = 'admin')));
+CREATE POLICY "Users can insert own profile" ON public.profiles FOR INSERT WITH CHECK (auth.uid() = id OR public.is_admin());
+CREATE POLICY "Admins can manage profiles" ON public.profiles FOR ALL USING (public.is_admin());
 
 -- Teams
 CREATE POLICY "Anyone can view teams" ON public.teams FOR SELECT USING (true);
