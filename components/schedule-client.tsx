@@ -9,6 +9,7 @@ import {
   AlertCircle, ArrowRight
 } from "lucide-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { LuxuryToast, ToastType } from "@/components/ui/luxury-toast"
 
 interface ScheduleClientProps {
@@ -36,6 +37,7 @@ export function ScheduleClient({
   isUserVip = false,
   scheduleTitle = "მატჩი",
 }: ScheduleClientProps) {
+  const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [showTeamModal, setShowTeamModal] = useState(false)
   const [showMapModal, setShowMapModal] = useState(false)
@@ -57,7 +59,6 @@ export function ScheduleClient({
       return
     }
 
-    // User has a team, request the game via API
     setIsLoading(true)
     try {
       const res = await fetch("/api/scrim-request", {
@@ -82,8 +83,7 @@ export function ScheduleClient({
 
       setShowMapModal(false)
       setToast({ message: "მოთხოვნა წარმატებით გაიგზავნა ადმინისტრაციისთვის", type: 'success' })
-      // Refresh page to see new request
-      setTimeout(() => window.location.reload(), 1500)
+      router.refresh()
     } catch (error: any) {
       console.error("[v0] Error requesting game:", error)
       setToast({ message: "შეცდომა: " + (error.message || "მოთხოვნა ვერ გაიგზავნა"), type: 'error' })

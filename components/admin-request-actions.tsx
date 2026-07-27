@@ -159,11 +159,7 @@ export function AdminRequestActions({ requestId, teamId: initialTeamId }: AdminR
 
     setIsDone(true)
     setIsLoading(false)
-
-    // Refresh the page after a short delay
-    setTimeout(() => {
-      router.refresh()
-    }, 800)
+    router.refresh()
   }
 
   if (isDone) {
