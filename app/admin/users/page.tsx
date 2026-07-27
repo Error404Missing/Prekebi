@@ -19,10 +19,18 @@ export default async function AdminUsersPage() {
     redirect("/")
   }
 
-  const { data: users } = await supabase
+  let { data: users, error } = await supabase
     .from("profiles")
-    .select("id, username, email, is_admin, is_banned, ban_reason, ban_until, badge, role, created_at, last_seen_at, balance")
+    .select("id, username, email, is_admin, is_banned, ban_reason, ban_until, badge, role, created_at, balance")
     .order("created_at", { ascending: false })
+
+  if (error || !users) {
+    const { data: fallbackUsers } = await supabase
+      .from("profiles")
+      .select("*")
+      .order("created_at", { ascending: false })
+    users = fallbackUsers
+  }
 
   const userIds = users?.map((u) => u.id) || []
 
