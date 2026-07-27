@@ -3,10 +3,16 @@
   "short_name": "PUBG Arena",
   "description": "ელიტარული PUBG ტურნირები და სკრიმები. შექმენი შენი გუნდი და გახდი ჩემპიონი.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#020617",
+  "display_override": ["standalone", "fullscreen"],
+  "background_color": "#020204",
+  "theme_color": "#020204",
   "orientation": "portrait",
+  "categories": ["games", "entertainment"],
+  "lang": "ka",
+  "dir": "ltr",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/icon-192.png",

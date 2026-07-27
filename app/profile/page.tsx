@@ -437,10 +437,10 @@ export default function ProfilePage() {
 
                <div className="lg:col-span-2 space-y-8">
                   {isEditing ? (
-                     <div className="glass-card p-10 lg:p-14 animate-reveal space-y-12">
-                        <div className="flex items-center justify-between">
+                     <div className="glass-card p-6 sm:p-10 lg:p-14 animate-reveal space-y-8 sm:space-y-12">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                            <div>
-                              <h2 className="text-3xl font-black text-white italic uppercase tracking-tighter">პროფილის რედაქტირება</h2>
+                              <h2 className="text-2xl sm:text-3xl font-black text-white italic uppercase tracking-tighter">პროფილის რედაქტირება</h2>
                               <p className="text-[10px] font-black text-primary/40 uppercase tracking-[0.4em] italic mt-2">Edit_Unit_Profile_Data</p>
                            </div>
                             <div className="flex items-center gap-3">
@@ -448,7 +448,7 @@ export default function ProfilePage() {
                                   type="button"
                                   onClick={handleSyncDiscord}
                                   variant="outline"
-                                  className="h-10 px-4 text-[10px] font-black uppercase tracking-widest bg-[#5865F2]/10 border-[#5865F2]/30 text-[#5865F2] hover:bg-[#5865F2]/20 rounded-xl"
+                                  className="h-10 px-4 text-[10px] font-black uppercase tracking-widest bg-[#5865F2]/10 border-[#5865F2]/30 text-[#5865F2] hover:bg-[#5865F2]/20 rounded-xl active:scale-95 transition-transform"
                                >
                                   Discord სინქრონიზაცია
                                </Button>
@@ -457,10 +457,10 @@ export default function ProfilePage() {
                         </div>
 
                         {/* Direct Media Upload Area */}
-                        <div className="grid sm:grid-cols-2 gap-8">
-                           <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4 sm:gap-8">
+                           <div className="space-y-3 sm:space-y-4">
                               <label className="text-[10px] font-black text-white/30 uppercase tracking-widest italic ml-2">Unit_Avatar</label>
-                              <div className="relative group aspect-square rounded-[3rem] overflow-hidden border-2 border-dashed border-white/10 hover:border-primary/50 transition-all cursor-pointer">
+                              <div className="relative group aspect-square rounded-2xl sm:rounded-[3rem] overflow-hidden border-2 border-dashed border-white/10 hover:border-primary/50 transition-all cursor-pointer">
                                  <img 
                                     src={editData.avatar_url && !editData.avatar_url.includes("ibb.co") ? editData.avatar_url : 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena'} 
                                     className={`w-full h-full object-cover ${isUploading.type === 'avatar' ? 'opacity-30 blur-sm' : ''}`}
@@ -478,9 +478,9 @@ export default function ProfilePage() {
                               </div>
                            </div>
 
-                           <div className="space-y-4">
+                           <div className="space-y-3 sm:space-y-4">
                               <label className="text-[10px] font-black text-white/30 uppercase tracking-widest italic ml-2">Tactical_Banner</label>
-                              <div className="relative group aspect-square rounded-[3rem] overflow-hidden border-2 border-dashed border-white/10 hover:border-primary/50 transition-all cursor-pointer">
+                              <div className="relative group aspect-square rounded-2xl sm:rounded-[3rem] overflow-hidden border-2 border-dashed border-white/10 hover:border-primary/50 transition-all cursor-pointer">
                                  <img 
                                     src={editData.banner_url && !editData.banner_url.includes("ibb.co") ? editData.banner_url : 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=1000'} 
                                     className={`w-full h-full object-cover ${isUploading.type === 'banner' ? 'opacity-30 blur-sm' : ''}`}
@@ -499,13 +499,13 @@ export default function ProfilePage() {
                            </div>
                         </div>
 
-                        <div className="grid md:grid-cols-2 gap-8">
-                           <div className="space-y-3">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
+                           <div className="space-y-2 sm:space-y-3">
                               <label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-2 italic">მეტსახელი</label>
                               <Input 
                                  value={editData.username} 
                                  onChange={(e) => setEditData({ ...editData, username: e.target.value })} 
-                                 className="h-14 bg-white/5 border-white/10 rounded-2xl focus:border-primary text-md"
+                                 className="h-12 sm:h-14 bg-white/5 border-white/10 rounded-xl sm:rounded-2xl focus:border-primary text-base"
                               />
                            </div>
                            <div className="space-y-3">
@@ -537,19 +537,19 @@ export default function ProfilePage() {
                         <div className="space-y-3">
                            <label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] ml-2 italic">Bio / ბიოგრაფია</label>
                            <textarea 
-                              className="w-full h-40 bg-white/5 border border-white/10 rounded-[2.5rem] p-8 text-md text-white focus:border-primary transition-all outline-none italic font-light"
+                              className="w-full h-32 sm:h-40 bg-white/5 border border-white/10 rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 text-base text-white focus:border-primary transition-all outline-none italic font-light"
                               value={editData.bio} 
                               onChange={(e) => setEditData({ ...editData, bio: e.target.value })} 
                               placeholder="მოუყევით სხვებს თქვენს შესახებ..." 
                            />
                         </div>
 
-                        <div className="flex gap-4">
-                           <Button onClick={() => setIsEditing(false)} variant="outline" className="h-16 flex-1 rounded-2xl border-white/10 text-white font-black uppercase tracking-widest italic">
+                        <div className="flex gap-3 sm:gap-4 pb-4">
+                           <Button onClick={() => setIsEditing(false)} variant="outline" className="h-12 sm:h-16 flex-1 rounded-xl sm:rounded-2xl border-white/10 text-white font-black uppercase tracking-wider sm:tracking-widest italic text-[10px] sm:text-xs active:scale-95 transition-transform">
                               გაუქმება
                            </Button>
-                           <Button onClick={handleUpdate} variant="premium" className="h-16 flex-[2] rounded-2xl font-black uppercase tracking-widest italic">
-                              <Save className="w-5 h-5 mr-3" /> მონაცემების შენახვა
+                           <Button onClick={handleUpdate} variant="premium" className="h-12 sm:h-16 flex-[2] rounded-xl sm:rounded-2xl font-black uppercase tracking-wider sm:tracking-widest italic text-[10px] sm:text-xs active:scale-95 transition-transform">
+                              <Save className="w-4 h-4 sm:w-5 sm:h-5 mr-2 sm:mr-3" /> შენახვა
                            </Button>
                         </div>
                      </div>
