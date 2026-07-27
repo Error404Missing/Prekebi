@@ -140,6 +140,18 @@ CREATE TABLE IF NOT EXISTS public.global_messages (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 
+-- Support Chat messages
+CREATE TABLE IF NOT EXISTS public.support_messages (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
+    message TEXT,
+    image_url TEXT,
+    sender_type TEXT DEFAULT 'user' CHECK (sender_type IN ('user', 'admin')),
+    sender_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
+    is_read BOOLEAN DEFAULT false,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+);
+
 -- 3. FUNCTIONS & TRIGGERS
 -- Handle new user creation
 CREATE OR REPLACE FUNCTION public.handle_new_user()
