@@ -39,8 +39,15 @@ CREATE TABLE IF NOT EXISTS public.schedules (
   date TIMESTAMP WITH TIME ZONE NOT NULL,
   map_name TEXT,
   max_teams INTEGER DEFAULT 100,
+  maps_count INTEGER DEFAULT 1,
   is_active BOOLEAN DEFAULT TRUE,
   registration_open BOOLEAN DEFAULT TRUE,
+  logo_required BOOLEAN DEFAULT FALSE,
+  registration_status TEXT DEFAULT 'open',
+  room_id TEXT,
+  room_password TEXT,
+  room_map TEXT,
+  room_time TEXT,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
