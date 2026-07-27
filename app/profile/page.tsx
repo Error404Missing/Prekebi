@@ -558,30 +558,31 @@ export default function ProfilePage() {
                         <div className="glass-card p-8 lg:p-12 relative overflow-hidden group">
                            <h2 className="text-2xl font-black text-white italic uppercase tracking-tighter mb-10 italic">გუნდის_სტატუსი</h2>
                            {userTeam ? (
-                                  <div className="flex flex-wrap items-center justify-between gap-4">
-                                     <div>
-                                        <h3 className="text-5xl lg:text-6xl font-black text-white italic tracking-tighter leading-none">{userTeam.team_name}</h3>
-                                        <div className="text-xl font-black text-white/20 italic tracking-widest mt-4">[{userTeam.team_tag}]</div>
-                                     </div>
-                                     <div className="flex flex-col items-end gap-2">
-                                        <Badge className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest italic border ${
-                                           userTeam.status === 'approved' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' :
-                                           userTeam.status === 'rejected' ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' :
-                                           userTeam.status === 'blocked' ? 'bg-red-600/20 text-red-500 border-red-600/30' :
-                                           'bg-amber-500/20 text-amber-400 border-amber-500/30'
-                                        }`}>
-                                           {userTeam.status === 'approved' ? '✅ დადასტურებულია' :
-                                            userTeam.status === 'rejected' ? '❌ უარყოფილია' :
-                                            userTeam.status === 'blocked' ? '⛔ დაბლოკილია' :
-                                            '⏳ განხილვაშია'}
-                                        </Badge>
-                                        {userTeam.slot_number && (
-                                           <div className="text-xs font-black text-emerald-400 italic">
-                                              სლოტი: #{userTeam.slot_number}
-                                           </div>
-                                        )}
-                                     </div>
-                                  </div>
+                              <div className="space-y-10">
+                                 <div className="flex flex-wrap items-center justify-between gap-4">
+                                    <div>
+                                       <h3 className="text-5xl lg:text-6xl font-black text-white italic tracking-tighter leading-none">{userTeam.team_name}</h3>
+                                       <div className="text-xl font-black text-white/20 italic tracking-widest mt-4">[{userTeam.team_tag}]</div>
+                                    </div>
+                                    <div className="flex flex-col items-end gap-2">
+                                       <Badge className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest italic border ${
+                                          userTeam.status === 'approved' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' :
+                                          userTeam.status === 'rejected' ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' :
+                                          userTeam.status === 'blocked' ? 'bg-red-600/20 text-red-500 border-red-600/30' :
+                                          'bg-amber-500/20 text-amber-400 border-amber-500/30'
+                                       }`}>
+                                          {userTeam.status === 'approved' ? '✅ დადასტურებულია' :
+                                           userTeam.status === 'rejected' ? '❌ უარყოფილია' :
+                                           userTeam.status === 'blocked' ? '⛔ დაბლოკილია' :
+                                           '⏳ განხილვაშია'}
+                                       </Badge>
+                                       {userTeam.slot_number && (
+                                          <div className="text-xs font-black text-emerald-400 italic">
+                                             სლოტი: #{userTeam.slot_number}
+                                          </div>
+                                       )}
+                                    </div>
+                                 </div>
 
                                  <div className="space-y-4 pt-4 border-t border-white/5">
                                     <div className="text-[10px] font-black text-white/30 uppercase tracking-[0.4em] mb-4 italic">მატჩების_ისტორია</div>
