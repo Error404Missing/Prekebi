@@ -51,13 +51,37 @@ export function SupportChat() {
       }
 
       // Fetch Global Chat history (visible to everyone)
-      const { data: globalHistory } = await supabase
+      let { data: globalHistory, error: historyErr } = await supabase
         .from("global_chat_v2")
         .select("*")
         .order("created_at", { ascending: false })
         .limit(50)
 
-      if (globalHistory) {
+      // Fallback: if global_chat_v2 view is missing or empty, fetch directly from global_messages
+      if (historyErr || !globalHistory || globalHistory.length === 0) {
+        const { data: rawMessages } = await supabase
+          .from("global_messages")
+          .select("*, profiles(username, avatar_url, is_admin, role)")
+          .order("created_at", { ascending: false })
+          .limit(50)
+
+        if (rawMessages && rawMessages.length > 0) {
+          globalHistory = rawMessages.map((m: any) => ({
+            id: m.id,
+            text: m.message,
+            userId: m.user_id,
+            username: m.profiles?.username || 'მომხმარებელი',
+            avatar: m.profiles?.avatar_url || 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena',
+            isAdmin: m.profiles?.is_admin || m.profiles?.role === 'admin',
+            isVip: false,
+            replyTo: m.reply_to || null,
+            reactions: m.reactions || [],
+            created_at: m.created_at
+          }))
+        }
+      }
+
+      if (globalHistory && globalHistory.length > 0) {
         // Reverse to show oldest first at the top
         const reversed = [...globalHistory].reverse()
         setGlobalMessages(reversed.map(m => ({
