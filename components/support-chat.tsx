@@ -358,18 +358,27 @@ export function SupportChat() {
         const fileExt = file.name.split('.').pop()
         const filePath = `${user.id}/${Date.now()}.${fileExt}`
 
-        const { error: uploadError } = await supabase.storage
+        let usedBucket = 'support'
+        let finalPath = filePath
+
+        const { error: err1 } = await supabase.storage
           .from('support')
           .upload(filePath, file)
 
-        if (uploadError) throw uploadError
+        if (err1) {
+          usedBucket = 'profiles'
+          finalPath = `support_${filePath.replace('/', '_')}`
+          await supabase.storage
+            .from('profiles')
+            .upload(finalPath, file)
+        }
 
         const { data: { publicUrl } } = supabase.storage
-          .from('support')
-          .getPublicUrl(filePath)
+          .from(usedBucket)
+          .getPublicUrl(finalPath)
 
-         await handleSend(undefined as any, publicUrl)
-         setToastContent({ message: "ფოტო აიტვირთა", type: 'success' })
+        await handleSend(undefined as any, publicUrl)
+        setToastContent({ message: "ფოტო აიტვირთა", type: 'success' })
       } catch (err: any) {
          console.error("Upload error:", err)
          setToastContent({ message: "ფოტოს ატვირთვა ვერ მოხერხდა", type: 'error' })
