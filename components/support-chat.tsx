@@ -138,7 +138,15 @@ export function SupportChat() {
               sender: payload.new.sender_type,
               time: new Date(payload.new.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
             }
-            setMessages((prev) => prev.some(m => m.id === newMessage.id) ? prev : [...prev, newMessage])
+            setMessages((prev) => {
+              const existingIndex = prev.findIndex(m => m.id === newMessage.id || (m.id.startsWith('temp-') && m.text === newMessage.text))
+              if (existingIndex !== -1) {
+                const updated = [...prev]
+                updated[existingIndex] = newMessage
+                return updated
+              }
+              return [...prev, newMessage]
+            })
             if (!isOpen && payload.new.sender_type === 'admin') setUnreadCount(prev => prev + 1)
           }
         }
@@ -174,7 +182,16 @@ export function SupportChat() {
              reactions: payload.new.reactions || [],
              time: new Date(payload.new.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
            }
-           setGlobalMessages((prev) => prev.some(m => m.id === newMessage.id) ? prev : [...prev, newMessage])
+
+           setGlobalMessages((prev) => {
+             const existingIndex = prev.findIndex(m => m.id === newMessage.id || (m.id.startsWith('temp-') && m.userId === newMessage.userId && m.text === newMessage.text))
+             if (existingIndex !== -1) {
+               const updated = [...prev]
+               updated[existingIndex] = newMessage
+               return updated
+             }
+             return [...prev, newMessage]
+           })
            
            if (!isOpen && newMessage.userId !== user?.id) {
              setUnreadCount(prev => prev + 1)
