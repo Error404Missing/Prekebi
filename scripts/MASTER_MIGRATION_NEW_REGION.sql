@@ -27,6 +27,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   ban_reason TEXT DEFAULT NULL,
   ban_until TIMESTAMP WITH TIME ZONE,
   last_team_request_at TIMESTAMP WITH TIME ZONE,
+  last_seen_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
@@ -100,6 +101,38 @@ CREATE TABLE IF NOT EXISTS public.rules (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
+-- News Table
+CREATE TABLE IF NOT EXISTS public.news (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  title TEXT NOT NULL,
+  content TEXT NOT NULL,
+  image_url TEXT,
+  category TEXT DEFAULT 'სიახლე',
+  is_pinned BOOLEAN DEFAULT false,
+  author_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Leaderboard Clans Table
+CREATE TABLE IF NOT EXISTS public.leaderboard_clans (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name TEXT NOT NULL,
+  logo_url TEXT,
+  wins INTEGER DEFAULT 0,
+  rank INTEGER,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- Leaderboard Players Table
+CREATE TABLE IF NOT EXISTS public.leaderboard_players (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  name TEXT NOT NULL,
+  avatar_url TEXT,
+  kills INTEGER DEFAULT 0,
+  rank INTEGER,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
 -- Site Settings Table
 CREATE TABLE IF NOT EXISTS public.site_settings (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -144,6 +177,7 @@ CREATE TABLE IF NOT EXISTS public.global_messages (
     user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
     message TEXT NOT NULL,
     reply_to UUID REFERENCES public.global_messages(id) ON DELETE SET NULL,
+    reactions JSONB DEFAULT '[]'::jsonb,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 
