@@ -7,45 +7,61 @@ const supabaseAdmin = createClient(
 )
 
 export async function getTeamsBySchedule(scheduleId: string) {
-  // 1. Fetch Requests for this schedule
-  const { data: requests } = await supabaseAdmin
-    .from("scrim_requests")
-    .select("*")
-    .eq("schedule_id", scheduleId)
+  try {
+    // 1. Fetch Requests for this schedule
+    const { data: requests } = await supabaseAdmin
+      .from("scrim_requests")
+      .select("*")
+      .eq("schedule_id", scheduleId)
 
-  // 2. Fetch Teams linked to this schedule OR with status approved
-  const { data: teamsForSchedule } = await supabaseAdmin
-    .from("teams")
-    .select("*")
-    .or(`schedule_id.eq.${scheduleId},status.eq.approved`)
+    // 2. Fetch Teams assigned to this schedule
+    const { data: scheduleTeams } = await supabaseAdmin
+      .from("teams")
+      .select("*")
+      .eq("schedule_id", scheduleId)
 
-  const reqTeamIds = requests?.map(r => r.team_id) || []
-  const directTeamIds = teamsForSchedule?.map(t => t.id) || []
-  const allTeamIds = Array.from(new Set([...reqTeamIds, ...directTeamIds]))
+    // 3. Fetch all approved teams
+    const { data: approvedTeams } = await supabaseAdmin
+      .from("teams")
+      .select("*")
+      .eq("status", "approved")
 
-  if (allTeamIds.length === 0) return []
+    const reqTeamIds = requests?.map(r => r.team_id) || []
+    const directTeamIds = scheduleTeams?.map(t => t.id) || []
+    const approvedTeamIds = approvedTeams?.map(t => t.id) || []
+    const allTeamIds = Array.from(new Set([...reqTeamIds, ...directTeamIds, ...approvedTeamIds]))
 
-  // 3. Fetch all teams by ID
-  const { data: teams } = await supabaseAdmin.from("teams").select("*").in("id", allTeamIds)
+    if (allTeamIds.length === 0) return []
 
-  // 4. Fetch profiles for leaders
-  const leaderIds = teams?.map(t => t.leader_id) || []
-  const { data: profiles } = await supabaseAdmin.from("profiles").select("*").in("id", leaderIds)
+    // 4. Fetch all teams by ID
+    const { data: teams } = await supabaseAdmin.from("teams").select("*").in("id", allTeamIds)
 
-  const profilesMap = new Map(profiles?.map(p => [p.id, p]))
-  const reqMap = new Map(requests?.map(r => [r.team_id, r]))
+    if (!teams || teams.length === 0) return []
 
-  // Assemble teams
-  return (teams || []).map(t => {
-    const req = reqMap.get(t.id)
-    const requestStatus = req?.status || t.status || 'approved'
-    return {
-      ...t,
-      status: requestStatus,
-      slot_number: req?.slot_number || t.slot_number || 1,
-      profiles: profilesMap.get(t.leader_id) || null
+    // 5. Fetch profiles for team leaders
+    const leaderIds = teams.map(t => t.leader_id).filter(Boolean)
+    let profilesMap = new Map()
+    if (leaderIds.length > 0) {
+      const { data: profiles } = await supabaseAdmin.from("profiles").select("*").in("id", leaderIds)
+      profilesMap = new Map(profiles?.map(p => [p.id, p]) || [])
     }
-  })
+
+    const reqMap = new Map(requests?.map(r => [r.team_id, r]) || [])
+
+    // Assemble teams
+    return teams.map(t => {
+      const req = reqMap.get(t.id)
+      return {
+        ...t,
+        status: req?.status || t.status || 'approved',
+        slot_number: req?.slot_number || t.slot_number || 1,
+        profiles: profilesMap.get(t.leader_id) || null
+      }
+    })
+  } catch (err) {
+    console.error("Error in getTeamsBySchedule:", err)
+    return []
+  }
 }
 
 export async function fetchActiveSchedules() {

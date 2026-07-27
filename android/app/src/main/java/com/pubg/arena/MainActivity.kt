@@ -73,7 +73,7 @@ class MainActivity : AppCompatActivity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url.toString()
-                if (url.startsWith("https://prekebi.netlify.app") || url.contains("supabase.co")) {
+                if (url.contains("netlify.app") || url.contains("supabase.co") || url.contains("supabase.in") || url.startsWith("about:") || url.startsWith("data:")) {
                     return false
                 }
                 // Open external links (Discord, Instagram, TikTok, Facebook) in external browser
