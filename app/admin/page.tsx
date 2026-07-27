@@ -31,12 +31,20 @@ export default async function AdminPage() {
     redirect("/")
   }
 
-  // Fetch counts with safety
-  const { count: pendingTeams } = await supabase.from("teams").select("*", { count: "exact", head: true }).eq("status", "pending")
-  const { count: approvedTeams } = await supabase.from("teams").select("*", { count: "exact", head: true }).eq("status", "approved")
-  const { count: blockedTeams } = await supabase.from("teams").select("*", { count: "exact", head: true }).eq("status", "blocked")
-  const { count: totalSchedules } = await supabase.from("schedules").select("*", { count: "exact", head: true })
-  const { count: totalUsers } = await supabase.from("profiles").select("*", { count: "exact", head: true })
+  // Fetch counts in parallel for maximum speed
+  const [
+    { count: pendingTeams },
+    { count: approvedTeams },
+    { count: blockedTeams },
+    { count: totalSchedules },
+    { count: totalUsers }
+  ] = await Promise.all([
+    supabase.from("teams").select("*", { count: "exact", head: true }).eq("status", "pending"),
+    supabase.from("teams").select("*", { count: "exact", head: true }).eq("status", "approved"),
+    supabase.from("teams").select("*", { count: "exact", head: true }).eq("status", "blocked"),
+    supabase.from("schedules").select("*", { count: "exact", head: true }),
+    supabase.from("profiles").select("*", { count: "exact", head: true })
+  ])
 
   const stats = [
     { label: "განხილვაშია", value: pendingTeams ?? 0, color: "text-amber-400", bg: "bg-amber-500/15", border: "border-amber-500/30", icon: Activity },

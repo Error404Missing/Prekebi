@@ -8,23 +8,16 @@ const supabaseAdmin = createClient(
 
 export async function getTeamsBySchedule(scheduleId: string) {
   try {
-    // 1. Fetch Requests for this schedule
-    const { data: requests } = await supabaseAdmin
-      .from("scrim_requests")
-      .select("*")
-      .eq("schedule_id", scheduleId)
+    // 1, 2, 3. Parallel fetching for maximum performance
+    const [requestsRes, scheduleTeamsRes, approvedTeamsRes] = await Promise.all([
+      supabaseAdmin.from("scrim_requests").select("*").eq("schedule_id", scheduleId),
+      supabaseAdmin.from("teams").select("*").eq("schedule_id", scheduleId),
+      supabaseAdmin.from("teams").select("*").eq("status", "approved")
+    ])
 
-    // 2. Fetch Teams assigned to this schedule
-    const { data: scheduleTeams } = await supabaseAdmin
-      .from("teams")
-      .select("*")
-      .eq("schedule_id", scheduleId)
-
-    // 3. Fetch all approved teams
-    const { data: approvedTeams } = await supabaseAdmin
-      .from("teams")
-      .select("*")
-      .eq("status", "approved")
+    const requests = requestsRes.data
+    const scheduleTeams = scheduleTeamsRes.data
+    const approvedTeams = approvedTeamsRes.data
 
     const reqTeamIds = requests?.map(r => r.team_id) || []
     const directTeamIds = scheduleTeams?.map(t => t.id) || []

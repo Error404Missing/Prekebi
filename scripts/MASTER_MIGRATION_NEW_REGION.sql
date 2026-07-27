@@ -360,3 +360,15 @@ $$;
 
 GRANT EXECUTE ON FUNCTION public.deduct_balance(UUID, NUMERIC) TO anon, authenticated, service_role;
 
+-- Database Performance Indexes for Ultra-Fast Queries
+CREATE INDEX IF NOT EXISTS idx_teams_leader_id ON public.teams(leader_id);
+CREATE INDEX IF NOT EXISTS idx_teams_status ON public.teams(status);
+CREATE INDEX IF NOT EXISTS idx_teams_schedule_id ON public.teams(schedule_id);
+CREATE INDEX IF NOT EXISTS idx_scrim_requests_schedule_id ON public.scrim_requests(schedule_id);
+CREATE INDEX IF NOT EXISTS idx_scrim_requests_team_id ON public.scrim_requests(team_id);
+CREATE INDEX IF NOT EXISTS idx_scrim_requests_status ON public.scrim_requests(status);
+CREATE INDEX IF NOT EXISTS idx_schedules_is_active ON public.schedules(is_active, date);
+CREATE INDEX IF NOT EXISTS idx_user_vip_status_user_id ON public.user_vip_status(user_id);
+CREATE INDEX IF NOT EXISTS idx_notifications_user_id ON public.notifications(user_id, is_read);
+
+
