@@ -175,7 +175,7 @@ export function Navigation() {
           </div>
 
           {/* Nav Items - Desktop */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {navItems.map((item) => {
               const isActive = pathname === item.href
               return (
@@ -223,7 +223,7 @@ export function Navigation() {
              )}
 
              {user ? (
-               <div className="hidden lg:flex items-center gap-2">
+               <div className="hidden xl:flex items-center gap-2">
                  {/* Balance Display */}
                  <div className="flex items-center gap-2 mr-2">
                     <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-green-500/20 bg-green-500/10 text-green-400 text-xs font-black italic cursor-default hover:bg-green-500/20 transition-colors">
@@ -250,7 +250,7 @@ export function Navigation() {
                  </button>
                </div>
              ) : (
-               <div className="hidden lg:flex items-center gap-2">
+               <div className="hidden xl:flex items-center gap-2">
                  <Link href="/auth/login" className="px-5 py-2 text-xs font-bold text-white hover:bg-white/5 rounded-xl transition-all uppercase tracking-widest">
                    შესვლა
                  </Link>
@@ -263,7 +263,7 @@ export function Navigation() {
              {/* Mobile Menu Toggle */}
              <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden p-2 text-white glass rounded-lg"
+              className="xl:hidden p-2 text-white glass rounded-lg"
              >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
              </button>
@@ -273,7 +273,7 @@ export function Navigation() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden mt-4 glass-darker border border-white/10 rounded-2xl p-6 animate-reveal">
+        <div className="xl:hidden mt-4 glass-darker border border-white/10 rounded-2xl p-6 animate-reveal">
            <div className="grid grid-cols-2 gap-4">
               {navItems.map((item) => (
                 <Link
