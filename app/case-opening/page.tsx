@@ -246,15 +246,41 @@ export default function CaseOpeningPage() {
     try {
       // 1. Handle Balance Deduction for paid
       if (selectedCase.price > 0) {
-        const { error: deductError } = await supabase.rpc('deduct_balance', {
-          user_id: user.id,
-          amount: selectedCase.price
-        })
+        let success = false
 
-        if (deductError) {
-          setToast({ message: "ბალანსის ჩამოჭრა ვერ მოხერხდა", type: 'error' })
-          setIsSpinning(false)
-          return
+        try {
+          const { data: rpcResult, error: rpcError } = await supabase.rpc('deduct_balance', {
+            user_id: user.id,
+            amount: selectedCase.price
+          })
+
+          if (!rpcError && rpcResult !== false) {
+            success = true
+          }
+        } catch (err) {
+          console.warn("RPC deduct_balance exception, using direct update fallback:", err)
+        }
+
+        if (!success) {
+          const currentBal = Number(userProfile.balance || 0)
+          if (currentBal < selectedCase.price) {
+            setToast({ message: "არასაკმარისი ბალანსი!", type: 'error' })
+            setIsSpinning(false)
+            return
+          }
+
+          const newBalance = Number((currentBal - selectedCase.price).toFixed(2))
+          const { error: updateError } = await supabase
+            .from("profiles")
+            .update({ balance: newBalance })
+            .eq("id", user.id)
+
+          if (updateError) {
+            console.error("Direct balance update error:", updateError)
+            setToast({ message: "ბალანსის ჩამოჭრა ვერ მოხერხდა", type: 'error' })
+            setIsSpinning(false)
+            return
+          }
         }
         
         // optimistic update

@@ -338,3 +338,25 @@ ON CONFLICT DO NOTHING;
 -- Enable realtime
 ALTER PUBLICATION supabase_realtime ADD TABLE public.global_messages;
 ALTER PUBLICATION supabase_realtime ADD TABLE public.notifications;
+
+-- Deduct balance RPC function
+CREATE OR REPLACE FUNCTION public.deduct_balance(user_id UUID, amount NUMERIC)
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+AS $$
+DECLARE
+  current_balance NUMERIC;
+BEGIN
+  SELECT balance INTO current_balance FROM public.profiles WHERE id = user_id;
+  IF current_balance >= amount THEN
+    UPDATE public.profiles SET balance = balance - amount WHERE id = user_id;
+    RETURN TRUE;
+  ELSE
+    RETURN FALSE;
+  END IF;
+END;
+$$;
+
+GRANT EXECUTE ON FUNCTION public.deduct_balance(UUID, NUMERIC) TO anon, authenticated, service_role;
+
