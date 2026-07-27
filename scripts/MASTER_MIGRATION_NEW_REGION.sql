@@ -152,6 +152,17 @@ CREATE TABLE IF NOT EXISTS public.support_messages (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 
+-- Activity Logs Table
+CREATE TABLE IF NOT EXISTS public.logs (
+    id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+    user_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+    action TEXT NOT NULL,
+    entity_type TEXT,
+    entity_id TEXT,
+    details JSONB,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
+);
+
 -- 3. FUNCTIONS & TRIGGERS
 -- Handle new user creation
 CREATE OR REPLACE FUNCTION public.handle_new_user()
