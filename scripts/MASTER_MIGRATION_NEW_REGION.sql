@@ -64,6 +64,8 @@ CREATE TABLE IF NOT EXISTS public.teams (
   players_count INTEGER CHECK (players_count >= 1 AND players_count <= 4),
   maps_count INTEGER CHECK (maps_count >= 1 AND maps_count <= 4),
   logo_url TEXT DEFAULT NULL,
+  ban_reason TEXT DEFAULT NULL,
+  ban_until TIMESTAMP WITH TIME ZONE DEFAULT NULL,
   schedule_id UUID REFERENCES public.schedules(id) ON DELETE SET NULL,
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
