@@ -13,42 +13,31 @@ export default async function AdminUsersPage() {
     redirect("/auth/login")
   }
 
-  const { data: profile } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single()
+  // Fetch admin check, users list, and vip statuses in parallel for maximum speed
+  const [profileRes, usersRes, vipRes] = await Promise.all([
+    supabase.from("profiles").select("is_admin").eq("id", user.id).single(),
+    supabase
+      .from("profiles")
+      .select("id, username, email, is_admin, is_banned, ban_reason, ban_until, badge, role, created_at, balance")
+      .order("created_at", { ascending: false }),
+    supabase
+      .from("user_vip_status")
+      .select("user_id, vip_until")
+  ])
 
-  if (!profile?.is_admin) {
+  if (!profileRes.data?.is_admin) {
     redirect("/")
   }
 
-  let { data: users, error } = await supabase
-    .from("profiles")
-    .select("id, username, email, is_admin, is_banned, ban_reason, ban_until, badge, role, created_at, balance")
-    .order("created_at", { ascending: false })
-
-  if (error || !users) {
-    const { data: fallbackUsers } = await supabase
-      .from("profiles")
-      .select("*")
-      .order("created_at", { ascending: false })
-    users = fallbackUsers
-  }
-
-  const userIds = users?.map((u) => u.id) || []
-
+  const users = usersRes.data || []
   let vipMap: Record<string, string> = {}
-  if (userIds.length > 0) {
-    const { data: vipStatuses } = await supabase
-      .from("user_vip_status")
-      .select("user_id, vip_until")
-      .in("user_id", userIds)
-
-    if (vipStatuses) {
-      for (const v of vipStatuses) {
-        if (new Date(v.vip_until) > new Date()) {
-          vipMap[v.user_id] = v.vip_until
-        }
+  if (vipRes.data) {
+    for (const v of vipRes.data) {
+      if (new Date(v.vip_until) > new Date()) {
+        vipMap[v.user_id] = v.vip_until
       }
     }
   }
 
-  return <AdminUsersClient users={users || []} vipMap={vipMap} />
+  return <AdminUsersClient users={users} vipMap={vipMap} />
 }

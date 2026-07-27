@@ -32,46 +32,36 @@ export default async function AdminRequestsPage() {
     redirect("/auth/login")
   }
 
-  const { data: profile } = await supabase.from("profiles").select("is_admin").eq("id", user.id).single()
-
-  if (!profile?.is_admin) {
-    redirect("/")
-  }
-
-  const { data: requests } = await supabase
-    .from("scrim_requests")
-    .select(`
+  // Fetch admin check, requests, profiles, and vip status in a single parallel batch
+  const [profileRes, requestsRes, allProfilesRes, allVipRes] = await Promise.all([
+    supabase.from("profiles").select("is_admin").eq("id", user.id).single(),
+    supabase.from("scrim_requests").select(`
       *,
       teams (id, team_name, team_tag, leader_id, logo_url),
       schedules (id, title, date)
-    `)
-    .order("created_at", { ascending: false })
+    `).order("created_at", { ascending: false }),
+    supabase.from("profiles").select("id, username"),
+    supabase.from("user_vip_status").select("user_id, vip_until")
+  ])
 
-  const leaderIds = [...new Set(requests?.map((r) => r.teams?.leader_id).filter(Boolean) || [])]
+  if (!profileRes.data?.is_admin) {
+    redirect("/")
+  }
+
+  const requests = requestsRes.data || []
   let leaderMap: Record<string, string> = {}
   let leaderVipMap: Record<string, boolean> = {}
-  if (leaderIds.length > 0) {
-    const { data: profilesData } = await supabase
-      .from("profiles")
-      .select("id, username")
-      .in("id", leaderIds)
-    
-    const { data: vipStatusesData } = await supabase
-      .from("user_vip_status")
-      .select("user_id, vip_until")
-      .in("user_id", leaderIds)
 
-    if (profilesData) {
-      for (const p of profilesData) {
-        leaderMap[p.id] = p.username || "უცნობი"
-      }
+  if (allProfilesRes.data) {
+    for (const p of allProfilesRes.data) {
+      leaderMap[p.id] = p.username || "უცნობი"
     }
+  }
 
-    if (vipStatusesData) {
-      for (const v of (vipStatusesData as any[])) {
-        if (new Date(v.vip_until) > new Date()) {
-          leaderVipMap[v.user_id] = true
-        }
+  if (allVipRes.data) {
+    for (const v of allVipRes.data) {
+      if (new Date(v.vip_until) > new Date()) {
+        leaderVipMap[v.user_id] = true
       }
     }
   }
