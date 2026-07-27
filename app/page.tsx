@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { LiveSection } from "@/components/live-section"
 import { NewsSection } from "@/components/news-section"
+import { Badge } from "@/components/ui/badge"
 
 export default function HomePage() {
   const [discordLink, setDiscordLink] = useState("https://discord.gg/your-invite-link")
