@@ -459,18 +459,18 @@ export default function CaseOpeningPage() {
                      setIsSpinning(false)
                      setSpinningIndex(0)
                   }}
-                  className={`relative p-5 rounded-3xl border-2 transition-all duration-300 flex flex-col items-center gap-2 group overflow-hidden ${
+                  className={`relative p-5 sm:p-6 rounded-3xl border transition-all duration-300 flex flex-col items-center gap-2 group overflow-hidden active:scale-95 ${
                      isSelected 
-                     ? `border-${c.themeColor} bg-${c.themeColor}/10 scale-105 shadow-[0_0_30px_rgba(var(--${c.themeColor}-rgb),0.2)]` 
-                     : `border-white/5 bg-black/40 hover:bg-white/5 hover:border-white/10`
+                     ? `border-emerald-500 bg-emerald-500/15 scale-105 shadow-[0_0_30px_rgba(16,185,129,0.3)]` 
+                     : `border-white/10 bg-black/50 hover:bg-white/5 hover:border-white/20`
                   }`}
                >
-                  <div className={`p-3 rounded-2xl bg-white/5 border border-white/5 group-hover:scale-110 transition-transform ${isSelected ? `text-${c.themeColor}` : 'text-muted-foreground'}`}>
+                  <div className={`p-3.5 rounded-2xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform ${isSelected ? `text-emerald-400` : 'text-slate-400'}`}>
                      <Icon className="w-8 h-8" />
                   </div>
-                  <div className="text-center mt-2">
-                     <h3 className={`font-black uppercase tracking-tighter italic text-lg ${isSelected ? `text-${c.themeColor}` : 'text-white'}`}>{c.name}</h3>
-                     <span className={`text-[10px] font-bold uppercase tracking-widest ${isSelected ? 'text-white/70' : 'text-white/40'}`}>
+                  <div className="text-center mt-1">
+                     <h3 className={`font-black uppercase tracking-tighter italic text-lg ${isSelected ? `text-emerald-400` : 'text-white'}`}>{c.name}</h3>
+                     <span className={`text-[10px] font-black uppercase tracking-widest ${isSelected ? 'text-white' : 'text-slate-400'}`}>
                         {c.price === 0 ? 'FREE' : `${c.price} GEL`}
                      </span>
                   </div>
@@ -479,18 +479,18 @@ export default function CaseOpeningPage() {
            })}
         </div>
 
-        <div className="relative mb-24 lg:mb-32">
+        <div className="relative mb-20 lg:mb-28">
           <div className="max-w-xl mx-auto">
              <div className="relative group">
-                <div className={`absolute -inset-1 bg-gradient-to-r from-primary via-${selectedCase.themeColor} to-primary rounded-[3rem] blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-1000 ${isSpinning ? 'animate-pulse' : ''}`} />
+                <div className={`absolute -inset-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-purple-500 rounded-[3rem] blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-1000 ${isSpinning ? 'animate-pulse' : ''}`} />
                 
                 <div className={`glass-card p-4 relative overflow-hidden transition-all duration-700 ${
-                  showResult && wonReward ? `ring-2 ring-${selectedCase.themeColor} shadow-[0_0_50px_rgba(var(--${selectedCase.themeColor}-rgb),0.3)]` : ''
+                  showResult && wonReward ? `ring-2 ring-emerald-500 shadow-[0_0_60px_rgba(16,185,129,0.4)]` : ''
                 }`}>
-                   <div className="aspect-square flex items-center justify-center p-8 lg:p-16">
+                   <div className="aspect-square flex items-center justify-center p-8 lg:p-14">
                       {isSpinning && !showResult ? (
                          <div className="text-center animate-bounce">
-                             <div className={`w-36 h-36 mx-auto mb-8 rounded-[2.5rem] glass border border-white/10 flex items-center justify-center shadow-2xl transition-all duration-300 bg-${selectedCase.themeColor}/5`}>
+                             <div className="w-36 h-36 mx-auto mb-6 rounded-[2.5rem] glass border border-white/20 flex items-center justify-center shadow-2xl transition-all duration-300 bg-emerald-500/10">
                                 {(() => {
                                   const Icon = selectedCase.rewards[spinningIndex].icon
                                   return <Icon className={`w-16 h-16 ${selectedCase.rewards[spinningIndex].color}`} />
@@ -502,28 +502,28 @@ export default function CaseOpeningPage() {
                          </div>
                       ) : showResult && wonReward ? (
                          <div className="text-center animate-reveal">
-                             <div className={`absolute inset-0 bg-${selectedCase.themeColor}/5 animate-pulse`} />
-                             <div className={`w-44 h-44 mx-auto mb-10 rounded-[3rem] glass border-4 ${wonReward.borderColor} flex items-center justify-center shadow-[0_0_80px_rgba(255,255,255,0.1)] animate-float-subtle`}>
+                             <div className="absolute inset-0 bg-emerald-500/10 animate-pulse" />
+                             <div className={`w-44 h-44 mx-auto mb-8 rounded-[3rem] glass border-4 ${wonReward.borderColor} flex items-center justify-center shadow-[0_0_80px_rgba(16,185,129,0.3)] animate-float-subtle`}>
                                 {(() => {
                                   const Icon = wonReward.icon
                                   return <Icon className={`w-24 h-24 ${wonReward.color}`} />
                                 })()}
                              </div>
-                             <p className={`text-4xl font-black italic tracking-tighter mb-4 ${wonReward.color}`}>{wonReward.name}</p>
-                             <p className="text-lg text-muted-foreground font-light uppercase tracking-widest">{wonReward.description}</p>
+                             <p className={`text-4xl font-black italic tracking-tighter mb-2 ${wonReward.color}`}>{wonReward.name}</p>
+                             <p className="text-base text-slate-300 font-light uppercase tracking-widest">{wonReward.description}</p>
                          </div>
                       ) : (
                          <div className="text-center group">
-                            <div className={`w-52 h-52 mx-auto mb-12 rounded-[3.5rem] glass border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-700 group-hover:border-${selectedCase.themeColor}/50 relative`}>
+                            <div className="w-48 h-48 sm:w-56 sm:h-56 mx-auto mb-10 rounded-[3.5rem] glass border border-white/15 flex items-center justify-center group-hover:scale-110 transition-transform duration-700 relative shadow-[0_0_40px_rgba(16,185,129,0.2)]">
                                {(() => {
                                   const Icon = selectedCase.icon
-                                  return <Icon className={`w-24 h-24 text-${selectedCase.themeColor} animate-float-subtle`} />
+                                  return <Icon className="w-24 h-24 text-emerald-400 animate-float-subtle" />
                                })()}
-                               <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 rounded-full blur-3xl transition-opacity" />
+                               <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 rounded-full blur-3xl transition-opacity" />
                             </div>
                             <div className="space-y-2 relative z-10">
-                               <p className={`text-3xl font-black italic tracking-tighter uppercase text-${selectedCase.themeColor}`}>{selectedCase.name}</p>
-                               <p className="text-muted-foreground text-sm font-bold tracking-[0.4em] uppercase">{selectedCase.description}</p>
+                               <p className="text-3xl font-black italic tracking-tighter uppercase text-gradient-cyan">{selectedCase.name}</p>
+                               <p className="text-slate-300 text-xs font-black tracking-[0.3em] uppercase italic">{selectedCase.description}</p>
                             </div>
                          </div>
                       )}
@@ -532,16 +532,16 @@ export default function CaseOpeningPage() {
              </div>
           </div>
 
-          <div className="text-center mt-12 flex flex-col items-center">
+          <div className="text-center mt-10 flex flex-col items-center">
              {selectedCase.price === 0 && !canOpenFreeCase ? (
-                <div className="glass-card p-8 inline-block animate-reveal">
-                   <div className="flex flex-col md:flex-row items-center gap-6">
-                      <div className="w-12 h-12 rounded-2xl glass border border-white/10 flex items-center justify-center">
-                         <Clock className="w-6 h-6 text-primary" />
+                <div className="glass-card p-6 sm:p-8 inline-block animate-reveal">
+                   <div className="flex flex-col sm:flex-row items-center gap-5">
+                      <div className="w-12 h-12 rounded-2xl glass border border-white/15 flex items-center justify-center">
+                         <Clock className="w-6 h-6 text-primary animate-pulse" />
                       </div>
                       <div className="text-left">
-                         <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1.5">შემდეგი გახსნა</div>
-                         <div className="text-3xl font-black text-white italic tracking-tight">{countdown}</div>
+                         <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">შემდეგი უფასო გახსნა</div>
+                         <div className="text-2xl sm:text-3xl font-black text-white italic tracking-tight">{countdown}</div>
                       </div>
                    </div>
                 </div>
@@ -549,10 +549,10 @@ export default function CaseOpeningPage() {
                 <Button
                   onClick={handleOpenCase}
                   disabled={isSpinning || (selectedCase.price > 0 && (!userProfile || (userProfile?.balance || 0) < selectedCase.price))}
-                  className={`h-20 px-16 text-2xl group relative overflow-hidden font-black italic uppercase tracking-widest bg-emerald-500 hover:bg-emerald-400 text-white shadow-[0_0_40px_rgba(16,185,129,0.4)] disabled:opacity-50 disabled:cursor-not-allowed`}
+                  className="h-16 sm:h-20 px-12 sm:px-16 text-xl sm:text-2xl group relative overflow-hidden font-black italic uppercase tracking-widest rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white shadow-[0_10px_40px_rgba(16,185,129,0.5)] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isSpinning ? 'იხსნება...' : `გახსენი (${selectedCase.price === 0 ? 'FREE' : `${selectedCase.price} ₾`})`}
-                  <div className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:left-[100%] transition-all duration-1000" />
+                  <div className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:left-[100%] transition-all duration-1000" />
                 </Button>
              )}
 

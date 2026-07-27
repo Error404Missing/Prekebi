@@ -4,26 +4,26 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #020204;
+  --background: #030408;
   --foreground: #ffffff;
-  --card: #050508;
+  --card: #080a10;
   --card-foreground: #ffffff;
-  --popover: #050508;
+  --popover: #080a10;
   --popover-foreground: #ffffff;
-  --primary: #3b82f6; /* Blue */
+  --primary: #3b82f6; /* Cyber Neon Blue */
   --primary-foreground: #ffffff;
-  --secondary: #eab308; /* Yellow/Gold */
+  --secondary: #f59e0b; /* Esports Gold */
   --secondary-foreground: #000000;
   --muted: #0f172a;
   --muted-foreground: #94a3b8;
-  --accent: #8b5cf6; /* Purple */
+  --accent: #8b5cf6; /* Royal Purple */
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
   --border: #1e293b;
   --input: #0f172a;
   --ring: #3b82f6;
-  --radius: 1rem;
+  --radius: 1.25rem;
 }
 
 @theme inline {
@@ -58,10 +58,20 @@
     @apply border-border;
     -webkit-tap-highlight-color: transparent;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--background);
     @apply text-foreground selection:bg-primary/30 selection:text-primary-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+    background-image: 
+      radial-gradient(ellipse at 50% 0%, rgba(59, 130, 246, 0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 100% 100%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 0% 100%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
+    background-attachment: fixed;
   }
 
   @media (max-width: 768px) {
@@ -73,23 +83,18 @@
 
 /* Animations */
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes float-subtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
 }
 
-@keyframes orbit {
-  from { transform: rotate(0deg) translateX(100px) rotate(0deg); }
-  to { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
-}
-
-@keyframes pulse-soft {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.02); }
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.4)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 30px rgba(139, 92, 246, 0.8)); }
 }
 
 @keyframes shimmer-fast {
@@ -97,62 +102,89 @@
   100% { transform: translateX(100%); }
 }
 
+@keyframes neon-border-rotate {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 @layer utilities {
   .animate-reveal {
-    animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   .animate-float-subtle {
     animation: float-subtle 6s ease-in-out infinite;
   }
 
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  /* Glassmorphism 2.0 */
   .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+    @apply bg-white/[0.04] backdrop-blur-2xl border border-white/10 shadow-2xl;
   }
 
   .glass-darker {
-    @apply bg-black/40 backdrop-blur-2xl border border-white/5;
+    @apply bg-black/60 backdrop-blur-3xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.8)];
   }
 
   .glass-card {
-    @apply relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/10 to-transparent backdrop-blur-md border border-white/10 shadow-2xl transition-all duration-500;
+    @apply relative overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-transparent backdrop-blur-xl border border-white/10 shadow-2xl transition-all duration-500;
   }
 
   .glass-card:hover {
-    @apply -translate-y-2 border-primary/30 shadow-primary/20 bg-white/15;
+    @apply -translate-y-2 border-primary/40 bg-white/[0.12] shadow-[0_20px_40px_-15px_rgba(59,130,246,0.3)];
+  }
+
+  .glass-card-gold {
+    @apply relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/10 via-amber-500/[0.02] to-transparent backdrop-blur-xl border border-amber-500/30 shadow-2xl transition-all duration-500;
+  }
+
+  .glass-card-gold:hover {
+    @apply -translate-y-2 border-amber-400/60 shadow-[0_20px_40px_-15px_rgba(245,158,11,0.4)];
   }
 
   .text-glow {
-    text-shadow: 0 0 15px currentColor;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 40px rgba(139, 92, 246, 0.4);
+  }
+
+  .text-glow-gold {
+    text-shadow: 0 0 20px rgba(245, 158, 11, 0.6), 0 0 40px rgba(245, 158, 11, 0.3);
   }
 
   .bg-mesh {
     background-color: var(--background);
     background-image: 
-      radial-gradient(at 0% 0%, oklch(0.3 0.1 260 / 0.1) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, oklch(0.4 0.1 300 / 0.05) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, oklch(0.5 0.2 45 / 0.05) 0px, transparent 50%),
-      radial-gradient(at 0% 100%, oklch(0.2 0.05 250 / 0.05) 0px, transparent 50%);
+      radial-gradient(at 0% 0%, oklch(0.35 0.18 260 / 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, oklch(0.45 0.22 300 / 0.12) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, oklch(0.55 0.22 45 / 0.12) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, oklch(0.3 0.15 250 / 0.12) 0px, transparent 50%);
   }
 
   .hero-gradient-new {
-    background: radial-gradient(circle at 50% -20%, oklch(0.5 0.2 260 / 0.2), transparent 70%),
-                linear-gradient(to bottom, oklch(0.02 0.01 250), oklch(0.05 0.02 250));
+    background: radial-gradient(circle at 50% -20%, oklch(0.55 0.25 260 / 0.25), transparent 70%),
+                linear-gradient(to bottom, oklch(0.03 0.01 250), oklch(0.06 0.02 250));
   }
 
   .btn-premium {
-    @apply relative overflow-hidden px-8 py-3 rounded-full font-bold transition-all duration-300 active:scale-95;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    box-shadow: 0 4px 15px oklch(0.5 0.2 260 / 0.3);
+    @apply relative overflow-hidden px-8 py-3.5 rounded-2xl font-black uppercase tracking-wider transition-all duration-300 active:scale-95 shadow-[0_10px_30px_-10px_rgba(59,130,246,0.5)];
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
   }
 
   .btn-premium::before {
     content: '';
-    @apply absolute inset-0 bg-white/20 translate-x-[-100%] transition-transform duration-500;
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent translate-x-[-100%] transition-transform duration-700;
   }
 
   .btn-premium:hover::before {
     @apply translate-x-[100%];
+  }
+
+  .btn-gold {
+    @apply relative overflow-hidden px-8 py-3.5 rounded-2xl font-black uppercase tracking-wider text-black transition-all duration-300 active:scale-95 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.5)];
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
   }
 
   .border-glow {
@@ -165,22 +197,34 @@
   }
 
   .border-glow:hover::after {
-    @apply opacity-100 blur-sm;
+    @apply opacity-100 blur-md;
   }
 
   .vip-card-premium {
-    @apply relative border-secondary/30 bg-secondary/5 shadow-[0_0_40px_-15px_rgba(234,179,8,0.3)];
-    background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), transparent);
+    @apply relative border-secondary/40 bg-gradient-to-br from-secondary/15 via-secondary/5 to-transparent shadow-[0_0_50px_-15px_rgba(245,158,11,0.4)];
   }
 
   .vip-badge-glow {
-    @apply shadow-[0_0_15px_rgba(234,179,8,0.5)] border-secondary/50 bg-secondary/20 text-secondary;
+    @apply shadow-[0_0_20px_rgba(245,158,11,0.6)] border-secondary/60 bg-secondary/20 text-secondary;
   }
 
   .vip-border-shimmer {
     @apply absolute inset-0 -z-10;
-    background: linear-gradient(90deg, transparent, rgba(234, 179, 8, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.3), transparent);
     background-size: 200% 100%;
     animation: shimmer-fast 3s infinite linear;
+  }
+
+  /* Text Gradients */
+  .text-gradient-primary {
+    @apply bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-cyan {
+    @apply bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent;
   }
 }

@@ -1,8 +1,9 @@
 import { createClient } from "@/lib/supabase/server"
-import { Calendar, MapPin, Users, Zap } from "lucide-react"
+import { Calendar, MapPin, Users, Zap, Shield, Sparkles, Flame, Clock } from "lucide-react"
 import { format } from "date-fns"
 import { ka } from "date-fns/locale"
 import { ScheduleClient } from "@/components/schedule-client"
+import { Badge } from "@/components/ui/badge"
 
 export default async function SchedulePage() {
   const supabase = await createClient()
@@ -16,10 +17,10 @@ export default async function SchedulePage() {
   const user = userRes.data.user
   const schedules = schedulesRes.data
 
-  let userTeam = null // kept for fallback
+  let userTeam = null
   let allUserTeams: any[] = []
   let userVipStatus = null
-  let userTeamBySchedule: Record<string, any[]> = {} // map: schedule_id -> team[]
+  let userTeamBySchedule: Record<string, any[]> = {}
 
   if (user) {
     const [teamRes, vipRes] = await Promise.all([
@@ -44,8 +45,6 @@ export default async function SchedulePage() {
       userVipStatus = vipStatus
     }
 
-    // Fetch all requests for this user's teams to know which schedules they're in
-    // Get all teams this user leads
     const { data: teamsData } = await supabase
       .from("teams")
       .select("*")
@@ -60,7 +59,6 @@ export default async function SchedulePage() {
         .select("schedule_id, team_id, status, teams(*)")
         .in("team_id", teamIds)
 
-      // Build a map: schedule_id -> array of { team, status }
       requests?.forEach((r: any) => {
         if (!userTeamBySchedule[r.schedule_id]) {
           userTeamBySchedule[r.schedule_id] = []
@@ -71,69 +69,73 @@ export default async function SchedulePage() {
         })
       })
       
-      // Default userTeam to the first one found or null
       userTeam = allUserTeams[0]
     }
   }
 
   return (
-    <div className="min-h-screen py-32 px-4">
+    <div className="min-h-screen py-28 sm:py-32 px-4 selection:bg-primary/30">
       <div className="container mx-auto max-w-6xl">
-        <div className="mb-20 text-center animate-reveal">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] glass border border-primary/20 mb-8">
-            <Calendar className="w-10 h-10 text-primary" />
+        {/* Header */}
+        <div className="mb-16 text-center animate-reveal">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl glass border border-blue-500/30 mb-6 shadow-[0_0_30px_rgba(59,130,246,0.2)]">
+            <Calendar className="w-10 h-10 text-primary animate-pulse-glow" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-6 text-white tracking-tighter italic">
-            მატჩების <span className="text-primary tracking-normal">განრიგი</span>
+          <h1 className="text-5xl sm:text-7xl font-black mb-4 text-white tracking-tighter italic uppercase">
+            მატჩების <span className="text-gradient-cyan">განრიგი</span>
           </h1>
-          <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">
-            დაგეგმილი scrim მატჩები და ტურნირები
+          <p className="text-lg sm:text-xl text-slate-400 font-light max-w-2xl mx-auto italic">
+            დაგეგმილი scrim მატჩები, ტურნირები და ოთახების სლოტები 🏆
           </p>
         </div>
 
+        {/* Schedule List */}
         <div className="grid gap-8">
           {schedules && schedules.length > 0 ? (
             schedules.map((schedule, i) => (
               <div
                 key={schedule.id}
-                className="glass-card p-1 animate-reveal"
+                className="glass-card border border-white/15 animate-reveal hover:border-primary/40 transition-all duration-500"
                 style={{ animationDelay: `${i * 0.1}s` }}
               >
-                <div className="p-8">
+                <div className="p-6 sm:p-10">
                   <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
                     <div className="flex-1">
-                      <div className="flex items-center gap-4 mb-4">
-                        <h2 className="text-3xl font-black text-white italic tracking-tight">{schedule.title}</h2>
+                      <div className="flex flex-wrap items-center gap-3 mb-4">
+                        <h2 className="text-2xl sm:text-3xl font-black text-white italic tracking-tight uppercase">{schedule.title}</h2>
                         {userVipStatus && (
-                          <div className="flex items-center gap-1.5 bg-secondary/20 px-3 py-1 rounded-full text-secondary text-[10px] font-black uppercase tracking-widest border border-secondary/30">
-                            <Zap className="w-3 h-3" />
-                            VIP
-                          </div>
+                          <Badge variant="gold" className="px-3 py-1 text-[10px] font-black uppercase tracking-widest italic flex items-center gap-1">
+                            <Zap className="w-3 h-3 text-amber-300" /> VIP ACCESS
+                          </Badge>
                         )}
+                        <Badge className="bg-blue-500/20 text-blue-400 border border-blue-500/30 px-3 py-1 text-[10px] font-black uppercase tracking-widest italic">
+                          <Flame className="w-3.5 h-3.5 mr-1 text-blue-400" /> {(schedule as any).maps_count || 4} MAPS
+                        </Badge>
                       </div>
-                      <p className="text-muted-foreground font-light text-lg leading-relaxed max-w-xl">
-                        {schedule.description}
+                      <p className="text-slate-300 font-light text-base leading-relaxed max-w-xl">
+                        {schedule.description || "ოფიციალური Scrim მატჩები. დარეგისტრირდი შენს გუნდთან ერთად!"}
                       </p>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-start lg:items-center gap-6 lg:gap-12 p-6 rounded-2xl glass border border-white/5">
-                      <div className="space-y-4">
-                        <div className="flex items-center text-white/80 group">
-                          <div className="w-8 h-8 rounded-lg glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
+                    <div className="flex flex-col sm:flex-row items-start lg:items-center gap-6 lg:gap-10 p-5 rounded-2xl glass-darker border border-white/10">
+                      <div className="space-y-3">
+                        <div className="flex items-center text-slate-200 group">
+                          <div className="w-8 h-8 rounded-xl glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
                             <Calendar className="w-4 h-4 text-primary" />
                           </div>
                           <div>
-                            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Date</div>
-                            <div className="text-sm font-bold">{format(new Date(schedule.date), "PPP", { locale: ka })}</div>
+                            <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">თარიღი</div>
+                            <div className="text-sm font-black italic">{format(new Date(schedule.date), "PPP", { locale: ka })}</div>
                           </div>
                         </div>
-                        <div className="flex items-center text-white/80 group">
-                          <div className="w-8 h-8 rounded-lg glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
-                            <Calendar className="w-4 h-4 text-primary" />
+
+                        <div className="flex items-center text-slate-200 group">
+                          <div className="w-8 h-8 rounded-xl glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
+                            <Clock className="w-4 h-4 text-primary" />
                           </div>
                           <div>
-                            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Time</div>
-                            <div className="text-sm font-bold">
+                            <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">დრო</div>
+                            <div className="text-sm font-black italic">
                               {new Intl.DateTimeFormat('ka-GE', { 
                                 timeZone: 'Asia/Tbilisi', 
                                 hour: '2-digit', 
@@ -147,68 +149,65 @@ export default async function SchedulePage() {
 
                       <div className="h-px sm:h-12 w-full sm:w-px bg-white/10" />
 
-                      <div className="space-y-4">
+                      <div className="space-y-3">
                         {schedule.map_name && (
-                          <div className="flex items-center text-white/80 group">
-                            <div className="w-8 h-8 rounded-lg glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
+                          <div className="flex items-center text-slate-200 group">
+                            <div className="w-8 h-8 rounded-xl glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
                               <MapPin className="w-4 h-4 text-primary" />
                             </div>
                             <div>
-                              <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Map</div>
-                              <div className="text-sm font-bold">{schedule.map_name}</div>
+                              <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">რუკა</div>
+                              <div className="text-sm font-black italic">{schedule.map_name}</div>
                             </div>
                           </div>
                         )}
-                        <div className="flex items-center text-white/80 group">
-                          <div className="w-8 h-8 rounded-lg glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
+
+                        <div className="flex items-center text-slate-200 group">
+                          <div className="w-8 h-8 rounded-xl glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
                             <Users className="w-4 h-4 text-primary" />
                           </div>
                           <div>
-                            <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest leading-none mb-1">Quota</div>
-                            <div className="text-sm font-bold">Max {schedule.max_teams} Teams</div>
-                          </div>
-                        </div>
-                        <div className="flex items-center text-white/80 group">
-                          <div className="w-8 h-8 rounded-lg glass border border-primary/20 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">
-                            <Zap className="w-4 h-4 text-primary" />
-                          </div>
-                          <div>
-                            <div className="text-[10px] font-black text-primary/60 uppercase tracking-widest leading-none mb-1">Maps</div>
-                            <div className="text-sm font-bold text-primary">{(schedule as any).maps_count || 4} Maps</div>
+                            <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">კვოტა</div>
+                            <div className="text-sm font-black italic">MAX {schedule.max_teams} გუნდი</div>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div className="flex -space-x-3">
-                      {[...Array(5)].map((_, i) => (
-                        <div key={i} className="w-10 h-10 rounded-full border-2 border-background glass bg-gradient-to-br from-white/10 to-transparent" />
-                      ))}
-                      <div className="w-10 h-10 rounded-full border-2 border-background glass flex items-center justify-center text-[10px] font-black">
-                        +12
+                  <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="flex items-center gap-2">
+                      <div className="flex -space-x-3">
+                        {[...Array(4)].map((_, i) => (
+                          <div key={i} className="w-9 h-9 rounded-full border-2 border-background glass bg-gradient-to-br from-white/20 to-transparent flex items-center justify-center text-[10px] font-black">
+                            <Users className="w-3.5 h-3.5 text-blue-400" />
+                          </div>
+                        ))}
                       </div>
+                      <span className="text-xs font-black text-slate-400 italic uppercase tracking-wider ml-2">
+                        სლოტები ივსება
+                      </span>
                     </div>
-                      <ScheduleClient
-                        scheduleId={schedule.id}
-                        scheduleTitle={schedule.title}
-                        allUserTeams={allUserTeams || []}
-                        scheduleRequests={userTeamBySchedule[schedule.id] || []}
-                        user={user}
-                        registrationStatus={schedule.registration_status}
-                        logoRequired={schedule.logo_required}
-                        isUserVip={!!userVipStatus}
-                        mapsCount={(schedule as any).maps_count || 4}
-                      />
+
+                    <ScheduleClient
+                      scheduleId={schedule.id}
+                      scheduleTitle={schedule.title}
+                      allUserTeams={allUserTeams || []}
+                      scheduleRequests={userTeamBySchedule[schedule.id] || []}
+                      user={user}
+                      registrationStatus={schedule.registration_status}
+                      logoRequired={schedule.logo_required}
+                      isUserVip={!!userVipStatus}
+                      mapsCount={(schedule as any).maps_count || 4}
+                    />
                   </div>
                 </div>
               </div>
             ))
           ) : (
-            <div className="glass-card p-20 text-center border-dashed border-white/10 opacity-50">
-              <Calendar className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-              <p className="text-muted-foreground lowercase font-black tracking-widest">ამჟამად დაგეგმილი მატჩები არ არის</p>
+            <div className="glass-card p-16 text-center border-dashed border-white/10 opacity-70">
+              <Calendar className="w-14 h-14 text-slate-400 mx-auto mb-4" />
+              <p className="text-slate-300 font-black tracking-widest italic uppercase">ამჟამად დაგეგმილი მატჩები არ არის</p>
             </div>
           )}
         </div>

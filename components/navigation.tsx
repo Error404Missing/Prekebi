@@ -151,25 +151,25 @@ export function Navigation() {
   }
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-[95%] max-w-7xl">
-      <div className="glass-darker border border-white/10 rounded-2xl px-6 py-3 shadow-2xl backdrop-blur-3xl">
+    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[96%] max-w-7xl">
+      <div className="glass-darker border border-white/15 rounded-3xl px-5 sm:px-6 py-2.5 shadow-[0_15px_40px_rgba(0,0,0,0.8)] backdrop-blur-3xl">
         <div className="flex h-14 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="text-2xl font-black tracking-tighter text-white group-hover:scale-105 transition-transform duration-300 flex items-center gap-2">
-                PUBG<span className="text-primary italic">ARENA</span>
-                <span className="text-[8px] bg-primary/20 text-primary px-1.5 py-0.5 rounded border border-primary/20">V2.0</span>
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="text-2xl sm:text-3xl font-black tracking-tighter text-white group-hover:scale-105 transition-transform duration-300 flex items-center gap-2 italic">
+                PUBG<span className="text-gradient-cyan">ARENA</span>
+                <span className="text-[9px] bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full border border-blue-500/30 font-black not-italic">V2.0</span>
               </div>
             </Link>
             {liveInfo?.isLive && (
               <Link
                 href={liveInfo.url}
                 target="_blank"
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-rose-500 text-white text-[8px] font-black uppercase tracking-widest animate-pulse border border-rose-400/50 hover:bg-rose-600 transition-all hover:scale-110 shadow-[0_0_15px_rgba(244,63,94,0.3)]"
+                className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500 text-white text-[9px] font-black uppercase tracking-widest animate-pulse border border-rose-400/60 hover:bg-rose-600 transition-all hover:scale-105 shadow-[0_0_20px_rgba(244,63,94,0.5)] italic"
               >
-                <div className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_5px_white]" />
-                Live Now
+                <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_white]" />
+                LIVE NOW
               </Link>
             )}
           </div>
