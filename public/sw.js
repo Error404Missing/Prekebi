@@ -1,17 +1,25 @@
-const CACHE_NAME = 'pubg-arena-v1'
+const CACHE_NAME = 'pubg-arena-v2'
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
 })
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(clients.claim())
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cache) => {
+          if (cache !== CACHE_NAME) {
+            return caches.delete(cache)
+          }
+        })
+      )
+    }).then(() => clients.claim())
+  )
 })
 
 self.addEventListener('fetch', (event) => {
-  // Network-first strategy for all requests (always show latest site content)
   event.respondWith(
-    fetch(event.request)
-      .catch(() => caches.match(event.request))
+    fetch(event.request).catch(() => caches.match(event.request))
   )
 })
