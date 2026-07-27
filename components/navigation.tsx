@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Menu, X, KeyRound, Users, Shield, LogOut, Wallet, Plus } from "lucide-react"
+import { Menu, X, KeyRound, Users, Shield, LogOut, Wallet, Plus, Home, Calendar, Radio, User, Trophy } from "lucide-react"
 import { useState, useEffect } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { NotificationBell } from "@/components/notification-bell"
@@ -354,6 +354,43 @@ export function Navigation() {
            </div>
         </div>
       )}
+
+      {/* Mobile Bottom Tab Bar (Native App Style) */}
+      <div className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[999] w-[94%] max-w-md glass-darker border border-white/10 rounded-2xl p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
+        <div className="grid grid-cols-5 gap-1">
+          {[
+            { href: "/", label: "მთავარი", icon: Home },
+            { href: "/schedule", label: "განრიგი", icon: Calendar },
+            { href: "/teams", label: "გუნდები", icon: Users },
+            { 
+              href: userRole === "manager" || isAdmin ? "/room-info" : "/results", 
+              label: userRole === "manager" || isAdmin ? "ROOM" : "შედეგი", 
+              icon: userRole === "manager" || isAdmin ? Radio : Trophy, 
+              highlight: userRole === "manager" || isAdmin 
+            },
+            { href: user ? "/profile" : "/auth/login", label: user ? "პროფილი" : "შესვლა", icon: User }
+          ].map((tab) => {
+            const Icon = tab.icon
+            const isActive = pathname === tab.href
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all ${
+                  isActive
+                    ? 'text-primary bg-primary/10 font-bold scale-105'
+                    : tab.highlight
+                    ? 'text-red-400 bg-red-500/10'
+                    : 'text-white/60 hover:text-white'
+                }`}
+              >
+                <Icon className={`w-5 h-5 ${isActive ? 'text-primary' : tab.highlight ? 'text-red-400 animate-pulse' : ''}`} />
+                <span className="text-[9px] font-black uppercase tracking-wider mt-1 truncate max-w-full italic">{tab.label}</span>
+              </Link>
+            )
+          })}
+        </div>
+      </div>
     </nav>
   )
 }
