@@ -97,18 +97,24 @@ export function AdminRequestActions({ requestId, teamId: initialTeamId }: AdminR
           return
         }
 
-        // Set the slot
+        // Set the slot on scrim_requests
         await supabase
           .from("scrim_requests")
-          .update({ slot_number: slot })
+          .update({ slot_number: slot, status: "approved" })
           .eq("id", requestId)
-      }
 
-      // Also update team status to approved
-      await supabase
-        .from("teams")
-        .update({ status: "approved" })
-        .eq("id", teamId)
+        // Also update team status AND slot_number on teams table
+        await supabase
+          .from("teams")
+          .update({ status: "approved", slot_number: slot })
+          .eq("id", teamId)
+      } else {
+        // Also update team status to approved
+        await supabase
+          .from("teams")
+          .update({ status: "approved" })
+          .eq("id", teamId)
+      }
     }
 
     // 4. Send notification to team leader + Update Role
