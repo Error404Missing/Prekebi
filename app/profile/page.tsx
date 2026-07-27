@@ -232,7 +232,7 @@ export default function ProfilePage() {
 
       if (uploadError) {
          console.error(`Upload ${type} error:`, uploadError)
-         setToast({ message: `${type === 'avatar' ? 'ფოტოს' : 'ბანერის'} ატვირთვა ვერ მოხერხდა`, type: 'error' })
+         setToast({ message: `${type === 'avatar' ? 'ფოტოს' : 'ბანერის'} ატვირთვა ვერ მოხერხდა (${uploadError.message})`, type: 'error' })
          setIsUploading({ type: null })
          return
       }
