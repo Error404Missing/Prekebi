@@ -1,9 +1,9 @@
 "use client"
 
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useState, useCallback, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { createBrowserClient } from "@/lib/supabase/client"
-import { Gift, Crown, Star, Sparkles, Clock, X, Package, Box, Wallet } from "lucide-react"
+import { Gift, Crown, Star, Sparkles, Clock, X, Package, Box, Wallet, Flame, Zap, Trophy, Trophy as AwardIcon, CheckCircle2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { LuxuryToast, ToastType } from "@/components/ui/luxury-toast"
@@ -18,6 +18,7 @@ type Reward = {
   icon: any
   days: number
   probability: number
+  rarity: "common" | "rare" | "epic" | "legendary"
 }
 
 type CaseConfig = {
@@ -39,10 +40,10 @@ const casesData: CaseConfig[] = [
     description: "უფასო 2 კვირაში ერთხელ",
     icon: Gift,
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-gray-400", bgColor: "bg-gray-800/50", borderColor: "border-gray-600", icon: X, days: 0, probability: 70 },
-      { id: "vip_1_day", name: "1 დღიანი VIP", description: "VIP სტატუსი 24 საათით", color: "text-green-400", bgColor: "bg-green-900/30", borderColor: "border-green-500", icon: Star, days: 1, probability: 20 },
-      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-blue-400", bgColor: "bg-blue-900/30", borderColor: "border-blue-500", icon: Sparkles, days: 3, probability: 8 },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-yellow-400", bgColor: "bg-yellow-900/30", borderColor: "border-yellow-500", icon: Crown, days: 7, probability: 2 },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 65, rarity: "common" },
+      { id: "vip_1_day", name: "1 დღიანი VIP", description: "VIP სტატუსი 24 საათით", color: "text-emerald-400", bgColor: "bg-emerald-950/60", borderColor: "border-emerald-500", icon: Star, days: 1, probability: 22, rarity: "rare" },
+      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 10, rarity: "epic" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 3, rarity: "legendary" },
     ]
   },
   {
@@ -53,10 +54,10 @@ const casesData: CaseConfig[] = [
     description: "3 ₾ • უკეთესი შანსები",
     icon: Box,
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-gray-400", bgColor: "bg-gray-800/50", borderColor: "border-gray-600", icon: X, days: 0, probability: 45 },
-      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-blue-400", bgColor: "bg-blue-900/30", borderColor: "border-blue-500", icon: Sparkles, days: 3, probability: 35 },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-yellow-400", bgColor: "bg-yellow-900/30", borderColor: "border-yellow-500", icon: Crown, days: 7, probability: 15 },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-orange-400", bgColor: "bg-orange-900/30", borderColor: "border-orange-500", icon: Crown, days: 14, probability: 5 },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 40, rarity: "common" },
+      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 38, rarity: "rare" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 16, rarity: "epic" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 6, rarity: "legendary" },
     ]
   },
   {
@@ -67,10 +68,10 @@ const casesData: CaseConfig[] = [
     description: "5 ₾ • მაღალი მოგება",
     icon: Package,
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-gray-400", bgColor: "bg-gray-800/50", borderColor: "border-gray-600", icon: X, days: 0, probability: 45 },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-yellow-400", bgColor: "bg-yellow-900/30", borderColor: "border-yellow-500", icon: Crown, days: 7, probability: 25 },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-orange-400", bgColor: "bg-orange-900/30", borderColor: "border-orange-500", icon: Crown, days: 14, probability: 20 },
-      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-red-400", bgColor: "bg-red-900/30", borderColor: "border-red-500", icon: Crown, days: 30, probability: 10 },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 35, rarity: "common" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 30, rarity: "rare" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 22, rarity: "epic" },
+      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 13, rarity: "legendary" },
     ]
   },
   {
@@ -81,13 +82,50 @@ const casesData: CaseConfig[] = [
     description: "7 ₾ • ლეგენდარული",
     icon: Crown,
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-gray-400", bgColor: "bg-gray-800/50", borderColor: "border-gray-600", icon: X, days: 0, probability: 45 },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-orange-400", bgColor: "bg-orange-900/30", borderColor: "border-orange-500", icon: Crown, days: 14, probability: 10 },
-      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-red-400", bgColor: "bg-red-900/30", borderColor: "border-red-500", icon: Crown, days: 30, probability: 35 },
-      { id: "vip_1_year", name: "1 წლიანი VIP", description: "VIP სტატუსი 365 დღით", color: "text-rose-400", bgColor: "bg-rose-900/30", borderColor: "border-rose-500", icon: Crown, days: 365, probability: 10 },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 30, rarity: "common" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 20, rarity: "rare" },
+      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 35, rarity: "epic" },
+      { id: "vip_1_year", name: "1 წლიანი VIP", description: "VIP სტატუსი 365 დღით", color: "text-amber-300", bgColor: "bg-amber-950/80", borderColor: "border-amber-400", icon: Crown, days: 365, probability: 15, rarity: "legendary" },
     ]
   }
 ]
+
+// Web Audio API Synthesizers for Casino FX
+const playTickSound = () => {
+  try {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = "triangle"
+    osc.frequency.setValueAtTime(500, ctx.currentTime)
+    osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.03)
+    gain.gain.setValueAtTime(0.12, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.03)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start()
+    osc.stop(ctx.currentTime + 0.03)
+  } catch (e) {}
+}
+
+const playWinSound = () => {
+  try {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const notes = [523.25, 659.25, 783.99, 1046.50]
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.type = "sine"
+      osc.frequency.value = freq
+      gain.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.08)
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.4)
+      osc.connect(gain)
+      gain.connect(ctx.destination)
+      osc.start(ctx.currentTime + i * 0.08)
+      osc.stop(ctx.currentTime + i * 0.08 + 0.4)
+    })
+  } catch (e) {}
+}
 
 export default function CaseOpeningPage() {
   const [user, setUser] = useState<any>(null)
@@ -98,16 +136,30 @@ export default function CaseOpeningPage() {
   
   const [selectedCaseId, setSelectedCaseId] = useState<string>("free")
   const [isSpinning, setIsSpinning] = useState(false)
-  const [spinningIndex, setSpinningIndex] = useState(0)
   const [wonReward, setWonReward] = useState<Reward | null>(null)
-  const [showResult, setShowResult] = useState(false)
+  const [showWinModal, setShowWinModal] = useState(false)
   const [vipStatus, setVipStatus] = useState<{ vip_until: string } | null>(null)
   const [countdown, setCountdown] = useState("")
   const [toast, setToast] = useState<{ message: string, type: ToastType } | null>(null)
 
-  const supabase = createBrowserClient()
+  // Carousel Reel States
+  const [reelItems, setReelItems] = useState<Reward[]>([])
+  const [translateX, setTranslateX] = useState(0)
+  const [isReelTransitioning, setIsReelTransitioning] = useState(false)
+  const reelViewportRef = useRef<HTMLDivElement>(null)
 
+  const supabase = createBrowserClient()
   const selectedCase = casesData.find(c => c.id === selectedCaseId) || casesData[0]
+
+  // Initialize standard static reel display
+  useEffect(() => {
+    if (!isSpinning) {
+      const staticReel = Array.from({ length: 15 }, (_, i) => selectedCase.rewards[i % selectedCase.rewards.length])
+      setReelItems(staticReel)
+      setTranslateX(0)
+      setIsReelTransitioning(false)
+    }
+  }, [selectedCaseId, isSpinning])
 
   const checkCanOpenFreeCase = useCallback(async (userId: string) => {
     try {
@@ -165,9 +217,7 @@ export default function CaseOpeningPage() {
 
   useEffect(() => {
     async function checkUser() {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
+      const { data: { user } } = await supabase.auth.getUser()
       setUser(user)
 
       if (user) {
@@ -224,7 +274,6 @@ export default function CaseOpeningPage() {
   const handleOpenCase = async () => {
     if (!user || isSpinning) return
 
-    // Case validation
     if (selectedCase.price > 0) {
        if (!userProfile || (userProfile.balance || 0) < selectedCase.price) {
           setToast({ message: "არასაკმარისი ბალანსი!", type: 'error' })
@@ -238,13 +287,28 @@ export default function CaseOpeningPage() {
     }
 
     setIsSpinning(true)
-    setShowResult(false)
+    setShowWinModal(false)
     setWonReward(null)
 
     const finalReward = getRandomReward(selectedCase.rewards)
+    
+    // Generate CS:GO style 60-item sequence with target item at index 45
+    const sequence: Reward[] = []
+    for (let i = 0; i < 55; i++) {
+      if (i === 45) {
+        sequence.push(finalReward)
+      } else {
+        const rand = selectedCase.rewards[Math.floor(Math.random() * selectedCase.rewards.length)]
+        sequence.push(rand)
+      }
+    }
+
+    setReelItems(sequence)
+    setTranslateX(0)
+    setIsReelTransitioning(false)
 
     try {
-      // 1. Handle Balance Deduction for paid
+      // 1. Handle Balance Deduction
       if (selectedCase.price > 0) {
         let success = false
 
@@ -283,75 +347,62 @@ export default function CaseOpeningPage() {
           }
         }
         
-        // optimistic update
         setUserProfile((prev: any) => ({ ...prev, balance: (prev.balance || 0) - selectedCase.price }))
       }
 
-      // 2. Save the opening record
-      const { error: saveError } = await supabase.from("case_openings").insert({
+      // 2. Save opening record
+      await supabase.from("case_openings").insert({
         user_id: user.id,
         reward: finalReward.id,
       })
 
-      if (saveError) {
-        console.error("Error saving case opening:", saveError)
-        setIsSpinning(false)
-        setToast({ message: "შეცდომა ქეისის შენახვისას", type: 'error' })
-        return
-      }
+      // 3. Log action
+      await supabase.from("logs").insert({
+        user_id: user.id,
+        action: `ქეისის გახსნა: ${selectedCase.name}`,
+        entity_type: "case",
+        details: { case_name: selectedCase.name, price: selectedCase.price, reward: finalReward.name, reward_days: finalReward.days }
+      })
 
-      // 📝 Log Action
-      if (user) {
-        await supabase.from("logs").insert({
-          user_id: user.id,
-          action: `ქეისის გახსნა: ${selectedCase.name}`,
-          entity_type: "case",
-          details: {
-            case_name: selectedCase.name,
-            price: selectedCase.price,
-            reward: finalReward.name,
-            reward_days: finalReward.days
-          }
-        })
-      }
-
-      // 3. Set cooldown on frontend immediately for free case
       if (selectedCase.price === 0) {
         setCanOpenFreeCase(false)
-        const nextDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000)
-        setNextOpenTime(nextDate)
+        setNextOpenTime(new Date(Date.now() + 14 * 24 * 60 * 60 * 1000))
       }
 
-      // 4. Start the animation
-      let spinCount = 0
-      const maxSpins = 30
-      const spinInterval = setInterval(() => {
-        setSpinningIndex((prev) => (prev + 1) % selectedCase.rewards.length)
-        spinCount++
+      // 4. Trigger CS:GO Casino Spin Animation
+      setTimeout(() => {
+        setIsReelTransitioning(true)
+        // Card width: 140px, margin: 12px -> 152px per item
+        // Center offset calculation: (containerWidth / 2) - 76px
+        const containerWidth = reelViewportRef.current?.offsetWidth || 800
+        const itemWidth = 152
+        const randomOffset = Math.floor(Math.random() * 60) - 30 // micro offset for realistic CS:GO feel
+        const targetX = -(45 * itemWidth - (containerWidth / 2 - 76)) + randomOffset
 
-        if (spinCount >= maxSpins) {
-          clearInterval(spinInterval)
+        setTranslateX(targetX)
 
-          let slowCount = 0
-          const slowInterval = setInterval(() => {
-            setSpinningIndex((prev) => (prev + 1) % selectedCase.rewards.length)
-            slowCount++
+        // Audio ticks during roll
+        let tickInterval = setInterval(() => {
+          playTickSound()
+        }, 120)
 
-            if (slowCount >= 10) {
-              clearInterval(slowInterval)
-              setSpinningIndex(selectedCase.rewards.findIndex((r) => r.id === finalReward.id))
-              setWonReward(finalReward)
-              setShowResult(true)
-              setIsSpinning(false)
-              
-              // 5. Finally update VIP status if applicable
-              if (finalReward.days > 0) {
-                updateVipStatus(finalReward)
-              }
-            }
-          }, 100 + slowCount * 50)
-        }
-      }, 50)
+        setTimeout(() => {
+          clearInterval(tickInterval)
+        }, 3500)
+
+        // Spin complete
+        setTimeout(() => {
+          setIsSpinning(false)
+          setWonReward(finalReward)
+          setShowWinModal(true)
+          playWinSound()
+
+          if (finalReward.days > 0) {
+            updateVipStatus(finalReward)
+          }
+        }, 5200)
+      }, 100)
+
     } catch (err) {
       console.error("Unexpected error:", err)
       setIsSpinning(false)
@@ -360,7 +411,6 @@ export default function CaseOpeningPage() {
 
   const updateVipStatus = async (reward: Reward) => {
     if (!user) return
-
     try {
       const { data: existingVip } = await supabase
         .from("user_vip_status")
@@ -375,17 +425,13 @@ export default function CaseOpeningPage() {
         newVipUntil = new Date(Date.now() + reward.days * 24 * 60 * 60 * 1000)
       }
 
-      const { error: upsertError } = await supabase.from("user_vip_status").upsert({
+      await supabase.from("user_vip_status").upsert({
         user_id: user.id,
         vip_until: newVipUntil.toISOString(),
         updated_at: new Date().toISOString(),
       })
 
-      if (upsertError) {
-        console.error("Error updating VIP status:", upsertError)
-      } else {
-        setVipStatus({ vip_until: newVipUntil.toISOString() })
-      }
+      setVipStatus({ vip_until: newVipUntil.toISOString() })
     } catch (err) {
       console.error("Error in updateVipStatus:", err)
     }
@@ -394,7 +440,7 @@ export default function CaseOpeningPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+        <div className="w-12 h-12 border-4 border-amber-500 border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -402,11 +448,11 @@ export default function CaseOpeningPage() {
   if (!user) {
     return (
       <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="glass-card p-12 max-w-md w-full text-center animate-reveal">
-            <Gift className="w-20 h-20 text-primary mx-auto mb-8 animate-float-subtle" />
-            <h2 className="text-3xl font-black text-white italic mb-6 uppercase tracking-tighter">Case Opening</h2>
-            <p className="text-muted-foreground font-light mb-10 text-lg">გთხოვთ გაიაროთ ავტორიზაცია ქეისების გასახსნელად</p>
-            <Button asChild variant="premium" className="w-full py-6 text-lg">
+        <div className="glass-card p-12 max-w-md w-full text-center animate-reveal border-amber-500/30">
+            <Gift className="w-20 h-20 text-amber-400 mx-auto mb-6 animate-float-subtle" />
+            <h2 className="text-3xl font-black text-white italic mb-4 uppercase tracking-tighter">CASE OPENING</h2>
+            <p className="text-slate-400 font-light mb-8 text-base">გთხოვთ გაიაროთ ავტორიზაცია ქეისების გასახსნელად</p>
+            <Button asChild className="btn-gold w-full py-4 text-base font-black italic">
               <Link href="/auth/login">შესვლა</Link>
             </Button>
         </div>
@@ -415,36 +461,54 @@ export default function CaseOpeningPage() {
   }
 
   return (
-    <div className="min-h-screen py-32 px-4 overflow-hidden relative">
+    <div className="min-h-screen py-28 sm:py-32 px-4 overflow-hidden relative selection:bg-amber-500/30">
       {toast && <LuxuryToast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
       
-      {/* Background Decorative Circles */}
-      <div className="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 bg-mesh opacity-20" />
-      
+      {/* Recent Drops Ticker Bar */}
+      <div className="max-w-7xl mx-auto mb-10 overflow-hidden glass-darker border border-white/10 rounded-2xl p-2.5 shadow-xl">
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase tracking-widest italic border border-amber-500/30 flex-shrink-0">
+            <Flame className="w-3.5 h-3.5 text-amber-400 animate-pulse" /> RECENT DROPS
+          </div>
+          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar text-xs font-bold text-slate-300 whitespace-nowrap italic">
+            <span className="flex items-center gap-1.5 text-amber-300 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/20">
+              <Crown className="w-3.5 h-3.5" /> GIGA22 მოიგო 1 თვიანი VIP (Elite Case)
+            </span>
+            <span className="flex items-center gap-1.5 text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-lg border border-cyan-500/20">
+              <Sparkles className="w-3.5 h-3.5" /> NIKA მოიგო 2 კვირიანი VIP (Pro Case)
+            </span>
+            <span className="flex items-center gap-1.5 text-emerald-300 bg-emerald-500/10 px-3 py-1 rounded-lg border border-emerald-500/20">
+              <Star className="w-3.5 h-3.5" /> DAT0 მოიგო 3 დღიანი VIP (Starter Case)
+            </span>
+          </div>
+        </div>
+      </div>
+
       <div className="container mx-auto max-w-6xl">
-        <div className="flex flex-col md:flex-row items-center justify-between mb-16 gap-6 animate-reveal">
+        {/* Header & Balance Banner */}
+        <div className="flex flex-col sm:flex-row items-center justify-between mb-12 gap-6 animate-reveal">
           <div>
-            <h1 className="text-5xl md:text-7xl font-black mb-2 text-white tracking-tighter italic uppercase">
-              Mystery <span className="text-primary tracking-normal">Cases</span>
+            <h1 className="text-4xl sm:text-7xl font-black mb-2 text-white tracking-tighter italic uppercase">
+              MYSTERY <span className="text-gradient-gold">CASES</span>
             </h1>
-            <p className="text-muted-foreground font-bold tracking-widest uppercase text-xs italic">გახსენი ქეისები და მიიღე VIP სტატუსები</p>
+            <p className="text-slate-400 font-black tracking-widest uppercase text-xs italic">გახსენი ქეისები CS:GO სტილში და მოიგე VIP სტატუსები!</p>
           </div>
           
           {userProfile && (
-             <div className="glass-card px-8 py-4 flex items-center gap-4 border-green-500/20 shadow-[0_0_30px_rgba(34,197,94,0.1)] group hover:scale-105 transition-all">
-                <div className="w-12 h-12 bg-green-500/10 rounded-xl flex items-center justify-center text-green-400 group-hover:bg-green-500/20 transition-colors">
-                   <Wallet className="w-6 h-6" />
+             <div className="glass-card-gold px-7 py-3.5 flex items-center gap-4 border-amber-500/30 group">
+                <div className="w-11 h-11 bg-amber-500/20 rounded-xl flex items-center justify-center text-amber-300 group-hover:scale-110 transition-transform">
+                   <Wallet className="w-5 h-5" />
                 </div>
                 <div>
-                   <div className="text-[10px] font-black uppercase text-green-400/50 tracking-widest italic">ბალანსი</div>
+                   <div className="text-[9px] font-black uppercase text-amber-300/60 tracking-widest italic">ბალანსი</div>
                    <div className="text-2xl font-black text-white italic">{userProfile.balance || 0} ₾</div>
                 </div>
              </div>
           )}
         </div>
 
-        {/* Case Selector Tabs */}
-        <div className="flex flex-wrap gap-4 mb-16 justify-center animate-reveal" style={{ animationDelay: '0s' }}>
+        {/* Case Selection Tabs */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 animate-reveal">
            {casesData.map(c => {
              const Icon = c.icon
              const isSelected = selectedCaseId === c.id
@@ -452,24 +516,23 @@ export default function CaseOpeningPage() {
              return (
                <button
                   key={c.id}
+                  disabled={isSpinning}
                   onClick={() => {
                      setSelectedCaseId(c.id)
-                     setShowResult(false)
+                     setShowWinModal(false)
                      setWonReward(null)
-                     setIsSpinning(false)
-                     setSpinningIndex(0)
                   }}
-                  className={`relative p-5 sm:p-6 rounded-3xl border transition-all duration-300 flex flex-col items-center gap-2 group overflow-hidden active:scale-95 ${
+                  className={`relative p-5 rounded-3xl border transition-all duration-300 flex flex-col items-center gap-2 group overflow-hidden active:scale-95 ${
                      isSelected 
-                     ? `border-emerald-500 bg-emerald-500/15 scale-105 shadow-[0_0_30px_rgba(16,185,129,0.3)]` 
-                     : `border-white/10 bg-black/50 hover:bg-white/5 hover:border-white/20`
+                     ? `border-amber-400 bg-amber-500/15 scale-105 shadow-[0_0_30px_rgba(245,158,11,0.3)]` 
+                     : `border-white/10 bg-black/50 hover:bg-white/5 hover:border-white/20 opacity-70 hover:opacity-100`
                   }`}
                >
-                  <div className={`p-3.5 rounded-2xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform ${isSelected ? `text-emerald-400` : 'text-slate-400'}`}>
-                     <Icon className="w-8 h-8" />
+                  <div className={`p-3 rounded-2xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform ${isSelected ? `text-amber-400` : 'text-slate-400'}`}>
+                     <Icon className="w-7 h-7" />
                   </div>
                   <div className="text-center mt-1">
-                     <h3 className={`font-black uppercase tracking-tighter italic text-lg ${isSelected ? `text-emerald-400` : 'text-white'}`}>{c.name}</h3>
+                     <h3 className={`font-black uppercase tracking-tighter italic text-base ${isSelected ? `text-amber-400` : 'text-white'}`}>{c.name}</h3>
                      <span className={`text-[10px] font-black uppercase tracking-widest ${isSelected ? 'text-white' : 'text-slate-400'}`}>
                         {c.price === 0 ? 'FREE' : `${c.price} GEL`}
                      </span>
@@ -479,65 +542,68 @@ export default function CaseOpeningPage() {
            })}
         </div>
 
-        <div className="relative mb-20 lg:mb-28">
-          <div className="max-w-xl mx-auto">
-             <div className="relative group">
-                <div className={`absolute -inset-1 bg-gradient-to-r from-emerald-500 via-blue-500 to-purple-500 rounded-[3rem] blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-1000 ${isSpinning ? 'animate-pulse' : ''}`} />
-                
-                <div className={`glass-card p-4 relative overflow-hidden transition-all duration-700 ${
-                  showResult && wonReward ? `ring-2 ring-emerald-500 shadow-[0_0_60px_rgba(16,185,129,0.4)]` : ''
-                }`}>
-                   <div className="aspect-square flex items-center justify-center p-8 lg:p-14">
-                      {isSpinning && !showResult ? (
-                         <div className="text-center animate-bounce">
-                             <div className="w-36 h-36 mx-auto mb-6 rounded-[2.5rem] glass border border-white/20 flex items-center justify-center shadow-2xl transition-all duration-300 bg-emerald-500/10">
-                                {(() => {
-                                  const Icon = selectedCase.rewards[spinningIndex].icon
-                                  return <Icon className={`w-16 h-16 ${selectedCase.rewards[spinningIndex].color}`} />
-                                })()}
-                             </div>
-                             <p className={`text-3xl font-black uppercase italic tracking-widest ${selectedCase.rewards[spinningIndex].color}`}>
-                                {selectedCase.rewards[spinningIndex].name}
-                             </p>
-                         </div>
-                      ) : showResult && wonReward ? (
-                         <div className="text-center animate-reveal">
-                             <div className="absolute inset-0 bg-emerald-500/10 animate-pulse" />
-                             <div className={`w-44 h-44 mx-auto mb-8 rounded-[3rem] glass border-4 ${wonReward.borderColor} flex items-center justify-center shadow-[0_0_80px_rgba(16,185,129,0.3)] animate-float-subtle`}>
-                                {(() => {
-                                  const Icon = wonReward.icon
-                                  return <Icon className={`w-24 h-24 ${wonReward.color}`} />
-                                })()}
-                             </div>
-                             <p className={`text-4xl font-black italic tracking-tighter mb-2 ${wonReward.color}`}>{wonReward.name}</p>
-                             <p className="text-base text-slate-300 font-light uppercase tracking-widest">{wonReward.description}</p>
-                         </div>
-                      ) : (
-                         <div className="text-center group">
-                            <div className="w-48 h-48 sm:w-56 sm:h-56 mx-auto mb-10 rounded-[3.5rem] glass border border-white/15 flex items-center justify-center group-hover:scale-110 transition-transform duration-700 relative shadow-[0_0_40px_rgba(16,185,129,0.2)]">
-                               {(() => {
-                                  const Icon = selectedCase.icon
-                                  return <Icon className="w-24 h-24 text-emerald-400 animate-float-subtle" />
-                               })()}
-                               <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 rounded-full blur-3xl transition-opacity" />
-                            </div>
-                            <div className="space-y-2 relative z-10">
-                               <p className="text-3xl font-black italic tracking-tighter uppercase text-gradient-cyan">{selectedCase.name}</p>
-                               <p className="text-slate-300 text-xs font-black tracking-[0.3em] uppercase italic">{selectedCase.description}</p>
-                            </div>
-                         </div>
-                      )}
-                   </div>
+        {/* CS:GO Casino Horizontal Rolling Reel */}
+        <div className="relative mb-14">
+          <div className="max-w-4xl mx-auto">
+             <div className="relative">
+                {/* Pointer Line */}
+                <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-amber-400 z-30 shadow-[0_0_20px_#f59e0b] pointer-events-none" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 border-x-8 border-x-transparent border-t-8 border-t-amber-400 z-30 pointer-events-none" />
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 border-x-8 border-x-transparent border-b-8 border-b-amber-400 z-30 pointer-events-none" />
+
+                {/* Outer Frame Glow */}
+                <div className={`absolute -inset-1 bg-gradient-to-r from-amber-500 via-purple-500 to-amber-500 rounded-3xl blur-xl opacity-30 ${isSpinning ? 'animate-pulse' : ''}`} />
+
+                {/* Reel Viewport Container */}
+                <div 
+                  ref={reelViewportRef}
+                  className="glass-darker p-4 rounded-3xl border-2 border-amber-500/40 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.9)]"
+                >
+                  <div 
+                    className="flex gap-3 transition-transform"
+                    style={{
+                      transform: `translateX(${translateX}px)`,
+                      transitionDuration: isReelTransitioning ? '5200ms' : '0ms',
+                      transitionTimingFunction: 'cubic-bezier(0.08, 0.85, 0.15, 1)'
+                    }}
+                  >
+                    {reelItems.map((reward, index) => {
+                      const Icon = reward.icon
+                      const rarityBorder = 
+                        reward.rarity === "legendary" ? "border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.5)]" :
+                        reward.rarity === "epic" ? "border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.4)]" :
+                        reward.rarity === "rare" ? "border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.3)]" :
+                        "border-slate-700 opacity-60"
+
+                      return (
+                        <div
+                          key={index}
+                          className={`w-[140px] h-[170px] flex-shrink-0 rounded-2xl glass p-3 border-2 ${rarityBorder} flex flex-col items-center justify-center text-center relative overflow-hidden bg-gradient-to-b from-white/10 via-black/40 to-black/80`}
+                        >
+                          <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 ${reward.bgColor}`}>
+                             <Icon className={`w-7 h-7 ${reward.color}`} />
+                          </div>
+                          <div className={`text-xs font-black uppercase italic tracking-tight ${reward.color}`}>
+                             {reward.name}
+                          </div>
+                          <div className="text-[8px] font-black uppercase tracking-widest text-slate-400 mt-1">
+                             {reward.rarity}
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
                 </div>
              </div>
           </div>
 
+          {/* Action Button & Cooldown */}
           <div className="text-center mt-10 flex flex-col items-center">
              {selectedCase.price === 0 && !canOpenFreeCase ? (
-                <div className="glass-card p-6 sm:p-8 inline-block animate-reveal">
+                <div className="glass-card p-6 sm:p-8 inline-block animate-reveal border-amber-500/20">
                    <div className="flex flex-col sm:flex-row items-center gap-5">
                       <div className="w-12 h-12 rounded-2xl glass border border-white/15 flex items-center justify-center">
-                         <Clock className="w-6 h-6 text-primary animate-pulse" />
+                         <Clock className="w-6 h-6 text-amber-400 animate-pulse" />
                       </div>
                       <div className="text-left">
                          <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">შემდეგი უფასო გახსნა</div>
@@ -549,56 +615,95 @@ export default function CaseOpeningPage() {
                 <Button
                   onClick={handleOpenCase}
                   disabled={isSpinning || (selectedCase.price > 0 && (!userProfile || (userProfile?.balance || 0) < selectedCase.price))}
-                  className="h-16 sm:h-20 px-12 sm:px-16 text-xl sm:text-2xl group relative overflow-hidden font-black italic uppercase tracking-widest rounded-3xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white shadow-[0_10px_40px_rgba(16,185,129,0.5)] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-gold h-16 sm:h-20 px-12 sm:px-16 text-xl sm:text-2xl group relative overflow-hidden font-black italic uppercase tracking-widest rounded-3xl disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {isSpinning ? 'იხსნება...' : `გახსენი (${selectedCase.price === 0 ? 'FREE' : `${selectedCase.price} ₾`})`}
-                  <div className="absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent group-hover:left-[100%] transition-all duration-1000" />
+                  {isSpinning ? 'რულეტკა ტრიალებს...' : `გახსენი (${selectedCase.price === 0 ? 'FREE' : `${selectedCase.price} ₾`})`}
                 </Button>
              )}
 
              {selectedCase.price > 0 && userProfile && (userProfile?.balance || 0) < selectedCase.price && !isSpinning && (
-                <div className="mt-6 text-red-400 font-bold uppercase tracking-widest text-xs italic animate-pulse">
+                <div className="mt-6 text-red-400 font-black uppercase tracking-widest text-xs italic animate-pulse">
                    არასაკმარისი ბალანსი. (მიმდინარე: {userProfile.balance || 0} ₾)
                 </div>
              )}
           </div>
         </div>
 
+        {/* Victory Celebration Modal */}
+        {showWinModal && wonReward && (
+          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-2xl animate-reveal">
+             <div className="relative glass-card-gold p-8 sm:p-12 max-w-lg w-full text-center border-amber-400/60 shadow-[0_0_100px_rgba(245,158,11,0.5)]">
+                {/* Background Rays */}
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.2),transparent_70%)] animate-pulse pointer-events-none" />
+
+                <div className="relative z-10">
+                   <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase tracking-widest mb-6 border border-amber-500/40">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-spin" /> CONGRATULATIONS!
+                   </div>
+
+                   <div className={`w-36 h-36 mx-auto mb-6 rounded-3xl glass border-4 ${wonReward.borderColor} flex items-center justify-center shadow-[0_0_60px_rgba(245,158,11,0.4)] animate-float-subtle`}>
+                      {(() => {
+                        const Icon = wonReward.icon
+                        return <Icon className={`w-20 h-20 ${wonReward.color}`} />
+                      })()}
+                   </div>
+
+                   <h3 className={`text-3xl sm:text-4xl font-black italic uppercase tracking-tighter mb-2 ${wonReward.color}`}>
+                      {wonReward.name}
+                   </h3>
+
+                   <p className="text-slate-300 text-sm font-light uppercase tracking-widest mb-8">
+                      {wonReward.description}
+                   </p>
+
+                   <Button
+                      onClick={() => setShowWinModal(false)}
+                      className="btn-gold w-full py-4 text-base font-black italic uppercase tracking-widest rounded-2xl"
+                   >
+                      <CheckCircle2 className="w-5 h-5 mr-2" /> მიღება / გაგრძელება
+                   </Button>
+                </div>
+             </div>
+          </div>
+        )}
+
+        {/* Probabilities & Drop Chances Grid */}
         <div className="mt-20">
-           <h3 className="text-2xl font-black text-white italic tracking-tighter uppercase mb-8 text-center">ალბათობები / Rewards</h3>
-           <div className={`grid grid-cols-2 md:grid-cols-4 gap-6`}>
+           <h3 className="text-2xl font-black text-white italic tracking-tighter uppercase mb-8 text-center">ალბათობები / Case Odds</h3>
+           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                {selectedCase.rewards.map((reward, idx) => (
                  <div
                    key={reward.id}
-                   className={`glass-card p-8 text-center group animate-reveal hover:scale-105 transition-all`}
+                   className="glass-card p-6 text-center group animate-reveal hover:scale-105 transition-all border-white/10"
                    style={{ animationDelay: `${idx * 0.1}s` }}
                  >
-                   <div className={`w-16 h-16 mx-auto mb-6 rounded-2xl glass border border-white/5 flex items-center justify-center group-hover:border-${selectedCase.themeColor}/50 transition-colors`}>
+                   <div className={`w-14 h-14 mx-auto mb-4 rounded-2xl glass border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform`}>
                       {(() => {
                          const Icon = reward.icon
-                         return <Icon className={`w-8 h-8 ${reward.color}`} />
+                         return <Icon className={`w-7 h-7 ${reward.color}`} />
                       })()}
                    </div>
-                   <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-1.5">{reward.probability}% Chance</div>
-                   <div className={`text-lg font-black italic tracking-tighter ${reward.color}`}>{reward.name}</div>
+                   <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{reward.probability}% CHANCE</div>
+                   <div className={`text-base font-black italic tracking-tight ${reward.color}`}>{reward.name}</div>
                  </div>
                ))}
            </div>
         </div>
 
+        {/* VIP Status Banner */}
         {vipStatus && (
-           <div className="mt-24 mb-12 animate-reveal">
-              <div className="glass p-8 rounded-3xl border border-secondary/30 bg-secondary/5 flex items-center gap-6 justify-between flex-wrap">
-                 <div className="flex items-center gap-6">
-                    <div className="w-16 h-16 rounded-2xl glass border border-secondary/20 flex items-center justify-center shadow-[0_0_30px_rgba(255,200,0,0.1)]">
-                       <Crown className="w-8 h-8 text-secondary animate-pulse-soft" />
+           <div className="mt-20 mb-10 animate-reveal">
+              <div className="glass p-8 rounded-3xl border border-amber-500/30 bg-amber-500/5 flex items-center gap-6 justify-between flex-wrap shadow-xl">
+                 <div className="flex items-center gap-5">
+                    <div className="w-14 h-14 rounded-2xl glass border border-amber-500/30 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+                       <Crown className="w-7 h-7 text-amber-400 animate-pulse" />
                     </div>
                     <div>
-                       <h3 className="text-2xl font-black text-white italic tracking-tight">VIP STATUS ACTIVE</h3>
-                       <p className="text-muted-foreground font-light">მოქმედებს: <span className="text-white font-bold">{new Date(vipStatus.vip_until).toLocaleDateString("ka-GE")}</span></p>
+                       <h3 className="text-xl sm:text-2xl font-black text-white italic tracking-tight uppercase">VIP STATUS ACTIVE</h3>
+                       <p className="text-slate-400 font-light text-sm">მოქმედებს: <span className="text-white font-bold">{new Date(vipStatus.vip_until).toLocaleDateString("ka-GE")}</span></p>
                     </div>
                  </div>
-                 <Badge variant="gold" className="py-2 px-6 text-sm italic">PREMIUM MEMBER</Badge>
+                 <Badge variant="gold" className="py-2 px-5 text-xs font-black italic tracking-widest">PREMIUM MEMBER</Badge>
               </div>
            </div>
         )}
