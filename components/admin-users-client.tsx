@@ -200,13 +200,25 @@ export function AdminUsersClient({
     const expiryStr = expiry.toISOString()
 
     try {
-      const { error: vipError } = await supabase
+      const { data: existingVip } = await supabase
         .from("user_vip_status")
-        .upsert({
-          user_id: userId,
-          vip_until: expiryStr,
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'user_id' })
+        .select("id")
+        .eq("user_id", userId)
+        .maybeSingle()
+
+      let vipError = null
+      if (existingVip) {
+        const { error } = await supabase
+          .from("user_vip_status")
+          .update({ vip_until: expiryStr, updated_at: new Date().toISOString() })
+          .eq("user_id", userId)
+        vipError = error
+      } else {
+        const { error } = await supabase
+          .from("user_vip_status")
+          .insert({ user_id: userId, vip_until: expiryStr, updated_at: new Date().toISOString() })
+        vipError = error
+      }
 
       if (vipError) throw vipError
 
