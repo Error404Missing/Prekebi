@@ -238,14 +238,25 @@ export function SupportChat() {
         setToastContent({ message: "მხარდაჭერის მოთხოვნა გაიგზავნა", type: 'success' })
       } else {
         // Global Chat (Explicitly NO images)
-        if (imgUrl) return 
-        const { error } = await supabase
+        const insertPayload: any = {
+          user_id: user.id,
+          message: msgText,
+        }
+        if (replyTo?.id) {
+          insertPayload.reply_to = replyTo.id
+        }
+
+        let { error } = await supabase
           .from("global_messages")
-          .insert({
-            user_id: user.id,
-            message: msgText,
-            reply_to: replyTo?.id || null
-          })
+          .insert(insertPayload)
+
+        // Defensive fallback: if reply_to column is missing in database schema, retry without reply_to
+        if (error && error.message?.includes('reply_to')) {
+          delete insertPayload.reply_to
+          const retryRes = await supabase.from("global_messages").insert(insertPayload)
+          error = retryRes.error
+        }
+
         if (error) throw error
         setToastContent({ message: "შეტყობინება წარმატებით გაიგზავნა", type: 'success' })
         setReplyTo(null)

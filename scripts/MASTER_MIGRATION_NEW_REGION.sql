@@ -136,6 +136,7 @@ CREATE TABLE IF NOT EXISTS public.global_messages (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     user_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
     message TEXT NOT NULL,
+    reply_to UUID REFERENCES public.global_messages(id) ON DELETE SET NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT now()
 );
 
