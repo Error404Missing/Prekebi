@@ -16,10 +16,10 @@ export async function getRoomInfoData(userId: string) {
   const isAdmin = !!(profile?.is_admin || profile?.role === 'admin')
   const isManager = !!(profile?.role === 'manager' || isAdmin)
 
-  // 2. Fetch User's Teams IDs
+  // 2. Fetch User's Teams
   const { data: userTeams } = await supabaseAdmin
     .from("teams")
-    .select("id")
+    .select("*")
     .eq("leader_id", userId)
 
   const teamIds = userTeams?.map(t => t.id) || []
@@ -36,17 +36,37 @@ export async function getRoomInfoData(userId: string) {
           status,
           slot_number,
           preferred_maps,
-          teams (id, team_name, leader_id, slot_number)
+          teams (id, team_name, leader_id, slot_number, status)
       `)
       .in("team_id", teamIds)
     allRequests = data || []
   }
 
-  // 4. Filter approved with trimming/casing robustness (Strict again as we have sync)
-  const approvedRequests = allRequests.filter(r => {
+  // 4. Robust approved requests filter (checks scrim_requests status AND teams status)
+  let approvedRequests = allRequests.filter(r => {
     const s = r.status?.toLowerCase().trim()
-    return s === 'approved' || s === 'verified'
+    const teamStatus = r.teams?.status?.toLowerCase().trim()
+    return s === 'approved' || s === 'verified' || teamStatus === 'approved'
   })
+
+  // Fallback: If user's team status is approved directly, synthesize approved request
+  if (userTeams && userTeams.length > 0) {
+    userTeams.forEach(t => {
+      if (t.status?.toLowerCase().trim() === 'approved' && t.schedule_id) {
+        const alreadyIncluded = approvedRequests.some(r => r.schedule_id === t.schedule_id)
+        if (!alreadyIncluded) {
+          approvedRequests.push({
+            id: `team-app-${t.id}`,
+            team_id: t.id,
+            schedule_id: t.schedule_id,
+            status: 'approved',
+            slot_number: t.slot_number || 1,
+            teams: t
+          })
+        }
+      }
+    })
+  }
 
   // 5. Fetch Active Schedules
   const { data: allSchedules } = await supabaseAdmin
@@ -55,16 +75,14 @@ export async function getRoomInfoData(userId: string) {
     .eq("is_active", true)
     .order("date", { ascending: true })
 
-  // 5. Diagnostics for Admin Site-wide
+  // 6. Diagnostics
   let allSiteTeams = null
   let allSiteRequests = null
-  let dbAuthId = null
+  let dbAuthId = userId
 
   if (isAdmin) {
     allSiteTeams = (await supabaseAdmin.from("teams").select("id, team_name, leader_id").limit(10)).data
     allSiteRequests = (await supabaseAdmin.from("scrim_requests").select("*, teams(team_name)").limit(10)).data
-    // dbAuthId is tricky on server without RPC, let's just use user.id
-    dbAuthId = userId
   }
 
   return {

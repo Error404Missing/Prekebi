@@ -9,46 +9,51 @@ const supabaseAdmin = createClient(
 )
 
 export async function getScheduleTeams(scheduleId: string) {
-  // 1. Fetch all requests for this schedule (Using Service Role to bypass RLS)
-  const { data: requests, error: reqError, count } = await supabaseAdmin
+  // 1. Fetch all requests for this schedule
+  const { data: requests, count } = await supabaseAdmin
     .from("scrim_requests")
     .select("*", { count: 'exact' })
     .eq("schedule_id", scheduleId)
 
-  console.log(`Server Action (Admin Client): Found ${count} requests for ${scheduleId}`)
+  // 2. Fetch all teams for this schedule
+  const { data: directTeams } = await supabaseAdmin
+    .from("teams")
+    .select("*")
+    .or(`schedule_id.eq.${scheduleId},status.eq.approved`)
 
-  if (reqError) {
-    console.error("Server Action Error (Requests):", reqError)
-    return { error: reqError.message }
+  const reqTeamIds = requests?.map(r => r.team_id) || []
+  const directTeamIds = directTeams?.map(t => t.id) || []
+  const allTeamIds = Array.from(new Set([...reqTeamIds, ...directTeamIds]))
+
+  if (allTeamIds.length === 0) {
+    return { data: [] }
   }
 
-  if (!requests || requests.length === 0) {
-    return { data: [], debug: "Zero rows found with Service Role client." }
-  }
-
-  // 2. Fetch Teams and Profiles
-  const teamIds = requests.map(r => r.team_id)
-  const { data: teams } = await supabaseAdmin.from("teams").select("*").in("id", teamIds)
+  const { data: teams } = await supabaseAdmin.from("teams").select("*").in("id", allTeamIds)
   const leaderIds = teams?.map(t => t.leader_id) || []
   const { data: profilesData } = await supabaseAdmin.from("profiles").select("*").in("id", leaderIds)
 
   const teamsMap = new Map(teams?.map(t => [t.id, t]))
   const profilesMap = new Map(profilesData?.map(p => [p.id, p]))
+  const reqMap = new Map(requests?.map(r => [r.team_id, r]))
 
-  const assembled = requests
-    .filter(r => r.status?.toLowerCase() === 'approved' || r.status?.toLowerCase() === 'verified')
-    .map(r => {
-      const team = teamsMap.get(r.team_id)
-      if (!team) return null
+  const assembled = (teams || [])
+    .filter(t => {
+      const req = reqMap.get(t.id)
+      const reqStatus = req?.status?.toLowerCase().trim()
+      const teamStatus = t.status?.toLowerCase().trim()
+      return reqStatus === 'approved' || reqStatus === 'verified' || teamStatus === 'approved'
+    })
+    .map(t => {
+      const req = reqMap.get(t.id)
       return {
-        ...team,
-        slot_number: r.slot_number || team.slot_number,
-        profiles: profilesMap.get(team.leader_id) || null
+        ...t,
+        slot_number: req?.slot_number || t.slot_number || 1,
+        profiles: profilesMap.get(t.leader_id) || null
       }
     })
-    .filter(Boolean)
 
-  return { data: assembled, count: count }
+  return { data: assembled, count: count || assembled.length }
 }
 
 export async function getSiteRequestsDump() {
