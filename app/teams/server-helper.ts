@@ -7,38 +7,45 @@ const supabaseAdmin = createClient(
 )
 
 export async function getTeamsBySchedule(scheduleId: string) {
-  // 1. Fetch Requests (Using Service Role to bypass RLS)
+  // 1. Fetch Requests for this schedule
   const { data: requests } = await supabaseAdmin
     .from("scrim_requests")
     .select("*")
     .eq("schedule_id", scheduleId)
 
-  if (!requests || requests.length === 0) return []
+  // 2. Fetch Teams linked to this schedule OR with status approved
+  const { data: teamsForSchedule } = await supabaseAdmin
+    .from("teams")
+    .select("*")
+    .or(`schedule_id.eq.${scheduleId},status.eq.approved`)
 
-  // 2. Fetch Teams
-  const teamIds = requests.map(r => r.team_id)
-  const { data: teams } = await supabaseAdmin.from("teams").select("*").in("id", teamIds)
+  const reqTeamIds = requests?.map(r => r.team_id) || []
+  const directTeamIds = teamsForSchedule?.map(t => t.id) || []
+  const allTeamIds = Array.from(new Set([...reqTeamIds, ...directTeamIds]))
 
-  // 3. Fetch Profiles for leaders
+  if (allTeamIds.length === 0) return []
+
+  // 3. Fetch all teams by ID
+  const { data: teams } = await supabaseAdmin.from("teams").select("*").in("id", allTeamIds)
+
+  // 4. Fetch profiles for leaders
   const leaderIds = teams?.map(t => t.leader_id) || []
   const { data: profiles } = await supabaseAdmin.from("profiles").select("*").in("id", leaderIds)
 
-  const teamsMap = new Map(teams?.map(t => [t.id, t]))
   const profilesMap = new Map(profiles?.map(p => [p.id, p]))
+  const reqMap = new Map(requests?.map(r => [r.team_id, r]))
 
-  // 4. Assemble ALL (even pending)
-  return requests
-    .map(r => {
-      const team = teamsMap.get(r.team_id)
-      if (!team) return null
-      return {
-        ...team,
-        status: r.status, // Use request status override
-        slot_number: r.slot_number || team.slot_number,
-        profiles: profilesMap.get(team.leader_id) || null
-      }
-    })
-    .filter(Boolean)
+  // Assemble teams
+  return (teams || []).map(t => {
+    const req = reqMap.get(t.id)
+    const requestStatus = req?.status || t.status || 'approved'
+    return {
+      ...t,
+      status: requestStatus,
+      slot_number: req?.slot_number || t.slot_number || 1,
+      profiles: profilesMap.get(t.leader_id) || null
+    }
+  })
 }
 
 export async function fetchActiveSchedules() {
