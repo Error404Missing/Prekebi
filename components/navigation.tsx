@@ -335,62 +335,25 @@ export function Navigation() {
                  </>
               ) : (
                  <>
-                   <Link
-                     href="/auth/login"
-                     onClick={() => setIsOpen(false)}
-                     className="px-4 py-3 rounded-xl glass border border-white/5 text-white text-xs font-black uppercase tracking-widest text-center"
-                   >
-                     შესვლა
-                   </Link>
-                   <Link
-                     href="/auth/register"
-                     onClick={() => setIsOpen(false)}
-                     className="px-4 py-3 rounded-xl bg-primary text-black font-black uppercase tracking-widest text-center text-xs"
-                   >
-                     რეგისტრაცია
-                   </Link>
-                 </>
-              )}
-           </div>
-        </div>
+                    <Link
+                      href="/auth/login"
+                      onClick={() => setIsOpen(false)}
+                      className="px-4 py-3 rounded-xl glass border border-white/5 text-white text-xs font-black uppercase tracking-widest text-center"
+                    >
+                      შესვლა
+                    </Link>
+                    <Link
+                      href="/auth/register"
+                      onClick={() => setIsOpen(false)}
+                      className="px-4 py-3 rounded-xl bg-primary text-black font-black uppercase tracking-widest text-center text-xs"
+                    >
+                      რეგისტრაცია
+                    </Link>
+                  </>
+               )}
+            </div>
+         </div>
       )}
-
-      {/* Mobile Bottom Tab Bar (Native App Style) */}
-      <div className="lg:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[999] w-[94%] max-w-md glass-darker border border-white/10 rounded-2xl p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
-        <div className="grid grid-cols-5 gap-1">
-          {[
-            { href: "/", label: "მთავარი", icon: Home },
-            { href: "/schedule", label: "განრიგი", icon: Calendar },
-            { href: "/teams", label: "გუნდები", icon: Users },
-            { 
-              href: userRole === "manager" || isAdmin ? "/room-info" : "/results", 
-              label: userRole === "manager" || isAdmin ? "ROOM" : "შედეგი", 
-              icon: userRole === "manager" || isAdmin ? Radio : Trophy, 
-              highlight: userRole === "manager" || isAdmin 
-            },
-            { href: user ? "/profile" : "/auth/login", label: user ? "პროფილი" : "შესვლა", icon: User }
-          ].map((tab) => {
-            const Icon = tab.icon
-            const isActive = pathname === tab.href
-            return (
-              <Link
-                key={tab.href}
-                href={tab.href}
-                className={`flex flex-col items-center justify-center py-2 px-1 rounded-xl transition-all ${
-                  isActive
-                    ? 'text-primary bg-primary/10 font-bold scale-105'
-                    : tab.highlight
-                    ? 'text-red-400 bg-red-500/10'
-                    : 'text-white/60 hover:text-white'
-                }`}
-              >
-                <Icon className={`w-5 h-5 ${isActive ? 'text-primary' : tab.highlight ? 'text-red-400 animate-pulse' : ''}`} />
-                <span className="text-[9px] font-black uppercase tracking-wider mt-1 truncate max-w-full italic">{tab.label}</span>
-              </Link>
-            )
-          })}
-        </div>
-      </div>
     </nav>
   )
 }
