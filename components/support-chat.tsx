@@ -230,6 +230,16 @@ export function SupportChat() {
 
     try {
       if (mode === 'support') {
+        // Optimistic instant UI update for support chat
+        const tempSupportMsg = {
+          id: "temp-" + Date.now(),
+          text: msgText || "",
+          image: imgUrl || null,
+          sender: 'user',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }
+        setMessages(prev => [...prev, tempSupportMsg])
+
         const { error } = await supabase
           .from("support_messages")
           .insert({
@@ -269,6 +279,21 @@ export function SupportChat() {
         if (replyTo?.id) {
           insertPayload.reply_to = replyTo.id
         }
+
+        // Optimistic instant UI update for global chat (0.00s feedback)
+        const tempGlobalMsg = {
+          id: "temp-" + Date.now(),
+          text: msgText,
+          userId: user.id,
+          username: currentUsername || 'მომხმარებელი',
+          avatar: user.user_metadata?.avatar_url || 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena',
+          isAdmin: isAdmin,
+          isVip: false,
+          replyTo: replyTo?.id || null,
+          reactions: [],
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        }
+        setGlobalMessages(prev => [...prev, tempGlobalMsg])
 
         let { error } = await supabase
           .from("global_messages")
