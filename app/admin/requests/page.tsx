@@ -12,7 +12,9 @@ import {
   Users,
   Calendar,
   ArrowRight,
-  Shield
+  Shield,
+  Sparkles,
+  Flame
 } from "lucide-react"
 import Link from "next/link"
 import { format } from "date-fns"
@@ -45,7 +47,6 @@ export default async function AdminRequestsPage() {
     `)
     .order("created_at", { ascending: false })
 
-  // Get team leader usernames
   const leaderIds = [...new Set(requests?.map((r) => r.teams?.leader_id).filter(Boolean) || [])]
   let leaderMap: Record<string, string> = {}
   let leaderVipMap: Record<string, boolean> = {}
@@ -80,29 +81,33 @@ export default async function AdminRequestsPage() {
   const rejectedCount = requests?.filter((r) => r.status === "rejected").length || 0
 
   return (
-    <div className="min-h-screen py-32 px-4 relative overflow-hidden bg-background">
+    <div className="min-h-screen py-28 sm:py-32 px-4 relative overflow-hidden selection:bg-emerald-500/30">
       {/* Background Decor */}
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,rgba(0,180,255,0.03),transparent_70%)] -z-10" />
+      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_0%,rgba(16,185,129,0.08),transparent_70%)] pointer-events-none -z-10" />
 
-      <div className="container mx-auto max-w-7xl relative">
+      <div className="container mx-auto max-w-7xl relative z-10">
         <Link 
           href="/admin" 
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-12 group"
+          className="inline-flex items-center gap-2 text-slate-400 hover:text-white transition-all mb-10 px-4 py-2 rounded-2xl glass border border-white/10"
         >
-          <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-          <span className="text-[10px] font-black uppercase tracking-[0.3em] italic">მართვის პანელი</span>
+          <ChevronLeft className="w-4 h-4 text-emerald-400" />
+          <span className="text-xs font-black uppercase tracking-widest italic">ადმინ პანელი</span>
         </Link>
 
         {/* Header */}
-        <div className="mb-16 animate-reveal">
-          <div className="flex items-center gap-6">
-            <div className="w-20 h-20 rounded-[2rem] glass border border-emerald-500/20 flex items-center justify-center relative group">
+        <div className="mb-14 animate-reveal">
+          <div className="flex items-center gap-5">
+            <div className="w-20 h-20 rounded-3xl glass border border-emerald-500/40 flex items-center justify-center relative group shadow-[0_0_30px_rgba(16,185,129,0.25)]">
               <Gamepad2 className="w-10 h-10 text-emerald-400 transition-transform group-hover:scale-110 duration-500" />
-              <div className="absolute inset-0 rounded-[2rem] bg-emerald-500/20 blur-xl -z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute inset-0 rounded-3xl bg-emerald-500/20 blur-xl -z-10 opacity-0 group-hover:opacity-100 transition-opacity" />
             </div>
             <div>
-              <h1 className="text-5xl lg:text-7xl font-black text-white italic tracking-tighter uppercase leading-none">Game <span className="text-emerald-400 tracking-normal">Requests</span></h1>
-              <p className="text-muted-foreground font-light tracking-[0.3em] uppercase text-xs mt-4 italic">თამაშის მოთხოვნების ადმინისტრირება</p>
+              <h1 className="text-4xl sm:text-6xl font-black text-white italic tracking-tighter uppercase leading-none">
+                GAME <span className="text-emerald-400">REQUESTS</span>
+              </h1>
+              <p className="text-slate-400 font-light tracking-wider text-sm sm:text-base mt-2 italic">
+                თამაშის მოთხოვნებისა და სლოტების დადასტურება 🎮
+              </p>
             </div>
           </div>
         </div>
@@ -110,19 +115,19 @@ export default async function AdminRequestsPage() {
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 animate-reveal" style={{ animationDelay: '0.1s' }}>
           {[
-            { label: "მოლოდინში", count: pendingCount, color: "yellow", icon: Clock },
-            { label: "დადასტურებული", count: approvedCount, color: "emerald", icon: CheckCircle },
-            { label: "უარყოფილი", count: rejectedCount, color: "rose", icon: XCircle }
+            { label: "მოლოდინში", count: pendingCount, color: "text-amber-400", bg: "bg-amber-500/15", border: "border-amber-500/30", icon: Clock },
+            { label: "დადასტურებული", count: approvedCount, color: "text-emerald-400", bg: "bg-emerald-500/15", border: "border-emerald-500/30", icon: CheckCircle },
+            { label: "უარყოფილი", count: rejectedCount, color: "text-rose-400", bg: "bg-rose-500/15", border: "border-rose-500/30", icon: XCircle }
           ].map((stat, i) => (
-             <div key={i} className={`p-8 rounded-[2.5rem] glass border border-${stat.color}-500/10 group hover:scale-[1.02] transition-all duration-500`}>
+             <div key={i} className={`p-6 sm:p-8 rounded-3xl glass border ${stat.border} group hover:-translate-y-1 transition-all duration-300 shadow-xl`}>
                 <div className="flex items-center justify-between mb-4">
-                   <div className={`w-12 h-12 rounded-2xl bg-${stat.color}-500/10 flex items-center justify-center`}>
-                      <stat.icon className={`w-6 h-6 text-${stat.color}-400`} />
+                   <div className={`w-12 h-12 rounded-2xl ${stat.bg} flex items-center justify-center border border-white/10 group-hover:scale-110 transition-transform`}>
+                      <stat.icon className={`w-6 h-6 ${stat.color}`} />
                    </div>
-                   <div className="text-[10px] font-black text-white/20 uppercase tracking-widest italic font-bold">Live_Stats</div>
+                   <span className="text-[9px] font-black text-slate-500 uppercase tracking-widest italic">REQUESTS</span>
                 </div>
-                <div className="text-4xl md:text-5xl font-black text-white italic tracking-tighter mb-1">{stat.count}</div>
-                <div className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] italic">{stat.label}</div>
+                <div className="text-4xl sm:text-5xl font-black text-white italic tracking-tighter mb-1">{stat.count}</div>
+                <div className="text-xs font-black text-slate-400 uppercase tracking-wider italic">{stat.label}</div>
              </div>
           ))}
         </div>
@@ -139,43 +144,39 @@ export default async function AdminRequestsPage() {
                   ? "emerald"
                   : req.status === "rejected"
                     ? "rose"
-                    : "yellow"
+                    : "amber"
 
                 return (
-                  <div key={req.id} className={`glass-card p-1 transition-all duration-500 hover:scale-[1.005] ${
+                  <div key={req.id} className={`glass-card p-6 sm:p-8 border transition-all duration-300 hover:border-emerald-500/40 ${
                      isVipRequest 
-                      ? 'border-yellow-400/50 bg-yellow-400/[0.03] shadow-[0_0_50px_-15px_rgba(255,180,0,0.25)]' 
-                      : ''
+                      ? 'border-amber-500/40 bg-amber-500/[0.05] shadow-[0_0_40px_rgba(245,158,11,0.2)]' 
+                      : 'border-white/10'
                   }`}>
-                   <div className="p-6 md:p-8">
                      <div className="flex flex-col lg:flex-row lg:items-center gap-8">
                        <div className="flex-1 min-w-0">
-                         <div className="flex flex-wrap items-center gap-4 mb-4">
+                         <div className="flex flex-wrap items-center gap-4 mb-5">
                            <div className="flex items-center gap-3">
-                              <div className={`w-12 h-12 rounded-xl bg-${themeColor}-500/10 border border-${themeColor}-500/20 flex items-center justify-center overflow-hidden`}>
+                              <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center overflow-hidden">
                                  {req.teams?.logo_url ? (
                                     <img src={req.teams.logo_url} alt={req.teams.team_name} className="w-full h-full object-cover" />
                                  ) : (
-                                    <Shield className={`w-6 h-6 text-${themeColor}-400`} />
+                                    <Shield className="w-6 h-6 text-emerald-400" />
                                  )}
                               </div>
                               <div>
                                  <div className="flex items-center gap-2">
-                                    <h3 className="text-2xl font-black text-white italic uppercase tracking-tighter leading-none">{req.teams?.team_name || "უცნობი გუნდი"}</h3>
-                                    <span className="text-lg font-black text-white/20 italic tracking-widest">[{req.teams?.team_tag}]</span>
+                                    <h3 className="text-2xl font-black text-white italic uppercase tracking-tight leading-none">{req.teams?.team_name || "უცნობი გუნდი"}</h3>
+                                    <span className="text-lg font-black text-amber-400 italic tracking-wider">[{req.teams?.team_tag}]</span>
                                  </div>
-                                  <div className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mt-1 italic flex flex-col gap-1">
+                                  <div className="text-xs font-black text-slate-400 uppercase tracking-wider mt-1 italic flex flex-col gap-1">
                                     <div className="flex items-center gap-2">
-                                       <Users className="w-3 h-3 text-primary" />
+                                       <Users className="w-3.5 h-3.5 text-emerald-400" />
                                        ლიდერი: <span className="text-white">{req.teams?.leader_id ? leaderMap[req.teams.leader_id] || "უცნობი" : "უცნობი"}</span>
                                        {isVipLeader && (
-                                          <Badge variant="gold" className="ml-1 px-1.5 py-0 h-4 text-[7px] font-black border-secondary/30 animate-pulse-soft">
-                                            MANAGER_VIP
+                                          <Badge variant="gold" className="ml-1 px-2 py-0.5 text-[9px] font-black border-amber-500/30">
+                                            MANAGER VIP
                                           </Badge>
                                         )}
-                                    </div>
-                                    <div className="text-[8px] font-mono text-white/30 truncate max-w-md">
-                                       LEADER_UUID: {req.teams?.leader_id} | TEAM_ID: {req.teams?.id}
                                     </div>
                                   </div>
                               </div>
@@ -183,74 +184,73 @@ export default async function AdminRequestsPage() {
 
                            <div className="flex items-center gap-2">
                               {isVipRequest && (
-                                <Badge variant="gold" className="px-3 py-1 font-black text-[9px] tracking-widest bg-secondary/20 border-secondary/40 shadow-[0_0_10px_rgba(234,179,8,0.2)]">
-                                  <Zap className="w-3 h-3 mr-1" />
-                                  PRIORITY_UNIT
+                                <Badge variant="gold" className="px-3 py-1 font-black text-[9px] tracking-widest italic bg-amber-500/20 border-amber-500/40">
+                                  <Zap className="w-3 h-3 mr-1 text-amber-300" />
+                                  VIP PRIORITY
                                 </Badge>
                               )}
-                              <Badge className={`px-3 py-1 uppercase italic font-black text-[9px] tracking-widest border ${
-                                req.status === 'approved' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
-                                req.status === 'pending' ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20' :
-                                'bg-red-500/10 text-red-400 border-red-500/20'
+                              <Badge className={`px-3.5 py-1 uppercase italic font-black text-[9px] tracking-widest border ${
+                                req.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' :
+                                req.status === 'pending' ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' :
+                                'bg-rose-500/20 text-rose-300 border-rose-500/40'
                               }`}>
-                                {req.status === "approved" ? "Auth_Verified" : req.status === "rejected" ? "Denied" : "Awaiting_Review"}
+                                {req.status === "approved" ? "VERIFIED" : req.status === "rejected" ? "DENIED" : "AWAITING"}
                               </Badge>
                            </div>
                          </div>
                          
                           <div className="grid md:grid-cols-3 gap-4">
-                            <div className="glass p-4 rounded-2xl border border-white/5 flex items-center gap-4">
-                               <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                            <div className="glass p-4 rounded-2xl border border-white/10 flex items-center gap-3">
+                               <div className="w-10 h-10 rounded-xl bg-blue-500/15 flex items-center justify-center">
                                   <Calendar className="w-5 h-5 text-blue-400" />
                                </div>
                                <div>
-                                  <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest italic">ოპერატიული_მატჩი</div>
-                                  <div className="text-sm font-bold text-white italic tracking-tight">{req.schedules?.title || "უცნობი"}</div>
+                                  <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">მატჩი</div>
+                                  <div className="text-sm font-black text-white italic tracking-tight">{req.schedules?.title || "უცნობი"}</div>
                                </div>
                             </div>
-                            <div className="glass p-4 rounded-2xl border border-white/5 flex items-center gap-4">
-                               <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                            <div className="glass p-4 rounded-2xl border border-white/10 flex items-center gap-3">
+                               <div className="w-10 h-10 rounded-xl bg-purple-500/15 flex items-center justify-center">
                                   <Clock className="w-5 h-5 text-purple-400" />
                                </div>
                                <div>
-                                  <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest italic">დროის_შტამპი</div>
-                                  <div className="text-sm font-bold text-white italic tracking-tight lowercase">
+                                  <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">თარიღი</div>
+                                  <div className="text-sm font-black text-white italic tracking-tight">
                                      {req.schedules?.date ? format(new Date(req.schedules.date), "PPP", { locale: ka }) : "N/A"}
                                   </div>
                                </div>
                             </div>
-                            <div className="glass p-4 rounded-2xl border border-amber-500/10 flex items-center gap-4">
-                               <div className="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                            <div className="glass p-4 rounded-2xl border border-amber-500/20 flex items-center gap-3">
+                               <div className="w-10 h-10 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-400">
                                   <Gamepad2 className="w-5 h-5" />
                                </div>
                                <div>
-                                  <div className="text-[9px] font-black text-muted-foreground uppercase tracking-widest italic">მაპები / სლოტი</div>
-                                  <div className="text-sm font-bold text-white italic tracking-tight uppercase">
-                                     {req.preferred_maps || 0} Maps {req.slot_number ? `| Slot #${req.slot_number}` : ""}
+                                  <div className="text-[9px] font-black text-slate-400 uppercase tracking-widest italic">რუკები / სლოტი</div>
+                                  <div className="text-sm font-black text-white italic tracking-tight uppercase">
+                                     {req.preferred_maps || 0} MAPS {req.slot_number ? `| SLOT #${req.slot_number}` : ""}
                                   </div>
                                 </div>
                             </div>
                           </div>
 
-                         <div className="mt-4 flex items-center gap-2 text-[9px] font-black text-white/30 uppercase tracking-[0.2em] italic">
-                            Intel_Logged: {format(new Date(req.created_at), "PPP p", { locale: ka })}
+                         <div className="mt-4 flex items-center gap-2 text-[10px] font-black text-slate-500 uppercase tracking-widest italic">
+                            INTEL LOGGED: {format(new Date(req.created_at), "PPP p", { locale: ka })}
                          </div>
                        </div>
 
                        {req.status === "pending" && (
-                         <div className="flex-shrink-0 lg:pl-8 lg:border-l lg:border-white/5">
+                         <div className="flex-shrink-0 lg:pl-8 lg:border-l lg:border-white/10">
                             <AdminRequestActions requestId={req.id} teamId={req.teams?.id || ""} />
                          </div>
                        )}
                      </div>
-                   </div>
-                </div>
-              )
+                  </div>
+                )
             })
           ) : (
-             <div className="glass-card p-20 text-center">
-                <Gamepad2 className="w-16 h-16 text-muted-foreground mx-auto mb-6 opacity-10" />
-                <p className="text-muted-foreground font-black text-[10px] tracking-widest uppercase italic">მოთხოვნები არ მოიძებნა</p>
+             <div className="glass-card p-16 text-center border-dashed border-white/10">
+                <Gamepad2 className="w-16 h-16 text-slate-500 mx-auto mb-4 opacity-40" />
+                <p className="text-slate-400 font-black text-xs tracking-widest uppercase italic">მოთხოვნები არ მოიძებნა</p>
              </div>
           )}
         </div>
