@@ -6,6 +6,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  turbopack: {
+    root: "c:/Users/whoamierror/Desktop/PUBG",
+  },
 }
 
 export default nextConfig
