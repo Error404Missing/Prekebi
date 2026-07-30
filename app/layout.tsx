@@ -6,7 +6,6 @@ import "./globals.css"
 import { Navigation } from "@/components/navigation"
 import { SupportChat } from "@/components/support-chat"
 import { UserActivity } from "@/components/user-activity"
-import { InstallPrompt } from "@/components/install-prompt"
 import { AuthShieldClient } from "@/components/auth-shield-client"
 import { Toaster } from "sonner"
 
@@ -63,7 +62,6 @@ export default function RootLayout({
           </AuthShieldClient>
         </main>
         <SupportChat />
-        <InstallPrompt />
         <Analytics />
         <Toaster position="top-right" theme="dark" richColors />
         <script
