@@ -6,9 +6,9 @@ import "./globals.css"
 import { Navigation } from "@/components/navigation"
 import { SupportChat } from "@/components/support-chat"
 import { UserActivity } from "@/components/user-activity"
-import { BannedScreen } from "@/components/banned-screen"
 import { InstallPrompt } from "@/components/install-prompt"
-import { createClient } from "@/lib/supabase/server"
+import { AuthShieldClient } from "@/components/auth-shield-client"
+import { Toaster } from "sonner"
 
 const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
@@ -39,34 +39,7 @@ export const metadata: Metadata = {
   },
 }
 
-import { Toaster } from "sonner"
-import { Suspense } from "react"
-
-async function AuthShield({ children }: { children: React.ReactNode }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  
-  if (!user) return <>{children}</>
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("is_banned, ban_reason, ban_until")
-    .eq("id", user.id)
-    .single()
-
-  if (profile?.is_banned) {
-     // Check expiration
-     if (profile.ban_until && new Date(profile.ban_until) < new Date()) {
-       return <>{children}</>
-     } else {
-       return <BannedScreen reason={profile.ban_reason} until={profile.ban_until} />
-     }
-  }
-
-  return <>{children}</>
-}
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
@@ -81,15 +54,13 @@ export default async function RootLayout({
         <meta name="theme-color" content="#020617" />
       </head>
       <body className={`font-sans antialiased bg-background min-h-screen relative overflow-x-hidden`}>
-        <div className="fixed inset-0 bg-mesh -z-20 opacity-50" />
+        <div className="fixed inset-0 bg-mesh -z-20 opacity-50 pointer-events-none" />
         <UserActivity />
         <Navigation />
         <main className="relative z-10">
-          <Suspense fallback={null}>
-            <AuthShield>
-              {children}
-            </AuthShield>
-          </Suspense>
+          <AuthShieldClient>
+            {children}
+          </AuthShieldClient>
         </main>
         <SupportChat />
         <InstallPrompt />
