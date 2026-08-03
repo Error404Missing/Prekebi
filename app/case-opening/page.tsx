@@ -15,7 +15,6 @@ type Reward = {
   color: string
   bgColor: string
   borderColor: string
-  icon: any
   days: number
   probability: number
   rarity: "common" | "rare" | "epic" | "legendary"
@@ -96,10 +95,10 @@ const casesData: CaseConfig[] = [
     themeColor: "primary",
     description: "უფასო 2 კვირაში ერთხელ",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 85, rarity: "common" },
-      { id: "vip_1_day", name: "1 დღიანი VIP", description: "VIP სტატუსი 24 საათით", color: "text-emerald-400", bgColor: "bg-emerald-950/60", borderColor: "border-emerald-500", icon: Star, days: 1, probability: 10, rarity: "rare" },
-      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 4, rarity: "epic" },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 1, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", days: 0, probability: 85, rarity: "common" },
+      { id: "vip_1_day", name: "1 დღიანი VIP", description: "VIP სტატუსი 24 საათით", color: "text-emerald-400", bgColor: "bg-emerald-950/60", borderColor: "border-emerald-500", days: 1, probability: 10, rarity: "rare" },
+      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", days: 3, probability: 4, rarity: "epic" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", days: 7, probability: 1, rarity: "legendary" },
     ]
   },
   {
@@ -109,10 +108,10 @@ const casesData: CaseConfig[] = [
     themeColor: "emerald-400", 
     description: "3 ₾ • უკეთესი შანსები",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 78, rarity: "common" },
-      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 15, rarity: "rare" },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 5, rarity: "epic" },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 2, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", days: 0, probability: 78, rarity: "common" },
+      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", days: 3, probability: 15, rarity: "rare" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", days: 7, probability: 5, rarity: "epic" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", days: 14, probability: 2, rarity: "legendary" },
     ]
   },
   {
@@ -122,10 +121,10 @@ const casesData: CaseConfig[] = [
     themeColor: "purple-400", 
     description: "5 ₾ • მაღალი მოგება",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 75, rarity: "common" },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 15, rarity: "rare" },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 7, rarity: "epic" },
-      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 3, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", days: 0, probability: 75, rarity: "common" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", days: 7, probability: 15, rarity: "rare" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", days: 14, probability: 7, rarity: "epic" },
+      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", days: 30, probability: 3, rarity: "legendary" },
     ]
   },
   {
@@ -135,10 +134,10 @@ const casesData: CaseConfig[] = [
     themeColor: "amber-400", 
     description: "7 ₾ • ლეგენდარული",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 70, rarity: "common" },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 18, rarity: "rare" },
-      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 9, rarity: "epic" },
-      { id: "vip_1_year", name: "1 წლიანი VIP", description: "VIP სტატუსი 365 დღით", color: "text-amber-300", bgColor: "bg-amber-950/80", borderColor: "border-amber-400", icon: Crown, days: 365, probability: 3, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", days: 0, probability: 70, rarity: "common" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", days: 14, probability: 18, rarity: "rare" },
+      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", days: 30, probability: 9, rarity: "epic" },
+      { id: "vip_1_year", name: "1 წლიანი VIP", description: "VIP სტატუსი 365 დღით", color: "text-amber-300", bgColor: "bg-amber-950/80", borderColor: "border-amber-400", days: 365, probability: 3, rarity: "legendary" },
     ]
   }
 ]
@@ -572,11 +571,11 @@ export default function CaseOpeningPage() {
       isWin = true
       // Pick a VIP reward tier
       if (winRoll <= 1) {
-        rewardObj = { id: "vip_1_month", name: "1 თვიანი VIP", description: "30 დღე", color: "text-amber-400", bgColor: "bg-amber-950", borderColor: "border-amber-400", icon: Crown, days: 30, probability: 1, rarity: "legendary" }
+        rewardObj = { id: "vip_1_month", name: "1 თვიანი VIP", description: "30 დღე", color: "text-amber-400", bgColor: "bg-amber-950", borderColor: "border-amber-400", days: 30, probability: 1, rarity: "legendary" }
       } else if (winRoll <= 4) {
-        rewardObj = { id: "vip_1_week", name: "1 კვირიანი VIP", description: "7 დღე", color: "text-purple-400", bgColor: "bg-purple-950", borderColor: "border-purple-400", icon: Crown, days: 7, probability: 3, rarity: "epic" }
+        rewardObj = { id: "vip_1_week", name: "1 კვირიანი VIP", description: "7 დღე", color: "text-purple-400", bgColor: "bg-purple-950", borderColor: "border-purple-400", days: 7, probability: 3, rarity: "epic" }
       } else {
-        rewardObj = { id: "vip_3_days", name: "3 დღიანი VIP", description: "3 დღე", color: "text-cyan-400", bgColor: "bg-cyan-950", borderColor: "border-cyan-400", icon: Sparkles, days: 3, probability: 8, rarity: "rare" }
+        rewardObj = { id: "vip_3_days", name: "3 დღიანი VIP", description: "3 დღე", color: "text-cyan-400", bgColor: "bg-cyan-950", borderColor: "border-cyan-400", days: 3, probability: 8, rarity: "rare" }
       }
     }
 
