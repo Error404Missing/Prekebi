@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { createBrowserClient } from "@/lib/supabase/client"
-import { Crown, Star, Sparkles, Clock, X, Wallet, Flame, Zap, Trophy, CheckCircle2, Shield } from "lucide-react"
+import { Crown, Star, Sparkles, Clock, X, Wallet, Flame, Zap, Trophy, CheckCircle2, Shield, RefreshCw, Grid } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { LuxuryToast, ToastType } from "@/components/ui/luxury-toast"
@@ -87,6 +87,7 @@ function CaseChestGraphic({ type, className = "w-28 h-28" }: { type: string; cla
   )
 }
 
+// Updated lowered probability configs (Harder to win)
 const casesData: CaseConfig[] = [
   {
     id: "free",
@@ -95,10 +96,10 @@ const casesData: CaseConfig[] = [
     themeColor: "primary",
     description: "უფასო 2 კვირაში ერთხელ",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 65, rarity: "common" },
-      { id: "vip_1_day", name: "1 დღიანი VIP", description: "VIP სტატუსი 24 საათით", color: "text-emerald-400", bgColor: "bg-emerald-950/60", borderColor: "border-emerald-500", icon: Star, days: 1, probability: 22, rarity: "rare" },
-      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 10, rarity: "epic" },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 3, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 85, rarity: "common" },
+      { id: "vip_1_day", name: "1 დღიანი VIP", description: "VIP სტატუსი 24 საათით", color: "text-emerald-400", bgColor: "bg-emerald-950/60", borderColor: "border-emerald-500", icon: Star, days: 1, probability: 10, rarity: "rare" },
+      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 4, rarity: "epic" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 1, rarity: "legendary" },
     ]
   },
   {
@@ -108,10 +109,10 @@ const casesData: CaseConfig[] = [
     themeColor: "emerald-400", 
     description: "3 ₾ • უკეთესი შანსები",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 40, rarity: "common" },
-      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 38, rarity: "rare" },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 16, rarity: "epic" },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 6, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 78, rarity: "common" },
+      { id: "vip_3_days", name: "3 დღიანი VIP", description: "VIP სტატუსი 3 დღით", color: "text-cyan-400", bgColor: "bg-cyan-950/60", borderColor: "border-cyan-500", icon: Sparkles, days: 3, probability: 15, rarity: "rare" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 5, rarity: "epic" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 2, rarity: "legendary" },
     ]
   },
   {
@@ -121,10 +122,10 @@ const casesData: CaseConfig[] = [
     themeColor: "purple-400", 
     description: "5 ₾ • მაღალი მოგება",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 35, rarity: "common" },
-      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 30, rarity: "rare" },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 22, rarity: "epic" },
-      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 13, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 75, rarity: "common" },
+      { id: "vip_1_week", name: "1 კვირიანი VIP", description: "VIP სტატუსი 7 დღით", color: "text-amber-400", bgColor: "bg-amber-950/60", borderColor: "border-amber-500", icon: Crown, days: 7, probability: 15, rarity: "rare" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 7, rarity: "epic" },
+      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 3, rarity: "legendary" },
     ]
   },
   {
@@ -134,15 +135,15 @@ const casesData: CaseConfig[] = [
     themeColor: "amber-400", 
     description: "7 ₾ • ლეგენდარული",
     rewards: [
-      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 30, rarity: "common" },
-      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 20, rarity: "rare" },
-      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 35, rarity: "epic" },
-      { id: "vip_1_year", name: "1 წლიანი VIP", description: "VIP სტატუსი 365 დღით", color: "text-amber-300", bgColor: "bg-amber-950/80", borderColor: "border-amber-400", icon: Crown, days: 365, probability: 15, rarity: "legendary" },
+      { id: "nothing", name: "ცარიელი", description: "იღბალი შემდეგ ჯერზე!", color: "text-slate-400", bgColor: "bg-slate-800/60", borderColor: "border-slate-600", icon: X, days: 0, probability: 70, rarity: "common" },
+      { id: "vip_2_weeks", name: "2 კვირიანი VIP", description: "VIP სტატუსი 14 დღით", color: "text-purple-400", bgColor: "bg-purple-950/60", borderColor: "border-purple-500", icon: Crown, days: 14, probability: 18, rarity: "rare" },
+      { id: "vip_1_month", name: "1 თვიანი VIP", description: "VIP სტატუსი 30 დღით", color: "text-rose-400", bgColor: "bg-rose-950/60", borderColor: "border-rose-500", icon: Crown, days: 30, probability: 9, rarity: "epic" },
+      { id: "vip_1_year", name: "1 წლიანი VIP", description: "VIP სტატუსი 365 დღით", color: "text-amber-300", bgColor: "bg-amber-950/80", borderColor: "border-amber-400", icon: Crown, days: 365, probability: 3, rarity: "legendary" },
     ]
   }
 ]
 
-// Web Audio API Synthesizers for Casino FX
+// Web Audio API Synthesizers
 const playTickSound = () => {
   try {
     const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
@@ -157,6 +158,23 @@ const playTickSound = () => {
     gain.connect(ctx.destination)
     osc.start()
     osc.stop(ctx.currentTime + 0.03)
+  } catch (e) {}
+}
+
+const playFlipSound = () => {
+  try {
+    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const osc = ctx.createOscillator()
+    const gain = ctx.createGain()
+    osc.type = "sine"
+    osc.frequency.setValueAtTime(320, ctx.currentTime)
+    osc.frequency.exponentialRampToValueAtTime(750, ctx.currentTime + 0.07)
+    gain.gain.setValueAtTime(0.15, ctx.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07)
+    osc.connect(gain)
+    gain.connect(ctx.destination)
+    osc.start()
+    osc.stop(ctx.currentTime + 0.07)
   } catch (e) {}
 }
 
@@ -189,7 +207,18 @@ const getRewardDisplayName = (rewardId: string) => {
   return "VIP სტატუსი"
 }
 
+type TileState = {
+  id: number
+  isFlipped: boolean
+  isWinning: boolean
+  rewardName?: string
+  rewardDays?: number
+  rewardColor?: string
+}
+
 export default function CaseOpeningPage() {
+  const [activeTab, setActiveTab] = useState<"cases" | "tiles">("cases")
+  
   const [user, setUser] = useState<any>(null)
   const [userProfile, setUserProfile] = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -211,6 +240,13 @@ export default function CaseOpeningPage() {
   const [isReelTransitioning, setIsReelTransitioning] = useState(false)
   const reelViewportRef = useRef<HTMLDivElement>(null)
 
+  // 5x5 Lucky Matrix Tile Game States
+  const [tiles, setTiles] = useState<TileState[]>(() =>
+    Array.from({ length: 25 }, (_, i) => ({ id: i, isFlipped: false, isWinning: false }))
+  )
+  const [tileCost] = useState<number>(3) // 3 GEL per flip
+  const [isFlippingTile, setIsFlippingTile] = useState(false)
+
   const supabase = createBrowserClient()
   const selectedCase = casesData.find(c => c.id === selectedCaseId) || casesData[0]
 
@@ -223,7 +259,7 @@ export default function CaseOpeningPage() {
     }
   }, [selectedCaseId, isSpinning])
 
-  // Fetch Real Recent Drops from Supabase database
+  // Fetch Real Recent Drops
   const fetchRecentDrops = useCallback(async () => {
     try {
       const { data: openings } = await supabase
@@ -369,6 +405,7 @@ export default function CaseOpeningPage() {
     return rewardsPool[0]
   }
 
+  // Handle CS:GO Case Opening
   const handleOpenCase = async () => {
     if (!user || isSpinning) return
 
@@ -390,7 +427,6 @@ export default function CaseOpeningPage() {
 
     const finalReward = getRandomReward(selectedCase.rewards)
     
-    // Generate CS:GO style 60-item sequence with target item at index 45
     const sequence: Reward[] = []
     for (let i = 0; i < 55; i++) {
       if (i === 45) {
@@ -419,7 +455,7 @@ export default function CaseOpeningPage() {
             success = true
           }
         } catch (err) {
-          console.warn("RPC deduct_balance exception, using direct update fallback:", err)
+          console.warn("RPC deduct_balance exception:", err)
         }
 
         if (!success) {
@@ -437,7 +473,6 @@ export default function CaseOpeningPage() {
             .eq("id", user.id)
 
           if (updateError) {
-            console.error("Direct balance update error:", updateError)
             setToast({ message: "ბალანსის ჩამოჭრა ვერ მოხერხდა", type: 'error' })
             setIsSpinning(false)
             return
@@ -500,6 +535,93 @@ export default function CaseOpeningPage() {
     }
   }
 
+  // Handle 5x5 Matrix Tile Flip Game
+  const handleTileFlip = async (tileId: number) => {
+    if (!user || isFlippingTile) return
+    const targetTile = tiles.find(t => t.id === tileId)
+    if (targetTile?.isFlipped) return
+
+    if (!userProfile || (userProfile.balance || 0) < tileCost) {
+       setToast({ message: `არასაკმარისი ბალანსი! 1 ბარათი = ${tileCost} ₾`, type: 'error' })
+       return
+    }
+
+    setIsFlippingTile(true)
+    playFlipSound()
+
+    // Low winning odds for 5x5 Tile Flip: 12% total VIP chance, 88% Miss
+    const winRoll = Math.random() * 100
+    let isWin = false
+    let rewardObj: Reward | null = null
+
+    if (winRoll <= 12) {
+      isWin = true
+      // Pick a VIP reward tier
+      if (winRoll <= 1) {
+        rewardObj = { id: "vip_1_month", name: "1 თვიანი VIP", description: "30 დღე", color: "text-amber-400", bgColor: "bg-amber-950", borderColor: "border-amber-400", icon: Crown, days: 30, probability: 1, rarity: "legendary" }
+      } else if (winRoll <= 4) {
+        rewardObj = { id: "vip_1_week", name: "1 კვირიანი VIP", description: "7 დღე", color: "text-purple-400", bgColor: "bg-purple-950", borderColor: "border-purple-400", icon: Crown, days: 7, probability: 3, rarity: "epic" }
+      } else {
+        rewardObj = { id: "vip_3_days", name: "3 დღიანი VIP", description: "3 დღე", color: "text-cyan-400", bgColor: "bg-cyan-950", borderColor: "border-cyan-400", icon: Sparkles, days: 3, probability: 8, rarity: "rare" }
+      }
+    }
+
+    try {
+      // Deduct balance
+      const currentBal = Number(userProfile.balance || 0)
+      const newBal = Number((currentBal - tileCost).toFixed(2))
+
+      const { error: updateError } = await supabase
+        .from("profiles")
+        .update({ balance: newBal })
+        .eq("id", user.id)
+
+      if (updateError) {
+        setToast({ message: "ბალანსის ჩამოჭრა ვერ მოხერხდა", type: 'error' })
+        setIsFlippingTile(false)
+        return
+      }
+
+      setUserProfile((prev: any) => ({ ...prev, balance: newBal }))
+
+      if (isWin && rewardObj) {
+        await supabase.from("case_openings").insert({
+          user_id: user.id,
+          reward: rewardObj.id,
+        })
+        await updateVipStatus(rewardObj)
+        setWonReward(rewardObj)
+        setShowWinModal(true)
+        playWinSound()
+        fetchRecentDrops()
+      } else {
+        await supabase.from("case_openings").insert({
+          user_id: user.id,
+          reward: "nothing",
+        })
+      }
+
+      setTiles(prev => prev.map(t => t.id === tileId ? {
+        ...t,
+        isFlipped: true,
+        isWinning: isWin,
+        rewardName: isWin && rewardObj ? rewardObj.name : "ცარიელი",
+        rewardDays: isWin && rewardObj ? rewardObj.days : 0,
+        rewardColor: isWin && rewardObj ? rewardObj.color : "text-slate-400"
+      } : t))
+
+    } catch (err) {
+      console.error("Tile flip error:", err)
+    } finally {
+      setIsFlippingTile(false)
+    }
+  }
+
+  const handleResetTiles = () => {
+    setTiles(Array.from({ length: 25 }, (_, i) => ({ id: i, isFlipped: false, isWinning: false })))
+    setToast({ message: "ბარათების დაფა განახლდა!", type: 'info' })
+  }
+
   const updateVipStatus = async (reward: Reward) => {
     if (!user) return
     try {
@@ -556,7 +678,7 @@ export default function CaseOpeningPage() {
       {toast && <LuxuryToast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
       
       {/* Real Database Recent Drops Ticker Bar */}
-      <div className="max-w-7xl mx-auto mb-10 overflow-hidden glass-darker border border-white/10 rounded-2xl p-2.5 shadow-xl">
+      <div className="max-w-7xl mx-auto mb-8 overflow-hidden glass-darker border border-white/10 rounded-2xl p-2.5 shadow-xl">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase tracking-widest italic border border-amber-500/30 flex-shrink-0">
             <Flame className="w-3.5 h-3.5 text-amber-400 animate-pulse" /> RECENT DROPS
@@ -577,12 +699,12 @@ export default function CaseOpeningPage() {
 
       <div className="container mx-auto max-w-6xl">
         {/* Header & Balance Banner */}
-        <div className="flex flex-col sm:flex-row items-center justify-between mb-12 gap-6 animate-reveal">
+        <div className="flex flex-col sm:flex-row items-center justify-between mb-8 gap-6 animate-reveal">
           <div>
             <h1 className="text-4xl sm:text-7xl font-black mb-2 text-white tracking-tighter italic uppercase">
-              MYSTERY <span className="text-gradient-gold">CASES</span>
+              ARENA <span className="text-gradient-gold">CASES & MATRIX</span>
             </h1>
-            <p className="text-slate-400 font-black tracking-widest uppercase text-xs italic">გახსენი 3D ქეისები CS:GO სტილში და მოიგე VIP სტატუსები!</p>
+            <p className="text-slate-400 font-black tracking-widest uppercase text-xs italic">გამოცადე იღბალი ქეისებში ან 5x5 ბარათების ამოტრიალებაში!</p>
           </div>
           
           {userProfile && (
@@ -598,124 +720,256 @@ export default function CaseOpeningPage() {
           )}
         </div>
 
-        {/* 3D Case Chest Selection Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-14 animate-reveal">
-           {casesData.map(c => {
-             const isSelected = selectedCaseId === c.id
-             
-             return (
-               <button
-                  key={c.id}
-                  disabled={isSpinning}
-                  onClick={() => {
-                     setSelectedCaseId(c.id)
-                     setShowWinModal(false)
-                     setWonReward(null)
-                  }}
-                  className={`relative p-5 rounded-3xl border transition-all duration-300 flex flex-col items-center gap-3 group overflow-hidden active:scale-95 ${
-                     isSelected 
-                     ? `border-amber-400 bg-amber-500/15 scale-105 shadow-[0_0_40px_rgba(245,158,11,0.35)]` 
-                     : `border-white/10 bg-black/50 hover:bg-white/5 hover:border-white/20 opacity-70 hover:opacity-100`
-                  }`}
-               >
-                  <CaseChestGraphic type={c.id} className="w-24 h-24 group-hover:scale-110 transition-transform duration-300" />
-                  
-                  <div className="text-center mt-1">
-                     <h3 className={`font-black uppercase tracking-tight italic text-base ${isSelected ? `text-amber-400` : 'text-white'}`}>{c.name}</h3>
-                     <span className={`text-[10px] font-black uppercase tracking-widest ${isSelected ? 'text-white' : 'text-slate-400'}`}>
-                        {c.price === 0 ? 'FREE' : `${c.price} GEL`}
-                     </span>
-                  </div>
-               </button>
-             )
-           })}
+        {/* Dual Mode Switcher Tabs */}
+        <div className="flex justify-center mb-12">
+          <div className="glass-darker p-1.5 rounded-2xl border border-white/15 flex items-center gap-2 max-w-md w-full shadow-2xl">
+            <button
+              onClick={() => setActiveTab("cases")}
+              className={`flex-1 py-3 px-5 rounded-xl font-black text-xs uppercase tracking-widest italic transition-all duration-300 flex items-center justify-center gap-2 ${
+                activeTab === "cases"
+                  ? "bg-amber-500 text-black shadow-[0_0_20px_rgba(245,158,11,0.5)] scale-105"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <Gift className="w-4 h-4" />
+              CS:GO CASES
+            </button>
+            <button
+              onClick={() => setActiveTab("tiles")}
+              className={`flex-1 py-3 px-5 rounded-xl font-black text-xs uppercase tracking-widest italic transition-all duration-300 flex items-center justify-center gap-2 ${
+                activeTab === "tiles"
+                  ? "bg-cyan-500 text-black shadow-[0_0_20px_rgba(6,182,212,0.5)] scale-105"
+                  : "text-slate-400 hover:text-white"
+              }`}
+            >
+              <Grid className="w-4 h-4" />
+              5x5 LUCKY TILES
+            </button>
+          </div>
         </div>
 
-        {/* CS:GO Casino Horizontal Rolling Reel */}
-        <div className="relative mb-14">
-          <div className="max-w-4xl mx-auto">
-             <div className="relative">
-                {/* Pointer Line */}
-                <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-amber-400 z-30 shadow-[0_0_20px_#f59e0b] pointer-events-none" />
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 border-x-8 border-x-transparent border-t-8 border-t-amber-400 z-30 pointer-events-none" />
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 border-x-8 border-x-transparent border-b-8 border-b-amber-400 z-30 pointer-events-none" />
+        {/* MODE 1: CS:GO CASE OPENING */}
+        {activeTab === "cases" && (
+          <div className="animate-reveal">
+            {/* 3D Case Chest Selection Cards */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-14">
+               {casesData.map(c => {
+                 const isSelected = selectedCaseId === c.id
+                 
+                 return (
+                   <button
+                      key={c.id}
+                      disabled={isSpinning}
+                      onClick={() => {
+                         setSelectedCaseId(c.id)
+                         setShowWinModal(false)
+                         setWonReward(null)
+                      }}
+                      className={`relative p-5 rounded-3xl border transition-all duration-300 flex flex-col items-center gap-3 group overflow-hidden active:scale-95 ${
+                         isSelected 
+                         ? `border-amber-400 bg-amber-500/15 scale-105 shadow-[0_0_40px_rgba(245,158,11,0.35)]` 
+                         : `border-white/10 bg-black/50 hover:bg-white/5 hover:border-white/20 opacity-70 hover:opacity-100`
+                      }`}
+                   >
+                      <CaseChestGraphic type={c.id} className="w-24 h-24 group-hover:scale-110 transition-transform duration-300" />
+                      
+                      <div className="text-center mt-1">
+                         <h3 className={`font-black uppercase tracking-tight italic text-base ${isSelected ? `text-amber-400` : 'text-white'}`}>{c.name}</h3>
+                         <span className={`text-[10px] font-black uppercase tracking-widest ${isSelected ? 'text-white' : 'text-slate-400'}`}>
+                            {c.price === 0 ? 'FREE' : `${c.price} GEL`}
+                         </span>
+                      </div>
+                   </button>
+                 )
+               })}
+            </div>
 
-                {/* Outer Frame Glow */}
-                <div className={`absolute -inset-1 bg-gradient-to-r from-amber-500 via-purple-500 to-amber-500 rounded-3xl blur-xl opacity-30 ${isSpinning ? 'animate-pulse' : ''}`} />
+            {/* CS:GO Casino Horizontal Rolling Reel */}
+            <div className="relative mb-14">
+              <div className="max-w-4xl mx-auto">
+                 <div className="relative">
+                    {/* Pointer Line */}
+                    <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-amber-400 z-30 shadow-[0_0_20px_#f59e0b] pointer-events-none" />
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 border-x-8 border-x-transparent border-t-8 border-t-amber-400 z-30 pointer-events-none" />
+                    <div className="absolute bottom-0 left-1/2 -translate-x-1/2 border-x-8 border-x-transparent border-b-8 border-b-amber-400 z-30 pointer-events-none" />
 
-                {/* Reel Viewport Container */}
-                <div 
-                  ref={reelViewportRef}
-                  className="glass-darker p-4 rounded-3xl border-2 border-amber-500/40 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.9)]"
-                >
-                  <div 
-                    className="flex gap-3 transition-transform"
-                    style={{
-                      transform: `translateX(${translateX}px)`,
-                      transitionDuration: isReelTransitioning ? '5200ms' : '0ms',
-                      transitionTimingFunction: 'cubic-bezier(0.08, 0.85, 0.15, 1)'
-                    }}
+                    {/* Outer Frame Glow */}
+                    <div className={`absolute -inset-1 bg-gradient-to-r from-amber-500 via-purple-500 to-amber-500 rounded-3xl blur-xl opacity-30 ${isSpinning ? 'animate-pulse' : ''}`} />
+
+                    {/* Reel Viewport Container */}
+                    <div 
+                      ref={reelViewportRef}
+                      className="glass-darker p-4 rounded-3xl border-2 border-amber-500/40 relative overflow-hidden shadow-[0_0_50px_rgba(0,0,0,0.9)]"
+                    >
+                      <div 
+                        className="flex gap-3 transition-transform"
+                        style={{
+                          transform: `translateX(${translateX}px)`,
+                          transitionDuration: isReelTransitioning ? '5200ms' : '0ms',
+                          transitionTimingFunction: 'cubic-bezier(0.08, 0.85, 0.15, 1)'
+                        }}
+                      >
+                        {reelItems.map((reward, index) => {
+                          const rarityBorder = 
+                            reward.rarity === "legendary" ? "border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.5)]" :
+                            reward.rarity === "epic" ? "border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.4)]" :
+                            reward.rarity === "rare" ? "border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.3)]" :
+                            "border-slate-700 opacity-60"
+
+                          return (
+                            <div
+                              key={index}
+                              className={`w-[140px] h-[170px] flex-shrink-0 rounded-2xl glass p-3 border-2 ${rarityBorder} flex flex-col items-center justify-center text-center relative overflow-hidden bg-gradient-to-b from-white/10 via-black/40 to-black/80`}
+                            >
+                              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 ${reward.bgColor}`}>
+                                 {reward.days > 0 ? <Crown className={`w-7 h-7 ${reward.color}`} /> : <X className="w-6 h-6 text-slate-400" />}
+                              </div>
+                              <div className={`text-xs font-black uppercase italic tracking-tight ${reward.color}`}>
+                                 {reward.name}
+                              </div>
+                              <div className="text-[8px] font-black uppercase tracking-widest text-slate-400 mt-1">
+                                 {reward.rarity}
+                              </div>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+                 </div>
+              </div>
+
+              {/* Action Button & Cooldown */}
+              <div className="text-center mt-10 flex flex-col items-center">
+                 {selectedCase.price === 0 && !canOpenFreeCase ? (
+                    <div className="glass-card p-6 sm:p-8 inline-block border-amber-500/20">
+                       <div className="flex flex-col sm:flex-row items-center gap-5">
+                          <div className="w-12 h-12 rounded-2xl glass border border-white/15 flex items-center justify-center">
+                             <Clock className="w-6 h-6 text-amber-400 animate-pulse" />
+                          </div>
+                          <div className="text-left">
+                             <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">შემდეგი უფასო გახსნა</div>
+                             <div className="text-2xl sm:text-3xl font-black text-white italic tracking-tight">{countdown}</div>
+                          </div>
+                       </div>
+                    </div>
+                 ) : (
+                    <Button
+                      onClick={handleOpenCase}
+                      disabled={isSpinning || (selectedCase.price > 0 && (!userProfile || (userProfile?.balance || 0) < selectedCase.price))}
+                      className="btn-gold h-16 sm:h-20 px-12 sm:px-16 text-xl sm:text-2xl group relative overflow-hidden font-black italic uppercase tracking-widest rounded-3xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isSpinning ? 'რულეტკა ტრიალებს...' : `გახსენი (${selectedCase.price === 0 ? 'FREE' : `${selectedCase.price} ₾`})`}
+                    </Button>
+                 )}
+
+                 {selectedCase.price > 0 && userProfile && (userProfile?.balance || 0) < selectedCase.price && !isSpinning && (
+                    <div className="mt-6 text-red-400 font-black uppercase tracking-widest text-xs italic animate-pulse">
+                       არასაკმარისი ბალანსი. (მიმდინარე: {userProfile.balance || 0} ₾)
+                    </div>
+                 )}
+              </div>
+            </div>
+
+            {/* Probabilities & Drop Chances Grid */}
+            <div className="mt-20">
+               <h3 className="text-2xl font-black text-white italic tracking-tighter uppercase mb-8 text-center">ალბათობები / Case Odds</h3>
+               <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+                   {selectedCase.rewards.map((reward, idx) => (
+                     <div
+                       key={reward.id}
+                       className="glass-card p-6 text-center group border-white/10 hover:scale-105 transition-all"
+                     >
+                       <div className={`w-14 h-14 mx-auto mb-4 rounded-2xl glass border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform ${reward.bgColor}`}>
+                          {reward.days > 0 ? <Crown className={`w-7 h-7 ${reward.color}`} /> : <X className="w-6 h-6 text-slate-400" />}
+                       </div>
+                       <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{reward.probability}% CHANCE</div>
+                       <div className={`text-base font-black italic tracking-tight ${reward.color}`}>{reward.name}</div>
+                     </div>
+                   ))}
+               </div>
+            </div>
+          </div>
+        )}
+
+        {/* MODE 2: 5x5 LUCKY TILES MATRIX GAME */}
+        {activeTab === "tiles" && (
+          <div className="animate-reveal max-w-3xl mx-auto text-center">
+            <div className="mb-8">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-black uppercase tracking-widest mb-3 border border-cyan-500/30">
+                <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-pulse" /> 5x5 VIP MATRIX GAME
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-black text-white italic uppercase tracking-tighter">
+                ამოატრიალე <span className="text-gradient-cyan">ბარათი</span>
+              </h2>
+              <p className="text-slate-400 font-light text-sm italic mt-2">
+                აირჩიე ნებისმიერი ბარათი 5x5 ბადეში. 1 ამოტრიალება = {tileCost} ₾
+              </p>
+            </div>
+
+            {/* 5x5 Grid Container */}
+            <div className="p-6 sm:p-8 glass-darker border-2 border-cyan-500/30 rounded-3xl shadow-[0_0_60px_rgba(6,182,212,0.15)] mb-8">
+              <div className="grid grid-cols-5 gap-3 sm:gap-4 aspect-square max-w-lg mx-auto">
+                {tiles.map((tile) => (
+                  <button
+                    key={tile.id}
+                    disabled={tile.isFlipped || isFlippingTile}
+                    onClick={() => handleTileFlip(tile.id)}
+                    className={`relative w-full h-full rounded-2xl sm:rounded-3xl border transition-all duration-500 flex flex-col items-center justify-center p-2 group [perspective:1000px] ${
+                      tile.isFlipped
+                        ? tile.isWinning
+                          ? "bg-amber-500/20 border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.5)] scale-105"
+                          : "bg-slate-900/90 border-red-500/30 opacity-70"
+                        : "bg-[#161c2e] border-white/10 hover:border-cyan-400/60 hover:bg-cyan-500/10 hover:scale-105 active:scale-95 shadow-lg"
+                    }`}
                   >
-                    {reelItems.map((reward, index) => {
-                      const rarityBorder = 
-                        reward.rarity === "legendary" ? "border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.5)]" :
-                        reward.rarity === "epic" ? "border-purple-400 shadow-[0_0_20px_rgba(168,85,247,0.4)]" :
-                        reward.rarity === "rare" ? "border-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.3)]" :
-                        "border-slate-700 opacity-60"
-
-                      return (
-                        <div
-                          key={index}
-                          className={`w-[140px] h-[170px] flex-shrink-0 rounded-2xl glass p-3 border-2 ${rarityBorder} flex flex-col items-center justify-center text-center relative overflow-hidden bg-gradient-to-b from-white/10 via-black/40 to-black/80`}
-                        >
-                          <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-3 ${reward.bgColor}`}>
-                             {reward.days > 0 ? <Crown className={`w-7 h-7 ${reward.color}`} /> : <X className="w-6 h-6 text-slate-400" />}
-                          </div>
-                          <div className={`text-xs font-black uppercase italic tracking-tight ${reward.color}`}>
-                             {reward.name}
-                          </div>
-                          <div className="text-[8px] font-black uppercase tracking-widest text-slate-400 mt-1">
-                             {reward.rarity}
-                          </div>
+                    {tile.isFlipped ? (
+                      <div className="flex flex-col items-center justify-center animate-reveal">
+                        {tile.isWinning ? (
+                          <>
+                            <Crown className="w-6 h-6 sm:w-8 sm:h-8 text-amber-300 mb-1 animate-pulse" />
+                            <span className="text-[9px] sm:text-xs font-black uppercase italic tracking-tight text-amber-300">
+                              {tile.rewardName}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <X className="w-6 h-6 sm:w-8 sm:h-8 text-slate-500 mb-1" />
+                            <span className="text-[8px] sm:text-[10px] font-bold text-slate-400 uppercase">
+                              ცარიელი
+                            </span>
+                          </>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center justify-center group-hover:scale-110 transition-transform">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 group-hover:text-cyan-300 group-hover:border-cyan-400/40">
+                          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 opacity-40 group-hover:opacity-100 transition-opacity" />
                         </div>
-                      )
-                    })}
-                  </div>
-                </div>
-             </div>
-          </div>
-
-          {/* Action Button & Cooldown */}
-          <div className="text-center mt-10 flex flex-col items-center">
-             {selectedCase.price === 0 && !canOpenFreeCase ? (
-                <div className="glass-card p-6 sm:p-8 inline-block animate-reveal border-amber-500/20">
-                   <div className="flex flex-col sm:flex-row items-center gap-5">
-                      <div className="w-12 h-12 rounded-2xl glass border border-white/15 flex items-center justify-center">
-                         <Clock className="w-6 h-6 text-amber-400 animate-pulse" />
                       </div>
-                      <div className="text-left">
-                         <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none mb-1">შემდეგი უფასო გახსნა</div>
-                         <div className="text-2xl sm:text-3xl font-black text-white italic tracking-tight">{countdown}</div>
-                      </div>
-                   </div>
-                </div>
-             ) : (
-                <Button
-                  onClick={handleOpenCase}
-                  disabled={isSpinning || (selectedCase.price > 0 && (!userProfile || (userProfile?.balance || 0) < selectedCase.price))}
-                  className="btn-gold h-16 sm:h-20 px-12 sm:px-16 text-xl sm:text-2xl group relative overflow-hidden font-black italic uppercase tracking-widest rounded-3xl disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  {isSpinning ? 'რულეტკა ტრიალებს...' : `გახსენი (${selectedCase.price === 0 ? 'FREE' : `${selectedCase.price} ₾`})`}
-                </Button>
-             )}
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-             {selectedCase.price > 0 && userProfile && (userProfile?.balance || 0) < selectedCase.price && !isSpinning && (
-                <div className="mt-6 text-red-400 font-black uppercase tracking-widest text-xs italic animate-pulse">
-                   არასაკმარისი ბალანსი. (მიმდინარე: {userProfile.balance || 0} ₾)
-                </div>
-             )}
+            {/* Reset Board & Info Actions */}
+            <div className="flex items-center justify-between gap-4">
+              <Button
+                onClick={handleResetTiles}
+                variant="outline"
+                className="h-12 px-6 rounded-2xl glass border-white/15 hover:bg-white/10 text-white font-black text-xs uppercase tracking-widest italic gap-2"
+              >
+                <RefreshCw className="w-4 h-4" />
+                ახალი ბადე / RESET
+              </Button>
+
+              <div className="text-right">
+                <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block italic">ღირებულება</span>
+                <span className="text-lg font-black text-cyan-300 italic">{tileCost} ₾ / flip</span>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Victory Celebration Modal */}
         {showWinModal && wonReward && (
@@ -750,26 +1004,6 @@ export default function CaseOpeningPage() {
              </div>
           </div>
         )}
-
-        {/* Probabilities & Drop Chances Grid */}
-        <div className="mt-20">
-           <h3 className="text-2xl font-black text-white italic tracking-tighter uppercase mb-8 text-center">ალბათობები / Case Odds</h3>
-           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-               {selectedCase.rewards.map((reward, idx) => (
-                 <div
-                   key={reward.id}
-                   className="glass-card p-6 text-center group animate-reveal hover:scale-105 transition-all border-white/10"
-                   style={{ animationDelay: `${idx * 0.1}s` }}
-                 >
-                   <div className={`w-14 h-14 mx-auto mb-4 rounded-2xl glass border border-white/10 flex items-center justify-center group-hover:scale-110 transition-transform ${reward.bgColor}`}>
-                      {reward.days > 0 ? <Crown className={`w-7 h-7 ${reward.color}`} /> : <X className="w-6 h-6 text-slate-400" />}
-                   </div>
-                   <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{reward.probability}% CHANCE</div>
-                   <div className={`text-base font-black italic tracking-tight ${reward.color}`}>{reward.name}</div>
-                 </div>
-               ))}
-           </div>
-        </div>
 
         {/* VIP Status Banner */}
         {vipStatus && (
