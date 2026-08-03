@@ -145,8 +145,11 @@ const casesData: CaseConfig[] = [
 
 // Web Audio API Synthesizers
 const playTickSound = () => {
+  if (typeof window === "undefined") return
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
+    if (!AudioCtx) return
+    const ctx = new AudioCtx()
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
     osc.type = "triangle"
@@ -162,8 +165,11 @@ const playTickSound = () => {
 }
 
 const playFlipSound = () => {
+  if (typeof window === "undefined") return
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
+    if (!AudioCtx) return
+    const ctx = new AudioCtx()
     const osc = ctx.createOscillator()
     const gain = ctx.createGain()
     osc.type = "sine"
@@ -179,8 +185,11 @@ const playFlipSound = () => {
 }
 
 const playWinSound = () => {
+  if (typeof window === "undefined") return
   try {
-    const ctx = new (window.AudioContext || (window as any).webkitAudioContext)()
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext
+    if (!AudioCtx) return
+    const ctx = new AudioCtx()
     const notes = [523.25, 659.25, 783.99, 1046.50]
     notes.forEach((freq, i) => {
       const osc = ctx.createOscillator()
@@ -334,18 +343,23 @@ export default function CaseOpeningPage() {
   }, [supabase])
 
   const fetchVipStatus = useCallback(async (userId: string) => {
-    const { data } = await supabase.from("user_vip_status").select("vip_until").eq("user_id", userId).single()
-
-    if (data && new Date(data.vip_until) > new Date()) {
-      setVipStatus(data)
-    } else {
+    try {
+      const { data } = await supabase.from("user_vip_status").select("vip_until").eq("user_id", userId).maybeSingle()
+      if (data && data.vip_until && new Date(data.vip_until) > new Date()) {
+        setVipStatus(data)
+      } else {
+        setVipStatus(null)
+      }
+    } catch (e) {
       setVipStatus(null)
     }
   }, [supabase])
 
   const fetchUserProfile = useCallback(async (userId: string) => {
-    const { data } = await supabase.from("profiles").select("*").eq("id", userId).single()
-    setUserProfile(data)
+    try {
+      const { data } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle()
+      setUserProfile(data)
+    } catch (e) {}
   }, [supabase])
 
   useEffect(() => {
