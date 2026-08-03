@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { createBrowserClient } from "@/lib/supabase/client"
-import { Crown, Star, Sparkles, Clock, X, Wallet, Flame, Zap, Trophy, CheckCircle2, Shield, RefreshCw, Grid } from "lucide-react"
+import { Crown, Star, Sparkles, Clock, X, Wallet, Flame, Zap, Trophy, CheckCircle2, Shield, RefreshCw, Grid, Gift } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
 import { LuxuryToast, ToastType } from "@/components/ui/luxury-toast"
