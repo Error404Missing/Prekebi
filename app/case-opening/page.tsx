@@ -567,22 +567,43 @@ export default function CaseOpeningPage() {
     }
 
     try {
-      // Deduct balance
-      const currentBal = Number(userProfile.balance || 0)
-      const newBal = Number((currentBal - tileCost).toFixed(2))
+      // Deduct balance using deduct_balance RPC
+      let success = false
+      try {
+        const { data: rpcResult, error: rpcError } = await supabase.rpc('deduct_balance', {
+          user_id: user.id,
+          amount: tileCost
+        })
 
-      const { error: updateError } = await supabase
-        .from("profiles")
-        .update({ balance: newBal })
-        .eq("id", user.id)
-
-      if (updateError) {
-        setToast({ message: "ბალანსის ჩამოჭრა ვერ მოხერხდა", type: 'error' })
-        setIsFlippingTile(false)
-        return
+        if (!rpcError && rpcResult !== false) {
+          success = true
+        }
+      } catch (err) {
+        console.warn("RPC deduct_balance exception:", err)
       }
 
-      setUserProfile((prev: any) => ({ ...prev, balance: newBal }))
+      if (!success) {
+        const currentBal = Number(userProfile.balance || 0)
+        if (currentBal < tileCost) {
+          setToast({ message: "არასაკმარისი ბალანსი!", type: 'error' })
+          setIsFlippingTile(false)
+          return
+        }
+
+        const newBal = Number((currentBal - tileCost).toFixed(2))
+        const { error: updateError } = await supabase
+          .from("profiles")
+          .update({ balance: newBal })
+          .eq("id", user.id)
+
+        if (updateError) {
+          setToast({ message: "ბალანსის ჩამოჭრა ვერ მოხერხდა", type: 'error' })
+          setIsFlippingTile(false)
+          return
+        }
+      }
+
+      setUserProfile((prev: any) => ({ ...prev, balance: (prev.balance || 0) - tileCost }))
 
       if (isWin && rewardObj) {
         await supabase.from("case_openings").insert({
