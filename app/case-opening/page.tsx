@@ -252,7 +252,7 @@ export default function CaseOpeningPage() {
   const [tiles, setTiles] = useState<TileState[]>(() =>
     Array.from({ length: 25 }, (_, i) => ({ id: i, isFlipped: false, isWinning: false }))
   )
-  const [tileCost] = useState<number>(3) // 3 GEL per flip
+  const [tileCost] = useState<number>(0.5) // 50 tetri per flip
   const [isFlippingTile, setIsFlippingTile] = useState(false)
 
   const supabase = createBrowserClient()
