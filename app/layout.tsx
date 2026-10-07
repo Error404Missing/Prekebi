@@ -17,6 +17,8 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
+  viewportFit: "cover",
+  themeColor: "#030408",
 }
 
 export const metadata: Metadata = {
@@ -46,17 +48,18 @@ export default function RootLayout({
   return (
     <html lang="ka" className="dark">
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="apple-mobile-web-app-title" content="PUBG Arena" />
         <link rel="apple-touch-icon" href="/icon-512.png" />
-        <meta name="theme-color" content="#020617" />
+        <meta name="theme-color" content="#030408" />
       </head>
-      <body className={`font-sans antialiased bg-background min-h-screen relative overflow-x-hidden`}>
+      <body className={`font-sans antialiased bg-background min-h-screen relative overflow-x-hidden selection:bg-primary/30 selection:text-white`}>
         <div className="fixed inset-0 bg-mesh -z-20 opacity-50 pointer-events-none" />
         <UserActivity />
         <Navigation />
-        <main className="relative z-10">
+        <main className="relative z-10 pb-28 xl:pb-12">
           <AuthShieldClient>
             {children}
           </AuthShieldClient>

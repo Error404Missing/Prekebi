@@ -67,41 +67,41 @@ export function LiveSection() {
           <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-rose-500/10 to-transparent -z-10" />
           <div className="absolute -inset-0.5 bg-gradient-to-r from-rose-500/20 to-orange-500/20 blur opacity-30 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
           
-          <div className="relative p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="flex items-center gap-8">
+          <div className="relative p-6 sm:p-10 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8 text-center md:text-left">
+            <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-8">
               <div className="relative">
-                <div className="w-20 h-20 md:w-24 md:h-24 rounded-3xl bg-rose-500 flex items-center justify-center shadow-[0_0_30px_rgba(244,63,94,0.4)] animate-pulse-soft">
-                  <Radio className="w-10 h-10 md:w-12 md:h-12 text-white" />
+                <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-3xl bg-rose-500 flex items-center justify-center shadow-[0_0_30px_rgba(244,63,94,0.4)] animate-pulse-soft">
+                  <Radio className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" />
                 </div>
-                <div className="absolute -top-2 -right-2 bg-white text-rose-500 text-[10px] font-black px-2 py-1 rounded-full shadow-lg uppercase tracking-widest border border-rose-500/20">
+                <div className="absolute -top-2 -right-2 bg-white text-rose-500 text-[9px] font-black px-2 py-0.5 rounded-full shadow-lg uppercase tracking-widest border border-rose-500/20">
                   Live
                 </div>
               </div>
               
-              <div className="text-left">
-                <div className="flex items-center gap-3 mb-2">
+              <div>
+                <div className="flex items-center justify-center md:justify-start gap-2.5 mb-2">
                    <div className="h-2 w-2 rounded-full bg-rose-500 animate-ping" />
-                   <span className="text-rose-500 text-[10px] font-black uppercase tracking-[0.3em] italic">Live Broadcast Protocol</span>
+                   <span className="text-rose-500 text-[10px] font-black uppercase tracking-[0.25em] italic">Live Broadcast Protocol</span>
                 </div>
-                <h2 className="text-3xl md:text-5xl font-black text-white italic tracking-tighter uppercase leading-none mb-4">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-black text-white italic tracking-tighter uppercase leading-none mb-3">
                   SCRIMS <span className="text-rose-500">ON AIR</span>
                 </h2>
-                <p className="text-muted-foreground text-sm font-light max-w-md italic border-l-2 border-rose-500/20 pl-4">
+                <p className="text-muted-foreground text-xs sm:text-sm font-light max-w-md italic border-l-0 md:border-l-2 md:border-rose-500/20 md:pl-4">
                   ჩვენი სკრიმები ახლა პირდაპირ ეთერშია {liveInfo.platform === 'tiktok' ? 'TikTok' : 'YouTube'}-ზე. 
                   შემოგვიერთდი და უყურე საუკეთესო ქართულ გუნდებს.
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center gap-4">
-              <Button asChild className="h-16 px-10 rounded-2xl bg-rose-500 text-white hover:bg-rose-600 shadow-[0_0_30px_rgba(244,63,94,0.3)] active:scale-95 transition-all text-sm font-black uppercase tracking-widest italic group">
-                <Link href={liveInfo.url} target="_blank" className="flex items-center gap-3">
-                  <Play className="w-5 h-5 group-hover:scale-125 transition-transform" />
+            <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+              <Button asChild className="w-full sm:w-auto h-12 sm:h-14 px-8 rounded-2xl bg-rose-500 text-white hover:bg-rose-600 shadow-[0_0_30px_rgba(244,63,94,0.3)] active:scale-95 transition-all text-xs sm:text-sm font-black uppercase tracking-widest italic group">
+                <Link href={liveInfo.url} target="_blank" className="flex items-center justify-center gap-2.5">
+                  <Play className="w-4 h-4 group-hover:scale-125 transition-transform" />
                   Watch Stream
                 </Link>
               </Button>
-              <Button variant="outline" asChild className="h-16 px-10 rounded-2xl border-white/10 hover:bg-white/5 text-muted-foreground hover:text-white transition-all text-sm font-black uppercase tracking-widest italic">
-                 <Link href={liveInfo.url} target="_blank" className="flex items-center gap-2">
+              <Button variant="outline" asChild className="w-full sm:w-auto h-12 sm:h-14 px-8 rounded-2xl ios-glass border-white/10 hover:bg-white/5 text-muted-foreground hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-widest italic active:scale-95">
+                 <Link href={liveInfo.url} target="_blank" className="flex items-center justify-center gap-2">
                     <ExternalLink className="w-4 h-4" />
                     Open Platform
                  </Link>
