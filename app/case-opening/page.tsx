@@ -708,7 +708,7 @@ export default function CaseOpeningPage() {
   }
 
   return (
-    <div className="min-h-screen py-28 sm:py-32 px-4 overflow-hidden relative selection:bg-amber-500/30">
+    <div className="min-h-screen pt-24 pb-32 sm:py-32 px-4 overflow-hidden relative selection:bg-amber-500/30">
       {toast && <LuxuryToast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
       
       {/* Real Database Recent Drops Ticker Bar */}
@@ -1007,7 +1007,7 @@ export default function CaseOpeningPage() {
 
         {/* Victory Celebration Modal */}
         {showWinModal && wonReward && (
-          <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-2xl animate-reveal">
+          <div data-swipe-ignore className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-2xl animate-reveal">
              <div className="relative glass-card-gold p-8 sm:p-12 max-w-lg w-full text-center border-amber-400/60 shadow-[0_0_100px_rgba(245,158,11,0.5)]">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(245,158,11,0.2),transparent_70%)] animate-pulse pointer-events-none" />
 

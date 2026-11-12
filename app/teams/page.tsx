@@ -36,13 +36,13 @@ export default async function TeamsPage({
   // --- RENDERING SELECTOR ---
   if (!selectedSchedule) {
     return (
-      <div className="min-h-screen py-28 sm:py-32 px-4 relative selection:bg-primary/30">
+      <div className="min-h-screen pt-24 pb-32 sm:py-32 px-4 relative selection:bg-primary/30">
         <div className="container mx-auto max-w-4xl relative z-10">
-          <div className="mb-16 text-center animate-reveal">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl glass border border-blue-500/30 mb-6 shadow-[0_0_30px_rgba(59,130,246,0.2)]">
-              <Users className="w-10 h-10 text-primary animate-pulse-glow" />
+          <div className="mb-10 sm:mb-16 text-center animate-reveal">
+            <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-3xl glass border border-blue-500/30 mb-4 sm:mb-6 shadow-[0_0_30px_rgba(59,130,246,0.2)]">
+              <Users className="w-8 h-8 sm:w-10 sm:h-10 text-primary animate-pulse-glow" />
             </div>
-            <h1 className="text-5xl sm:text-7xl font-black mb-4 text-white tracking-tighter italic uppercase">
+            <h1 className="text-3xl sm:text-7xl font-black mb-4 text-white tracking-tighter italic uppercase">
               SQUAD <span className="text-gradient-cyan">LINEUP</span>
             </h1>
             <p className="text-xs text-blue-400 font-black uppercase tracking-[0.4em] italic bg-blue-500/10 px-4 py-1.5 rounded-full inline-block border border-blue-500/20">
@@ -58,7 +58,7 @@ export default async function TeamsPage({
 
   // --- RENDERING TEAMS LIST ---
   return (
-    <div className="min-h-screen py-28 sm:py-32 px-4 relative selection:bg-primary/30">
+    <div className="min-h-screen pt-24 pb-32 sm:py-32 px-4 relative selection:bg-primary/30">
       <div className="container mx-auto max-w-7xl relative z-10">
         <div className="mb-10 animate-reveal">
           <Link
@@ -70,8 +70,8 @@ export default async function TeamsPage({
           </Link>
         </div>
 
-        <div className="mb-16 text-center animate-reveal">
-          <h1 className="text-5xl sm:text-7xl md:text-8xl font-black mb-6 text-white tracking-tighter italic uppercase text-glow">
+        <div className="mb-8 sm:mb-16 text-center animate-reveal">
+          <h1 className="text-2xl sm:text-5xl md:text-7xl font-black mb-4 sm:mb-6 text-white tracking-tighter italic uppercase text-glow break-words">
             {selectedSchedule.title}
           </h1>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-black uppercase tracking-widest text-slate-300 italic">

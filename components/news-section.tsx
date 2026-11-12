@@ -59,22 +59,22 @@ export function NewsSection() {
   if (news.length === 0) return null
 
   return (
-    <section className="py-32 px-4 relative overflow-hidden">
+    <section className="pt-12 pb-16 sm:pt-24 sm:pb-24 px-4 relative overflow-hidden">
       {/* Background Glows */}
       <div className="absolute top-1/4 right-0 w-64 h-64 bg-primary/5 blur-[100px] -z-10" />
       <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-accent/5 blur-[100px] -z-10" />
 
       <div className="container mx-auto">
-        <div className="flex flex-col md:flex-row items-end justify-between gap-8 mb-20 animate-reveal">
+        <div className="flex flex-col md:flex-row items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-16 animate-reveal">
            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass border border-primary/20 mb-6 group">
+              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass border border-primary/20 mb-4 sm:mb-6 group">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                 </span>
                 <span className="text-primary text-[10px] font-black uppercase tracking-[0.3em] italic">Operational_Logs</span>
               </div>
-              <h2 className="text-5xl md:text-7xl font-black text-white italic tracking-tighter uppercase leading-none">
+              <h2 className="text-3xl sm:text-5xl md:text-7xl font-black text-white italic tracking-tighter uppercase leading-none">
                 Arena <span className="text-primary tracking-normal">Updates</span>
               </h2>
            </div>
@@ -84,12 +84,12 @@ export function NewsSection() {
            </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* swipeable rail on phones, grid on tablets/desktop */}
+        <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-5 no-scrollbar md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
           {news.map((item, i) => (
             <div 
               key={item.id} 
-              className="glass-card flex flex-col group animate-reveal border-white/5 hover:border-primary/20 transition-all duration-700 h-full"
-              style={{ animationDelay: `${i * 0.1}s` }}
+              className="app-card flex w-[85%] shrink-0 snap-center flex-col group overflow-hidden md:w-auto md:shrink"
             >
               {/* Image Area */}
               <div className="relative aspect-video overflow-hidden group">
@@ -113,22 +113,22 @@ export function NewsSection() {
               </div>
 
               {/* Content Area */}
-              <div className="p-8 flex-1 flex flex-col">
-                <div className="flex items-center gap-2 mb-4 text-[10px] font-black text-muted-foreground uppercase tracking-widest italic">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                <div className="flex items-center gap-2 mb-3 sm:mb-4 text-[10px] font-black text-muted-foreground uppercase tracking-widest italic">
                    <Clock className="w-3 h-3 text-primary" />
                    {format(new Date(item.created_at), "d MMMM, yyyy", { locale: ka })}
                 </div>
 
-                <h3 className="text-2xl font-black text-white italic tracking-tight uppercase group-hover:text-primary transition-colors line-clamp-2 mb-4 leading-tight">
+                <h3 className="text-xl sm:text-2xl font-black text-white italic tracking-tight uppercase transition-colors line-clamp-2 mb-3 sm:mb-4 leading-tight">
                    {item.title}
                 </h3>
                 
-                <p className="text-muted-foreground text-sm font-light italic line-clamp-3 mb-8 flex-1">
+                <p className="text-muted-foreground text-sm font-light italic line-clamp-3 mb-5 sm:mb-8 flex-1">
                    {item.content}
                 </p>
 
                 {/* Author Card (Highlight for Owner) */}
-                <div className="pt-6 border-t border-white/5 flex items-center justify-between">
+                <div className="pt-4 sm:pt-6 border-t border-white/5 flex items-center justify-between">
                    <Link 
                      href={item.profiles?.id ? `/profile/${item.profiles.id}` : '#'} 
                      className="flex items-center gap-3 group/author"
@@ -163,8 +163,8 @@ export function NewsSection() {
         </div>
         
         {/* News Archive Link */}
-        <div className="mt-20 text-center animate-reveal" style={{ animationDelay: '0.4s' }}>
-           <Button asChild variant="outline" className="h-16 px-12 rounded-full glass border-white/10 hover:bg-primary/10 hover:text-primary hover:border-primary/40 transition-all italic font-black uppercase tracking-widest group">
+        <div className="mt-8 sm:mt-16 text-center animate-reveal" style={{ animationDelay: '0.4s' }}>
+           <Button asChild variant="outline" className="h-12 sm:h-16 px-8 sm:px-12 rounded-full glass border-white/10 hover:bg-primary/10 hover:text-primary hover:border-primary/40 transition-all italic font-black uppercase tracking-widest group">
               <Link href="/news" className="flex items-center gap-3">
                  მთლიანი არქივი
                  <Plus className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />

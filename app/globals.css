@@ -102,6 +102,48 @@
   100% { transform: translateX(100%); }
 }
 
+@keyframes app-rise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes page-fade {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+@keyframes page-slide-next {
+  from { opacity: 0.35; transform: translate3d(24px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes page-slide-prev {
+  from { opacity: 0.35; transform: translate3d(-24px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sheet-up {
+  from { transform: translate3d(0, 100%, 0); opacity: 0.6; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@keyframes tab-pop {
+  0% { transform: scale(0.82); }
+  55% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  33% { transform: translate3d(4%, -3%, 0) scale(1.08); opacity: 0.75; }
+  66% { transform: translate3d(-3%, 2%, 0) scale(0.96); opacity: 0.6; }
+}
+
+@keyframes sheen-sweep {
+  0% { transform: translateX(-130%) skewX(-18deg); }
+  60%, 100% { transform: translateX(230%) skewX(-18deg); }
+}
+
 @keyframes neon-border-rotate {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -292,6 +334,245 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* ============================================================ */
+  /* MOBILE APP SHELL — safe areas (iPhone notch + Android bar)    */
+  /* ============================================================ */
+  .app-main {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 7.25rem);
+  }
+
+  .app-bar {
+    top: calc(env(safe-area-inset-top, 0px) + 0.625rem);
+  }
+
+  .app-dock {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+
+  .pb-safe {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  }
+
+  .pt-safe {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+  }
+
+  /* ============================================================ */
+  /* APP CARDS — hairline glass, spring press, no sticky hover     */
+  /* ============================================================ */
+  .app-card {
+    position: relative;
+    border-radius: 1.5rem;
+    background: linear-gradient(
+      158deg,
+      rgba(255, 255, 255, 0.085) 0%,
+      rgba(255, 255, 255, 0.028) 45%,
+      rgba(255, 255, 255, 0.008) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 22px 48px -30px rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(22px) saturate(170%);
+    -webkit-backdrop-filter: blur(22px) saturate(170%);
+    transition:
+      transform 0.34s var(--ease-spring),
+      border-color 0.34s ease,
+      box-shadow 0.34s ease,
+      background-color 0.34s ease;
+  }
+
+  .app-card:active {
+    transform: scale(0.976);
+  }
+
+  .app-tile {
+    border-radius: 1.25rem;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    transition:
+      transform 0.24s var(--ease-spring),
+      background-color 0.24s ease,
+      border-color 0.24s ease;
+  }
+
+  .app-tile:active {
+    transform: scale(0.955);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .press {
+    transition:
+      transform 0.22s var(--ease-spring),
+      filter 0.22s ease;
+  }
+
+  .press:active {
+    transform: scale(0.96);
+    filter: brightness(1.08);
+  }
+
+  /* ============================================================ */
+  /* SCROLL REVEAL                                                  */
+  /* ============================================================ */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    animation: app-rise 0.72s var(--ease-out-expo) forwards;
+  }
+
+  .stagger > .reveal:nth-child(2) { animation-delay: 0.06s; }
+  .stagger > .reveal:nth-child(3) { animation-delay: 0.12s; }
+  .stagger > .reveal:nth-child(4) { animation-delay: 0.18s; }
+  .stagger > .reveal:nth-child(5) { animation-delay: 0.24s; }
+  .stagger > .reveal:nth-child(6) { animation-delay: 0.3s; }
+
+  /* ============================================================ */
+  /* HORIZONTAL SWIPE RAIL (native-like carousels on phones)       */
+  /* ============================================================ */
+  .app-rail {
+    display: flex;
+    gap: 0.875rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-inline: 1.125rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .app-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-rail > * {
+    flex: 0 0 auto;
+    scroll-snap-align: center;
+  }
+
+  /* ============================================================ */
+  /* ROUTE FADE                                                     */
+  /* ============================================================ */
+  .page-in {
+    animation: page-fade 0.3s ease-out both;
+  }
+
+  .page-in-next {
+    animation: page-slide-next 0.34s var(--ease-out-expo) both;
+  }
+
+  .page-in-prev {
+    animation: page-slide-prev 0.34s var(--ease-out-expo) both;
+  }
+
+  .fade-in-fast {
+    animation: page-fade 0.25s ease-out both;
+  }
+
+  .sheet-anim {
+    animation: sheet-up 0.5s var(--ease-spring) both;
+  }
+
+  .aurora-layer {
+    animation: aurora-drift 18s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+}
+
+/* ========================================================================== */
+/* TOP-LEVEL APP SHELL OVERRIDES (outside @layer so they take precedence)      */
+/* ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* no accidental pull-to-refresh inside the installed app shell */
+body {
+  overscroll-behavior-y: none;
+  min-height: 100dvh;
+}
+
+@media (min-width: 1280px) {
+  .app-main {
+    padding-top: 0;
+    padding-bottom: 3rem;
+  }
+}
+
+/* toasts must not sit under the floating mobile header */
+@media (max-width: 1279px) {
+  [data-sonner-toaster][data-y-position="top"] {
+    --offset-top: calc(env(safe-area-inset-top, 0px) + 4.25rem) !important;
+    top: calc(env(safe-area-inset-top, 0px) + 4.25rem) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* lighter blur = smoother scrolling on phones */
+  .ios-glass,
+  .ios-glass-card,
+  .app-card,
+  .app-tile {
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+}
+
+/* touch devices never keep a hover state after a tap */
+@media (hover: none) {
+  .glass-card:hover,
+  .ios-glass-card:hover,
+  .app-card:hover,
+  .ios-glass-dock:hover {
+    transform: none;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0.03) 50%,
+      transparent 100%
+    );
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .app-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(59, 130, 246, 0.32);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 26px 60px -32px rgba(59, 130, 246, 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

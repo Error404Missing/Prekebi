@@ -1,4 +1,5 @@
 {
+  "id": "/?source=pwa",
   "name": "PUBG Arena",
   "short_name": "PUBG Arena",
   "description": "ელიტარული PUBG ტურნირები და სკრიმები. შექმენი შენი გუნდი და გახდი ჩემპიონი.",
@@ -13,6 +14,32 @@
   "lang": "ka",
   "dir": "ltr",
   "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "shortcuts": [
+    {
+      "name": "განრიგი",
+      "short_name": "განრიგი",
+      "description": "მატჩების განრიგი და სლოტები",
+      "url": "/schedule",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "კეისები",
+      "short_name": "კეისები",
+      "description": "უფასო და VIP ქეისების გახსნა",
+      "url": "/case-opening",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Leaderboard",
+      "short_name": "TOP",
+      "description": "საუკეთესო კლანები და მოთამაშეები",
+      "url": "/leaderboard",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
   "icons": [
     {
       "src": "/icon-192.png",

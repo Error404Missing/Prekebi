@@ -63,12 +63,13 @@ export function InstallPrompt() {
       <>
          {/* Backdrop */}
          <div 
+            data-swipe-ignore
             className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[200] animate-in fade-in duration-300"
             onClick={handleDismiss}
          />
 
          {/* Modal */}
-         <div className="fixed bottom-0 left-0 right-0 z-[201] p-4 sm:p-0 sm:flex sm:items-center sm:justify-center sm:inset-0">
+         <div data-swipe-ignore className="fixed bottom-0 left-0 right-0 z-[201] p-4 pb-safe sm:p-0 sm:flex sm:items-center sm:justify-center sm:inset-0">
             <div className="w-full max-w-md mx-auto bg-[#0a0f1c] border border-white/10 rounded-3xl overflow-hidden shadow-2xl shadow-primary/10 animate-in slide-in-from-bottom-10 duration-500">
                
                {/* Header with gradient */}

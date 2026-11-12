@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Crown, Users, Sparkles, Zap, Star, Trophy, Shield, Rocket, Gift, CheckCircle2 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { SwipePanels } from "@/components/motion/swipe-panels"
 import Link from "next/link"
 
 export default async function VIPPage() {
@@ -15,36 +16,44 @@ export default async function VIPPage() {
     .order("created_at", { ascending: false })
 
   return (
-    <div className="min-h-screen py-32 px-4 relative overflow-hidden">
+    <div className="min-h-screen pt-24 pb-32 sm:py-32 px-4 relative overflow-hidden">
       <div className="container mx-auto max-w-7xl relative">
         {/* Hero Section */}
-        <div className="mb-24 text-center animate-reveal">
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-[2.5rem] glass border border-secondary/20 mb-10 animate-float-subtle">
-            <Crown className="w-12 h-12 text-secondary" />
+        <div className="mb-10 sm:mb-16 text-center animate-reveal">
+          <div className="inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-[2rem] sm:rounded-[2.5rem] glass border border-secondary/20 mb-5 sm:mb-10 animate-float-subtle">
+            <Crown className="w-9 h-9 sm:w-12 sm:h-12 text-secondary" />
           </div>
-          <h1 className="text-6xl md:text-9xl font-black mb-8 tracking-tighter italic">
+          <h1 className="text-4xl sm:text-6xl md:text-9xl font-black mb-5 sm:mb-8 tracking-tighter italic">
             VIP <span className="text-secondary tracking-normal">ELITE</span>
           </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
+          <p className="text-base sm:text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed font-light">
             გახდი ელიტური გუნდის ნაწილი და მიიღე ექსკლუზიური უპირატესობები
           </p>
         </div>
 
+        <SwipePanels
+          className="space-y-10 sm:space-y-16"
+          tabs={[
+            { label: "VIP წევრობა", icon: <Crown className="w-4 h-4 sm:w-5 sm:h-5" /> },
+            { label: "VIP გუნდები", icon: <Users className="w-4 h-4 sm:w-5 sm:h-5" /> },
+          ]}
+        >
+          <div>
         {/* Pricing Card */}
-        <div className="max-w-2xl mx-auto mb-32 animate-reveal" style={{ animationDelay: '0.2s' }}>
+        <div className="max-w-2xl mx-auto animate-reveal" style={{ animationDelay: '0.2s' }}>
           <div className="glass-card p-1 relative overflow-hidden group shadow-[0_0_80px_rgba(255,200,0,0.1)]">
-             <div className="absolute top-0 right-0 p-8">
-                <Badge variant="gold" className="px-6 py-2 text-xs italic tracking-widest">PREMIUM STATUS</Badge>
+             <div className="absolute top-0 right-0 p-4 sm:p-8">
+                <Badge variant="gold" className="px-4 sm:px-6 py-1.5 sm:py-2 text-[10px] sm:text-xs italic tracking-widest">PREMIUM STATUS</Badge>
              </div>
              
-             <div className="p-12 lg:p-16">
+             <div className="p-5 sm:p-12 lg:p-16">
                 <div className="mb-12">
                    <div className="flex items-center gap-3 mb-4">
                       <Sparkles className="w-5 h-5 text-secondary animate-pulse" />
                       <h2 className="text-2xl font-black text-white italic tracking-widest uppercase">VIP Membership</h2>
                    </div>
                    <div className="flex items-baseline gap-4">
-                      <span className="text-7xl lg:text-9xl font-black text-secondary tracking-tighter italic">VIP</span>
+                      <span className="text-5xl sm:text-7xl lg:text-9xl font-black text-secondary tracking-tighter italic">VIP</span>
                       <span className="text-muted-foreground text-sm uppercase tracking-[0.3em] font-light">Status</span>
                    </div>
                    <p className="text-muted-foreground mt-6 text-lg font-light leading-relaxed">
@@ -73,7 +82,7 @@ export default async function VIPPage() {
                 <Button
                   asChild
                   variant="premium"
-                  className="w-full h-20 text-xl group relative"
+                  className="w-full h-14 sm:h-20 text-base sm:text-xl group relative"
                 >
                   <Link href="/contact" className="flex items-center justify-center gap-3">
                     <Crown className="w-6 h-6" />
@@ -91,13 +100,13 @@ export default async function VIPPage() {
         </div>
 
         {/* Benefits Grid */}
-        <div className="mb-32">
-          <div className="text-center mb-16 animate-reveal">
-             <h2 className="text-4xl lg:text-5xl font-black text-white italic tracking-tighter mb-4 uppercase">Elite Perks</h2>
+        <div>
+          <div className="text-center mb-8 sm:mb-16 animate-reveal">
+             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white italic tracking-tighter mb-3 sm:mb-4 uppercase">Elite Perks</h2>
              <p className="text-muted-foreground font-light tracking-widest uppercase text-xs">რატომ უნდა აირჩიო VIP?</p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
             {[
               { icon: Zap, title: "სწრაფი დადასტურება", desc: "თქვენი განაცხადი პრიორიტეტულად განიხილება", color: "yellow" },
               { icon: Star, title: "გამორჩეული დიზაინი", desc: "VIP badge და სპეციალური ვიზუალი", color: "purple" },
@@ -106,7 +115,7 @@ export default async function VIPPage() {
             ].map((benefit, idx) => (
               <div 
                 key={idx} 
-                className="glass-card p-8 group animate-reveal"
+                className="glass-card p-5 sm:p-8 group animate-reveal"
                 style={{ animationDelay: `${idx * 0.1}s` }}
               >
                 <div className="w-16 h-16 rounded-[1.25rem] glass border border-white/5 flex items-center justify-center mb-8 group-hover:scale-110 group-hover:border-secondary/50 transition-all duration-500">
@@ -119,14 +128,17 @@ export default async function VIPPage() {
           </div>
         </div>
 
+          </div>
+
+          <div>
         {/* VIP Teams Section */}
         <div>
-          <div className="text-center mb-16 animate-reveal">
-             <h2 className="text-4xl lg:text-5xl font-black text-white italic tracking-tighter mb-4 uppercase">Active Elite</h2>
+          <div className="text-center mb-6 sm:mb-16 animate-reveal">
+             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white italic tracking-tighter mb-3 sm:mb-4 uppercase">Active Elite</h2>
              <p className="text-muted-foreground font-light tracking-widest uppercase text-xs">ჩვენი VIP გუნდები</p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8">
             {vipTeams && vipTeams.length > 0 ? (
               vipTeams.map((team, index) => (
                 <div
@@ -134,8 +146,8 @@ export default async function VIPPage() {
                   className="glass-card p-1 group animate-reveal"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <div className="p-8">
-                     <div className="flex items-start justify-between mb-8">
+                  <div className="p-5 sm:p-8">
+                     <div className="flex items-start justify-between gap-3 mb-5 sm:mb-8">
                         <div>
                            <div className="flex items-center gap-2 mb-2">
                               <Crown className="w-5 h-5 text-secondary" />
@@ -166,13 +178,15 @@ export default async function VIPPage() {
                 </div>
               ))
             ) : (
-              <div className="glass-card p-20 text-center border-dashed border-white/10 opacity-50 col-span-full">
+              <div className="glass-card p-10 sm:p-20 text-center border-dashed border-white/10 opacity-50 col-span-full">
                  <Crown className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                  <p className="text-muted-foreground lowercase font-black tracking-widest">VIP გუნდები ჯერ არ არის</p>
               </div>
             )}
           </div>
         </div>
+          </div>
+        </SwipePanels>
       </div>
     </div>
   )

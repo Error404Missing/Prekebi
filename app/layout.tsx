@@ -7,6 +7,9 @@ import { Navigation } from "@/components/navigation"
 import { SupportChat } from "@/components/support-chat"
 import { UserActivity } from "@/components/user-activity"
 import { AuthShieldClient } from "@/components/auth-shield-client"
+import { PageTransition } from "@/components/motion/page-transition"
+import { SwipeNav } from "@/components/motion/swipe-nav"
+import { InstallPrompt } from "@/components/install-prompt"
 import { Toaster } from "sonner"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -55,18 +58,28 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icon-512.png" />
         <meta name="theme-color" content="#030408" />
       </head>
-      <body className={`font-sans antialiased bg-background min-h-screen relative overflow-x-hidden selection:bg-primary/30 selection:text-white`}>
+      <body className={`font-sans antialiased bg-background min-h-[100dvh] relative overflow-x-hidden selection:bg-primary/30 selection:text-white`}>
         <div className="fixed inset-0 bg-mesh -z-20 opacity-50 pointer-events-none" />
+        {/* ambient app glow behind everything (iOS/Android both) */}
+        <div className="fixed inset-0 -z-20 pointer-events-none overflow-hidden">
+          <div className="aurora-layer absolute -top-32 -left-24 w-[70vw] h-[70vw] max-w-[520px] max-h-[520px] rounded-full bg-primary/20 blur-[110px]" />
+          <div
+            className="aurora-layer absolute top-1/3 -right-28 w-[65vw] h-[65vw] max-w-[480px] max-h-[480px] rounded-full bg-accent/15 blur-[120px]"
+            style={{ animationDelay: "-6s" }}
+          />
+        </div>
         <UserActivity />
         <Navigation />
-        <main className="relative z-10 pb-28 xl:pb-12">
+        <SwipeNav />
+        <main className="relative z-10 app-main">
           <AuthShieldClient>
-            {children}
+            <PageTransition>{children}</PageTransition>
           </AuthShieldClient>
         </main>
         <SupportChat />
+        <InstallPrompt />
         <Analytics />
-        <Toaster position="top-right" theme="dark" richColors />
+        <Toaster position="top-right" theme="dark" richColors closeButton />
         <script
           dangerouslySetInnerHTML={{
             __html: `

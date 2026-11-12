@@ -74,14 +74,14 @@ export default async function SchedulePage() {
   }
 
   return (
-    <div className="min-h-screen pt-20 pb-36 sm:pt-32 sm:pb-24 px-3.5 sm:px-4 selection:bg-primary/30">
+    <div className="min-h-screen pt-24 pb-32 sm:pt-32 sm:pb-24 px-3.5 sm:px-4 selection:bg-primary/30">
       <div className="container mx-auto max-w-6xl">
         {/* Header */}
-        <div className="mb-10 sm:mb-16 text-center animate-reveal">
-          <div className="inline-flex items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-3xl ios-glass border border-blue-500/30 mb-5 sm:mb-6 shadow-[0_0_30px_rgba(59,130,246,0.2)]">
+        <div className="mb-8 sm:mb-16 text-center animate-reveal">
+          <div className="inline-flex items-center justify-center w-16 sm:w-20 h-16 sm:h-20 rounded-3xl ios-glass border border-blue-500/30 mb-4 sm:mb-6 shadow-[0_0_30px_rgba(59,130,246,0.2)]">
             <Calendar className="w-8 sm:w-10 h-8 sm:h-10 text-primary animate-pulse-glow" />
           </div>
-          <h1 className="text-4xl sm:text-7xl font-black mb-3 sm:mb-4 text-white tracking-tighter italic uppercase">
+          <h1 className="text-3xl sm:text-7xl font-black mb-3 sm:mb-4 text-white tracking-tighter italic uppercase">
             მატჩების <span className="text-gradient-cyan">განრიგი</span>
           </h1>
           <p className="text-sm sm:text-xl text-slate-400 font-light max-w-2xl mx-auto italic px-2">
@@ -90,7 +90,7 @@ export default async function SchedulePage() {
         </div>
 
         {/* Schedule List */}
-        <div className="grid gap-6 sm:gap-8">
+        <div className="grid gap-4 sm:gap-8">
           {schedules && schedules.length > 0 ? (
             schedules.map((schedule, i) => (
               <div
@@ -98,8 +98,8 @@ export default async function SchedulePage() {
                 className="ios-glass-card border border-white/15 animate-reveal hover:border-primary/40 transition-all duration-500"
                 style={{ animationDelay: `${i * 0.1}s` }}
               >
-                <div className="p-6 sm:p-10">
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div className="p-4 sm:p-10">
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-8">
                     <div className="flex-1">
                       <div className="flex flex-wrap items-center gap-3 mb-4">
                         <h2 className="text-2xl sm:text-3xl font-black text-white italic tracking-tight uppercase">{schedule.title}</h2>
@@ -117,7 +117,7 @@ export default async function SchedulePage() {
                       </p>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-start lg:items-center gap-6 lg:gap-10 p-5 rounded-2xl glass-darker border border-white/10">
+                    <div className="flex flex-col sm:flex-row items-start lg:items-center gap-4 sm:gap-6 lg:gap-10 p-4 sm:p-5 rounded-2xl glass-darker border border-white/10 w-full lg:w-auto">
                       <div className="space-y-3">
                         <div className="flex items-center text-slate-200 group">
                           <div className="w-8 h-8 rounded-xl glass border border-white/10 flex items-center justify-center mr-3 group-hover:border-primary/50 transition-colors">

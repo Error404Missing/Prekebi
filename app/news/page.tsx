@@ -66,14 +66,14 @@ export default function NewsArchivePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-32 pt-32 px-4 selection:bg-primary/30">
+    <div className="min-h-screen bg-background pb-32 pt-24 sm:pt-32 px-4 selection:bg-primary/30">
       <div className="container mx-auto max-w-6xl">
-         <div className="flex flex-col md:flex-row items-center justify-between gap-12 mb-20 animate-reveal">
+         <div className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-12 mb-10 sm:mb-20 animate-reveal">
             <div className="max-w-xl text-center md:text-left">
                <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full glass border border-primary/20 mb-8">
                   <span className="text-primary text-[10px] font-black uppercase tracking-[0.3em] italic">Archive_Access</span>
                </div>
-               <h1 className="text-5xl md:text-8xl font-black text-white italic tracking-tighter uppercase leading-[0.9] mb-8">
+               <h1 className="text-3xl sm:text-5xl md:text-8xl font-black text-white italic tracking-tighter uppercase leading-[0.95] mb-5 sm:mb-8">
                   News <span className="text-primary tracking-normal">Archive</span>
                </h1>
             </div>

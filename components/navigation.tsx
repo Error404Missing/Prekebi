@@ -8,9 +8,10 @@ import {
   Calendar, Trophy, Gift, Zap, Newspaper, FileText, 
   Phone, Ban, Sparkles, Crown, ChevronRight, LayoutGrid, Flame
 } from "lucide-react"
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef, type TouchEvent as ReactTouchEvent } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { NotificationBell } from "@/components/notification-bell"
+import { haptics } from "@/hooks/use-haptics"
 
 export function Navigation() {
   const pathname = usePathname()
@@ -23,6 +24,9 @@ export function Navigation() {
   const [balance, setBalance] = useState<number>(0)
   const [hasApprovedTeam, setHasApprovedTeam] = useState(false)
   const [liveInfo, setLiveInfo] = useState<{ isLive: boolean; url: string } | null>(null)
+  const [sheetReady, setSheetReady] = useState(false)
+  const [dragY, setDragY] = useState(0)
+  const dragStartY = useRef<number | null>(null)
 
   const supabase = createClient()
 
@@ -105,6 +109,18 @@ export function Navigation() {
     setIsDrawerOpen(false)
   }, [pathname])
 
+  // Slide the sheet up on open (and clear any drag offset)
+  useEffect(() => {
+    if (!isDrawerOpen) {
+      setSheetReady(false)
+      setDragY(0)
+      dragStartY.current = null
+      return
+    }
+    const id = requestAnimationFrame(() => setSheetReady(true))
+    return () => cancelAnimationFrame(id)
+  }, [isDrawerOpen])
+
   const handleLogout = async () => {
     await supabase.auth.signOut()
     window.location.href = "/"
@@ -137,6 +153,34 @@ export function Navigation() {
     { href: "/teams", label: "გუნდები", icon: Users },
     { href: "/case-opening", label: "კეისები", icon: Gift, isSpecial: true },
   ]
+
+  const activeTabIndex = isDrawerOpen
+    ? -1
+    : bottomTabs.findIndex((tab) =>
+        tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href)
+      )
+
+  const pillGradient = bottomTabs[activeTabIndex]?.isSpecial
+    ? "linear-gradient(160deg, rgba(245,158,11,0.42), rgba(245,158,11,0.12))"
+    : "linear-gradient(160deg, rgba(59,130,246,0.45), rgba(139,92,246,0.22))"
+
+  const onHandleTouchStart = (e: ReactTouchEvent<HTMLDivElement>) => {
+    dragStartY.current = e.touches[0].clientY
+  }
+
+  const onHandleTouchMove = (e: ReactTouchEvent<HTMLDivElement>) => {
+    if (dragStartY.current === null) return
+    setDragY(Math.max(0, e.touches[0].clientY - dragStartY.current))
+  }
+
+  const onHandleTouchEnd = () => {
+    if (dragY > 110) {
+      haptics.tap()
+      setIsDrawerOpen(false)
+    }
+    dragStartY.current = null
+    setDragY(0)
+  }
 
   return (
     <>
@@ -260,8 +304,8 @@ export function Navigation() {
       {/* ============================================================== */}
       {/* 2. MOBILE TOP DYNAMIC ISLAND HEADER (< xl)                     */}
       {/* ============================================================== */}
-      <header className="xl:hidden fixed top-2.5 left-1/2 -translate-x-1/2 z-[80] w-[94%] max-w-lg">
-        <div className="ios-glass rounded-2xl px-3.5 py-2 border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.7)] flex items-center justify-between">
+      <header className="xl:hidden fixed app-bar left-1/2 -translate-x-1/2 z-[80] w-[94%] max-w-lg">
+        <div data-swipe-ignore className="ios-glass rounded-2xl px-3.5 py-2 border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.7)] flex items-center justify-between">
           {/* Mobile Logo */}
           <Link href="/" className="flex items-center gap-2 active:scale-95 transition-transform">
             <div className="text-lg font-black tracking-tighter text-white italic flex items-center gap-1">
@@ -326,8 +370,23 @@ export function Navigation() {
       {/* ============================================================== */}
       {/* 3. MOBILE FLOATING iOS BOTTOM TAB BAR DOCK (< xl)              */}
       {/* ============================================================== */}
-      <nav className="xl:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[85] w-[94%] max-w-md">
-        <div className="ios-glass-dock rounded-[2.2rem] px-2 py-1.5 shadow-[0_15px_45px_rgba(0,0,0,0.85)] flex items-center justify-around">
+      <nav className="xl:hidden fixed app-dock left-1/2 -translate-x-1/2 z-[85] w-[94%] max-w-md">
+        <div data-swipe-ignore className="ios-glass-dock rounded-[2.1rem] p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.9)] relative grid grid-cols-5 items-center">
+          {/* Sliding active pill — springs between tabs */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 rounded-[1.65rem] border border-white/15"
+            style={{
+              width: "calc((100% - 0.75rem) / 5)",
+              transform: `translateX(${Math.max(activeTabIndex, 0) * 100}%)`,
+              opacity: activeTabIndex < 0 ? 0 : 1,
+              background: pillGradient,
+              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 22px -10px rgba(59,130,246,0.85)",
+              transitionProperty: "transform, opacity, background",
+              transitionDuration: "0.5s",
+              transitionTimingFunction: "cubic-bezier(0.34, 1.42, 0.5, 1)",
+            }}
+          />
           {bottomTabs.map((tab) => {
             const Icon = tab.icon
             const isActive = tab.href === "/" 
@@ -339,18 +398,28 @@ export function Navigation() {
                 key={tab.href}
                 href={tab.href}
                 prefetch={true}
-                className={`relative flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl ios-touch ${
+                onClick={() => haptics.tap()}
+                aria-current={isActive ? "page" : undefined}
+                className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[1.65rem] ios-touch ${
                   isActive
-                    ? tab.isSpecial 
-                      ? "text-amber-400 bg-amber-500/20 border border-amber-500/30 shadow-[0_0_15px_rgba(245,158,11,0.25)] font-black"
-                      : "text-primary bg-primary/20 border border-primary/30 shadow-[0_0_15px_rgba(59,130,246,0.25)] font-black"
-                    : "text-slate-400 hover:text-white font-medium"
+                    ? tab.isSpecial
+                      ? "text-amber-200"
+                      : "text-white"
+                    : "text-slate-400/90"
                 }`}
               >
-                <Icon className={`w-5 h-5 transition-transform ${isActive ? 'scale-110' : ''}`} />
-                <span className="text-[10px] mt-0.5 tracking-wider uppercase font-black">{tab.label}</span>
-                {tab.isSpecial && (
-                  <div className="absolute top-1 right-2 w-1.5 h-1.5 bg-amber-400 rounded-full animate-ping" />
+                <span
+                  key={`${tab.href}-${isActive}`}
+                  className="flex items-center justify-center"
+                  style={isActive ? { animation: "tab-pop 0.45s cubic-bezier(0.34,1.42,0.5,1) both" } : undefined}
+                >
+                  <Icon className="w-[22px] h-[22px]" strokeWidth={isActive ? 2.4 : 1.9} />
+                </span>
+                <span className={`text-[9.5px] tracking-tight leading-none ${isActive ? "font-black" : "font-semibold"}`}>
+                  {tab.label}
+                </span>
+                {tab.isSpecial && !isActive && (
+                  <span className="absolute top-1.5 right-3 w-1.5 h-1.5 bg-amber-400 rounded-full animate-ping" />
                 )}
               </Link>
             )
@@ -358,20 +427,22 @@ export function Navigation() {
 
           {/* Tab 5: "მეტი / More" (Opens iOS Action Sheet) */}
           <button
-            onClick={() => setIsDrawerOpen(!isDrawerOpen)}
-            className={`relative flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl ios-touch ${
-              isDrawerOpen
-                ? "text-white bg-white/20 border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.2)] font-black"
-                : "text-slate-400 hover:text-white font-medium"
+            onClick={() => {
+              haptics.tap()
+              setIsDrawerOpen(!isDrawerOpen)
+            }}
+            className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[1.65rem] ios-touch ${
+              isDrawerOpen ? "text-white" : "text-slate-400/90"
             }`}
             aria-label="მენიუს გახსნა"
+            aria-expanded={isDrawerOpen}
           >
             {isDrawerOpen ? (
-              <X className="w-5 h-5 text-amber-400" />
+              <X className="w-[22px] h-[22px] text-amber-400" strokeWidth={2.4} />
             ) : (
-              <LayoutGrid className="w-5 h-5" />
+              <LayoutGrid className="w-[22px] h-[22px]" strokeWidth={1.9} />
             )}
-            <span className="text-[10px] mt-0.5 tracking-wider uppercase font-black">
+            <span className={`text-[9.5px] tracking-tight leading-none ${isDrawerOpen ? "font-black" : "font-semibold"}`}>
               {isDrawerOpen ? "დახურვა" : "მეტი"}
             </span>
           </button>
@@ -386,13 +457,29 @@ export function Navigation() {
           {/* Backdrop Blur Overlay */}
           <div 
             onClick={() => setIsDrawerOpen(false)}
-            className="xl:hidden fixed inset-0 bg-black/75 backdrop-blur-md z-[90] animate-fadeIn transition-opacity duration-300"
+            data-swipe-ignore
+            className="xl:hidden fixed inset-0 bg-black/75 backdrop-blur-md z-[90] fade-in-fast"
           />
 
           {/* Bottom Slide-up Sheet */}
-          <div className="xl:hidden fixed bottom-0 left-0 right-0 max-h-[86vh] z-[95] ios-glass-sheet rounded-t-[2.5rem] p-5 pb-12 overflow-y-auto no-scrollbar shadow-[0_-20px_60px_rgba(0,0,0,0.95)] animate-reveal">
-            {/* iOS Grabber Pill */}
-            <div className="w-12 h-1.5 bg-white/25 rounded-full mx-auto mb-5" />
+          <div
+            data-swipe-ignore
+            className="xl:hidden fixed bottom-0 left-0 right-0 max-h-[86dvh] z-[95] ios-glass-sheet rounded-t-[2.5rem] px-4 pt-3 pb-safe overflow-y-auto no-scrollbar shadow-[0_-20px_60px_rgba(0,0,0,0.95)]"
+            style={{
+              transform: sheetReady ? `translate3d(0, ${dragY}px, 0)` : "translate3d(0, 100%, 0)",
+              transition: dragY ? "none" : "transform 0.5s cubic-bezier(0.34, 1.42, 0.5, 1)",
+            }}
+          >
+            {/* Drag handle — pull down to dismiss */}
+            <div
+              className="-mx-2 px-2 -mt-1 pt-2 pb-4 cursor-grab active:cursor-grabbing"
+              style={{ touchAction: "none" }}
+              onTouchStart={onHandleTouchStart}
+              onTouchMove={onHandleTouchMove}
+              onTouchEnd={onHandleTouchEnd}
+            >
+              <div className="w-12 h-1.5 bg-white/25 rounded-full mx-auto" />
+            </div>
 
             {/* Header in Drawer */}
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">

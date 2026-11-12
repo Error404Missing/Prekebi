@@ -13,6 +13,7 @@ import { toast } from "sonner"
 import { LiveSection } from "@/components/live-section"
 import { NewsSection } from "@/components/news-section"
 import { Badge } from "@/components/ui/badge"
+import { Reveal, AnimatedNumber } from "@/components/motion/reveal"
 
 export default function HomePage() {
   const [discordLink, setDiscordLink] = useState("https://discord.gg/your-invite-link")
@@ -55,10 +56,25 @@ export default function HomePage() {
     }
   }
 
+  const stats: {
+    label: string
+    value?: number
+    text?: string
+    suffix: string
+    icon: typeof Users
+    color: string
+    borderColor: string
+  }[] = [
+    { label: "რეგისტრირებული გუნდი", value: 500, suffix: "+", icon: Users, color: "text-blue-400", borderColor: "border-blue-500/20" },
+    { label: "აქტიური მოთამაშე", value: 2000, suffix: "+", icon: Trophy, color: "text-amber-400", borderColor: "border-amber-500/20" },
+    { label: "ჩატარებული ტურნირი", value: 100, suffix: "+", icon: Award, color: "text-purple-400", borderColor: "border-purple-500/20" },
+    { label: "სისტემის სტატუსი", text: "24/7", suffix: " ONLINE", icon: Zap, color: "text-emerald-400", borderColor: "border-emerald-500/20" },
+  ]
+
   return (
-    <div className="flex flex-col min-h-screen selection:bg-primary/30 selection:text-white">
+    <div className="flex flex-col min-h-[100dvh] selection:bg-primary/30 selection:text-white">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-20 sm:pt-28 pb-14 px-3.5 sm:px-4 overflow-hidden hero-gradient-new">
+      <section className="relative min-h-[88svh] flex items-center justify-center pt-24 sm:pt-32 pb-12 sm:pb-16 px-3.5 sm:px-4 overflow-hidden hero-gradient-new">
         {/* Animated Orbs & Background Lighting */}
         <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
           <div className="absolute top-[15%] left-[10%] w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-blue-500/15 rounded-full blur-[140px] animate-float-subtle" />
@@ -180,6 +196,11 @@ export default function HomePage() {
                 </div>
               </Link>
             </div>
+
+            {/* subtle scroll cue on phones */}
+            <div className="mt-8 flex justify-center lg:hidden">
+              <ChevronRight className="w-5 h-5 text-slate-500 rotate-90 animate-bounce" />
+            </div>
           </div>
         </div>
       </section>
@@ -191,31 +212,34 @@ export default function HomePage() {
       <NewsSection />
 
       {/* Stats Banner Section */}
-      <section className="py-14 sm:py-16 border-y border-white/10 relative bg-black/40 backdrop-blur-md">
+      <section className="py-12 sm:py-16 border-y border-white/10 relative bg-black/30 backdrop-blur-md">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6">
-            {[
-              { label: "რეგისტრირებული გუნდი", value: "500+", icon: Users, color: "text-blue-400", borderColor: "border-blue-500/20" },
-              { label: "აქტიური მოთამაშე", value: "2000+", icon: Trophy, color: "text-amber-400", borderColor: "border-amber-500/20" },
-              { label: "ჩატარებული ტურნირი", value: "100+", icon: Award, color: "text-purple-400", borderColor: "border-purple-500/20" },
-              { label: "სისტემის სტატუსი", value: "24/7 ONLINE", icon: Zap, color: "text-emerald-400", borderColor: "border-emerald-500/20" },
-            ].map((stat, i) => (
-              <div key={i} className={`p-4 sm:p-6 rounded-2xl ios-glass-card border ${stat.borderColor} text-center group hover:-translate-y-1 transition-all duration-300`}>
-                <div className="mb-2.5 sm:mb-3 mx-auto w-10 sm:w-12 h-10 sm:h-12 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform">
-                  <stat.icon className={`w-5 sm:w-6 h-5 sm:h-6 ${stat.color}`} />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 stagger">
+            {stats.map((stat, i) => (
+              <Reveal key={i} delay={i * 70}>
+                <div className={`h-full p-4 sm:p-6 rounded-2xl app-card border ${stat.borderColor} text-center group`}>
+                  <div className="mb-2.5 sm:mb-3 mx-auto w-10 sm:w-12 h-10 sm:h-12 flex items-center justify-center rounded-xl bg-white/5 border border-white/10 transition-transform duration-500 group-hover:scale-110">
+                    <stat.icon className={`w-5 sm:w-6 h-5 sm:h-6 ${stat.color}`} />
+                  </div>
+                  <div className="text-2xl sm:text-4xl font-black text-white mb-1 tracking-tight italic tabular-nums">
+                    {typeof stat.value === "number" ? (
+                      <AnimatedNumber value={stat.value} suffix={stat.suffix} />
+                    ) : (
+                      <>{stat.text}{stat.suffix}</>
+                    )}
+                  </div>
+                  <div className="text-muted-foreground uppercase text-[9px] sm:text-xs tracking-widest font-black italic">{stat.label}</div>
                 </div>
-                <div className="text-2xl sm:text-4xl font-black text-white mb-1 tracking-tight italic group-hover:scale-105 transition-transform">{stat.value}</div>
-                <div className="text-muted-foreground uppercase text-[9px] sm:text-xs tracking-widest font-black italic">{stat.label}</div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Why Choose Us Features */}
-      <section className="py-20 sm:py-28 px-4">
+      <section className="py-14 sm:py-28 px-4">
         <div className="container mx-auto">
-          <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16 animate-reveal">
+          <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-16 animate-reveal">
             <Badge variant="gold" className="px-4 py-1.5 mb-4 text-[10px] font-black uppercase tracking-widest italic">
               Elite Experience
             </Badge>
@@ -254,22 +278,24 @@ export default function HomePage() {
                 borderColor: "border-emerald-500/30"
               }
             ].map((feat, i) => (
-              <div key={i} className={`ios-glass-card p-6 sm:p-8 group border ${feat.borderColor} transition-all duration-500`}>
-                <div className={`mb-5 sm:mb-6 w-14 sm:w-16 h-14 sm:h-16 rounded-2xl bg-gradient-to-br ${feat.bgColor} flex items-center justify-center border border-white/10 group-hover:rotate-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <feat.icon className={`w-7 sm:w-8 h-7 sm:h-8 ${feat.color}`} />
+              <Reveal key={i} delay={i * 90}>
+                <div className={`app-card h-full p-5 sm:p-8 group border ${feat.borderColor}`}>
+                  <div className={`mb-5 sm:mb-6 w-14 sm:w-16 h-14 sm:h-16 rounded-2xl bg-gradient-to-br ${feat.bgColor} flex items-center justify-center border border-white/10 transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110`}>
+                    <feat.icon className={`w-7 sm:w-8 h-7 sm:h-8 ${feat.color}`} />
+                  </div>
+                  <h3 className="text-lg sm:text-2xl font-black text-white mb-2 sm:mb-3 italic tracking-tight uppercase">{feat.title}</h3>
+                  <p className="text-slate-400 leading-relaxed font-light text-xs sm:text-base">{feat.desc}</p>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-2 sm:mb-3 italic tracking-tight uppercase">{feat.title}</h3>
-                <p className="text-slate-400 leading-relaxed font-light text-xs sm:text-base">{feat.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Community / Discord Section */}
-      <section className="py-12 sm:py-16 px-3.5 sm:px-4">
+      <section className="py-10 sm:py-16 px-3.5 sm:px-4">
         <div className="container mx-auto">
-          <div className="relative overflow-hidden rounded-3xl ios-glass-card p-8 sm:p-16 text-center border-white/15 shadow-[0_0_60px_rgba(88,101,242,0.15)]">
+          <div className="relative overflow-hidden rounded-3xl app-card p-6 sm:p-16 text-center border-white/15 shadow-[0_0_60px_rgba(88,101,242,0.15)]">
             <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[#5865F2]/20 to-transparent -z-10 pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-1/3 h-1/2 bg-purple-500/15 blur-[120px] -z-10 pointer-events-none" />
             
@@ -297,9 +323,9 @@ export default function HomePage() {
       </section>
 
       {/* Case Showcase Section */}
-      <section className="py-16 sm:py-24 px-3.5 sm:px-4 relative overflow-hidden">
+      <section className="py-10 sm:py-24 px-3.5 sm:px-4 relative overflow-hidden">
         <div className="container mx-auto">
-          <div className="ios-glass-card p-6 sm:p-14 relative overflow-hidden flex flex-col md:flex-row items-center gap-8 sm:gap-12 border-amber-500/30 bg-amber-500/5">
+          <div className="app-card p-5 sm:p-14 relative overflow-hidden flex flex-col md:flex-row items-center gap-6 sm:gap-12 border-amber-500/30 bg-amber-500/5">
             <div className="flex-1 animate-reveal z-10 text-center md:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-black uppercase tracking-widest mb-4 sm:mb-6 border border-amber-500/30">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-spin" /> FREE MYSTERY CASE
@@ -331,7 +357,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 sm:py-16 border-t border-white/10 bg-black/60 backdrop-blur-2xl">
+      <footer className="py-10 sm:py-16 border-t border-white/10 bg-black/60 backdrop-blur-2xl">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center gap-2 mb-4 sm:mb-6">
             <span className="text-2xl sm:text-3xl font-black text-white tracking-tighter italic">PUBG</span>
