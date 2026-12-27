@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useId } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { Bell, CheckCheck, X, Info, CheckCircle2, AlertTriangle, XCircle } from "lucide-react"
 import { format } from "date-fns"
@@ -20,6 +20,7 @@ export function NotificationBell({ userId }: { userId: string }) {
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [isOpen, setIsOpen] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
+  const instanceId = useId()
 
   const unreadCount = notifications.filter((n) => !n.is_read).length
 
@@ -36,9 +37,9 @@ export function NotificationBell({ userId }: { userId: string }) {
   useEffect(() => {
     fetchNotifications()
 
-    // Realtime subscription
+    // Unique channel name per mounted instance (desktop + mobile nav both render NotificationBell)
     const channel = supabase
-      .channel("notifications:" + userId)
+      .channel(`notifications:${userId}:${instanceId}`)
       .on(
         "postgres_changes",
         {
@@ -56,7 +57,7 @@ export function NotificationBell({ userId }: { userId: string }) {
     return () => {
       supabase.removeChannel(channel)
     }
-  }, [userId])
+  }, [userId, instanceId])
 
   // Close on outside click
   useEffect(() => {
@@ -116,7 +117,7 @@ export function NotificationBell({ userId }: { userId: string }) {
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute top-14 right-0 w-80 sm:w-96 bg-[#080c14]/95 backdrop-blur-3xl border border-white/10 rounded-3xl shadow-2xl shadow-black/50 z-[200] overflow-hidden animate-reveal">
+        <div className="absolute top-14 right-0 w-80 sm:w-96 ios-glass-sheet border border-white/15 rounded-3xl shadow-2xl shadow-black/60 z-[200] overflow-hidden animate-reveal">
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
             <div className="flex items-center gap-2">

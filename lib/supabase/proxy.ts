@@ -2,6 +2,17 @@ import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
 export async function updateSession(request: NextRequest) {
+  // If an OAuth ?code=... lands on any page other than /auth/callback, forward it to /auth/callback
+  const code = request.nextUrl.searchParams.get("code")
+  if (code && request.nextUrl.pathname !== "/auth/callback") {
+    const callbackUrl = request.nextUrl.clone()
+    const next = request.nextUrl.searchParams.get("next") || request.nextUrl.pathname
+    callbackUrl.pathname = "/auth/callback"
+    callbackUrl.searchParams.set("code", code)
+    callbackUrl.searchParams.set("next", next)
+    return NextResponse.redirect(callbackUrl)
+  }
+
   let supabaseResponse = NextResponse.next({
     request,
   })

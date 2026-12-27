@@ -51,7 +51,7 @@ export function Navigation() {
     setUser(user)
     if (user) {
       setUserId(user.id)
-      const { data } = await supabase.from("profiles").select("is_admin, is_owner, role, balance").eq("id", user.id).single()
+      const { data } = await supabase.from("profiles").select("is_admin, is_owner, role, balance").eq("id", user.id).maybeSingle()
       setIsAdmin(data?.is_admin || false)
       setIsOwner(data?.is_owner || false)
       setUserRole(data?.role || null)
@@ -62,7 +62,7 @@ export function Navigation() {
         .select("id, status")
         .eq("leader_id", user.id)
         .eq("status", "approved")
-        .single()
+        .maybeSingle()
 
       setHasApprovedTeam(!!teamData)
     }
