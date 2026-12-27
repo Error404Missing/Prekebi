@@ -9,7 +9,6 @@ import { UserActivity } from "@/components/user-activity"
 import { AuthShieldClient } from "@/components/auth-shield-client"
 import { PageTransition } from "@/components/motion/page-transition"
 import { SwipeNav } from "@/components/motion/swipe-nav"
-import { InstallPrompt } from "@/components/install-prompt"
 import { Toaster } from "sonner"
 
 const _geist = Geist({ subsets: ["latin"] })
@@ -81,7 +80,6 @@ export default function RootLayout({
           </AuthShieldClient>
         </main>
         <SupportChat />
-        <InstallPrompt />
         <Analytics />
         <Toaster position="top-right" theme="dark" richColors closeButton />
         <script
