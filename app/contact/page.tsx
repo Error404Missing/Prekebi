@@ -38,22 +38,22 @@ export default function ContactPage() {
   }, [])
 
   return (
-    <div className="min-h-screen py-32 px-4">
+    <div className="min-h-screen pt-24 pb-32 sm:py-32 px-3.5 sm:px-4">
       <div className="container mx-auto max-w-5xl">
-        <div className="mb-20 text-center animate-reveal">
-           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] glass border border-primary/20 mb-8">
-            <MessageSquare className="w-10 h-10 text-primary" />
+        <div className="mb-10 sm:mb-20 text-center animate-reveal">
+           <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-[1.75rem] sm:rounded-[2rem] glass border border-primary/20 mb-5 sm:mb-8">
+            <MessageSquare className="w-8 h-8 sm:w-10 sm:h-10 text-primary" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-6 text-white tracking-tighter italic">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black mb-4 sm:mb-6 text-white tracking-tighter italic">
             დავითხოვოთ <span className="text-primary tracking-normal">კონტაქტი</span>
           </h1>
-          <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">
+          <p className="text-sm sm:text-xl text-muted-foreground font-light max-w-2xl mx-auto">
             დაგვიკავშირდით ნებისმიერი შეკითხვით
           </p>
         </div>
 
-        <div className="glass-card p-8 lg:p-12 mb-12 animate-reveal" style={{ animationDelay: '0.2s' }}>
-           <div className="flex flex-col lg:flex-row gap-12">
+        <div className="glass-card p-5 sm:p-8 lg:p-12 mb-8 sm:mb-12 animate-reveal" style={{ animationDelay: '0.2s' }}>
+           <div className="flex flex-col lg:flex-row gap-6 sm:gap-12">
               <div className="flex-1">
                  <h2 className="text-3xl font-black text-white italic tracking-tighter mb-6 uppercase flex items-center gap-4">
                     <div className="w-2 h-10 bg-primary" />
@@ -64,7 +64,7 @@ export default function ContactPage() {
                     <p>ჩვენი გუნდი პასუხობს თქვენს შეკითხვებს სამუშაო საათებში. გთხოვთ აღწეროთ თქვენი პრობლემა დეტალურად.</p>
                  </div>
               </div>
-              <div className="flex flex-col gap-4 min-w-[300px]">
+              <div className="flex flex-col gap-4 w-full lg:w-auto lg:min-w-[300px]">
                  <div className="p-6 rounded-2xl glass border border-white/5 space-y-4">
                     <div className="flex items-center gap-3">
                        <Clock className="w-5 h-5 text-primary" />
@@ -100,7 +100,7 @@ export default function ContactPage() {
              },
            ].map((contact, i) => (
               <div key={i} className="glass-card p-1 group animate-reveal" style={{ animationDelay: `${i * 0.1 + 0.4}s` }}>
-                 <div className="p-10 text-center">
+                 <div className="p-6 sm:p-10 text-center">
                     <div className="w-20 h-20 rounded-[1.5rem] glass border border-white/5 flex items-center justify-center mx-auto mb-8 group-hover:scale-110 group-hover:border-primary/50 transition-all duration-500">
                        <contact.icon className="w-10 h-10 text-primary" />
                     </div>

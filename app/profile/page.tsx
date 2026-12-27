@@ -287,8 +287,8 @@ export default function ProfilePage() {
    }
 
    return (
-      <div className="min-h-screen pb-20 bg-background relative selection:bg-primary/30">
-         <div className="relative h-64 md:h-80 w-full overflow-hidden">
+      <div className="min-h-screen pb-32 bg-background relative selection:bg-primary/30">
+         <div className="relative h-56 sm:h-64 md:h-80 w-full overflow-hidden">
             <div
                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105"
                style={{
@@ -309,10 +309,10 @@ export default function ProfilePage() {
                </div>
             )}
 
-            <div className="absolute -bottom-1 left-0 w-full p-8 md:p-12">
-               <div className="container mx-auto max-w-6xl flex flex-col md:flex-row items-end gap-6 md:gap-10">
-                  <div className="relative group overflow-hidden">
-                     <div className="w-32 h-32 md:w-40 md:h-40 rounded-[2.5rem] glass border-4 border-background overflow-hidden relative z-10 transition-transform hover:scale-105 duration-500">
+            <div className="absolute -bottom-1 left-0 w-full p-4 sm:p-8 md:p-12">
+               <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-6 md:gap-10">
+                  <div className="relative group overflow-hidden shrink-0">
+                     <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-[1.75rem] sm:rounded-[2.5rem] glass border-4 border-background overflow-hidden relative z-10 transition-transform hover:scale-105 duration-500">
                         <img
                            src={isEditing ? (editData.avatar_url && !editData.avatar_url.includes("ibb.co") ? editData.avatar_url : 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena') : (profile?.avatar_url && !profile.avatar_url.includes("ibb.co") ? profile.avatar_url : 'https://api.dicebear.com/7.x/bottts/svg?seed=PUBGArena')}
                            className={`w-full h-full object-cover ${isUploading.type === 'avatar' ? 'opacity-30 blur-sm' : ''}`}
@@ -328,7 +328,7 @@ export default function ProfilePage() {
 
                   <div className="flex-1 pb-2">
                      <div className="flex flex-wrap items-center gap-3 mb-3">
-                         <h1 className={`text-4xl md:text-5xl font-black italic tracking-tighter uppercase leading-none ${profile?.is_owner ? 'text-red-600 drop-shadow-[0_0_15px_rgba(220,38,38,0.3)] animate-pulse-soft' : 'text-white'}`}>
+                         <h1 className={`text-2xl sm:text-4xl md:text-5xl font-black italic tracking-tighter uppercase leading-none break-words ${profile?.is_owner ? 'text-red-600 drop-shadow-[0_0_15px_rgba(220,38,38,0.3)] animate-pulse-soft' : 'text-white'}`}>
                             {profile?.username || 'ოპერატორი'}
                          </h1>
                          {profile?.is_owner && <Badge className="bg-red-600 text-white border-red-500 animate-glow">FOUNDER_ELITE</Badge>}
@@ -384,8 +384,8 @@ export default function ProfilePage() {
             </div>
          </div>
 
-         <div className="container mx-auto max-w-6xl mt-12 px-8">
-            <div className="grid lg:grid-cols-3 gap-12">
+         <div className="container mx-auto max-w-6xl mt-6 sm:mt-12 px-3.5 sm:px-8">
+            <div className="grid lg:grid-cols-3 gap-6 sm:gap-12">
                <div className="space-y-8">
                   {/* Badges Section */}
                   <div className="glass-card p-8 space-y-8 relative overflow-hidden">
@@ -555,13 +555,13 @@ export default function ProfilePage() {
                      </div>
                   ) : (
                      <div className="space-y-8">
-                        <div className="glass-card p-8 lg:p-12 relative overflow-hidden group">
-                           <h2 className="text-2xl font-black text-white italic uppercase tracking-tighter mb-10 italic">გუნდის_სტატუსი</h2>
+                        <div className="glass-card p-5 sm:p-8 lg:p-12 relative overflow-hidden group">
+                           <h2 className="text-xl sm:text-2xl font-black text-white italic uppercase tracking-tighter mb-6 sm:mb-10">გუნდის სტატუსი</h2>
                            {userTeam ? (
-                              <div className="space-y-10">
+                              <div className="space-y-6 sm:space-y-10">
                                  <div className="flex flex-wrap items-center justify-between gap-4">
                                     <div>
-                                       <h3 className="text-5xl lg:text-6xl font-black text-white italic tracking-tighter leading-none">{userTeam.team_name}</h3>
+                                       <h3 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white italic tracking-tighter leading-none break-words">{userTeam.team_name}</h3>
                                        <div className="text-xl font-black text-white/20 italic tracking-widest mt-4">[{userTeam.team_tag}]</div>
                                     </div>
                                     <div className="flex flex-col items-end gap-2">

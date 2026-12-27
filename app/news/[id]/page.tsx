@@ -67,40 +67,40 @@ export default function SingleNewsPage() {
          />
          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
          
-         <div className="absolute top-10 left-10 z-20">
-            <Button onClick={() => router.back()} variant="outline" className="h-12 px-6 rounded-2xl glass border-white/10 text-white italic uppercase tracking-widest text-[10px] font-black group">
-               <ChevronLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" /> უკან დაბრუნება
+         <div className="absolute top-20 left-4 sm:top-10 sm:left-10 z-20">
+            <Button onClick={() => router.back()} variant="outline" className="h-10 sm:h-12 px-4 sm:px-6 rounded-2xl ios-glass border-white/15 text-white italic uppercase tracking-widest text-[10px] font-black group">
+               <ChevronLeft className="w-4 h-4 mr-1.5 sm:mr-2 group-hover:-translate-x-1 transition-transform" /> უკან
             </Button>
          </div>
 
-         <div className="absolute bottom-0 left-0 w-full p-8 md:p-20">
+         <div className="absolute bottom-0 left-0 w-full p-4 sm:p-8 md:p-20">
             <div className="container mx-auto max-w-6xl">
-               <div className="flex items-center gap-4 mb-6">
-                  <Badge className="bg-primary text-black border-0 px-4 py-2 font-black italic tracking-widest text-[11px] uppercase">
+               <div className="flex flex-wrap items-center gap-2 sm:gap-4 mb-4 sm:mb-6">
+                  <Badge className="bg-primary text-black border-0 px-3 sm:px-4 py-1.5 sm:py-2 font-black italic tracking-widest text-[10px] sm:text-[11px] uppercase">
                      {news.category}
                   </Badge>
-                  {news.is_pinned && <Pin className="w-5 h-5 text-secondary animate-pulse" />}
-                  <div className="text-[10px] font-black text-white/40 uppercase tracking-[0.4em] italic px-4 py-2 rounded-full glass border border-white/5 flex items-center gap-2">
-                     <Clock className="w-4 h-4 text-primary" />
+                  {news.is_pinned && <Pin className="w-4 h-4 sm:w-5 sm:h-5 text-secondary animate-pulse" />}
+                  <div className="text-[10px] font-black text-white/60 uppercase tracking-[0.2em] sm:tracking-[0.4em] italic px-3 sm:px-4 py-1.5 sm:py-2 rounded-full ios-glass border border-white/10 flex items-center gap-2">
+                     <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-primary" />
                      {format(new Date(news.created_at), "d MMMM, yyyy", { locale: ka })}
                   </div>
                </div>
-               <h1 className="text-5xl md:text-8xl font-black text-white italic tracking-tighter uppercase leading-[0.9] max-w-4xl animate-reveal drop-shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+               <h1 className="text-2xl sm:text-5xl md:text-8xl font-black text-white italic tracking-tighter uppercase leading-[0.95] max-w-4xl animate-reveal drop-shadow-[0_0_30px_rgba(0,0,0,0.5)]">
                   {news.title}
                </h1>
             </div>
          </div>
       </div>
 
-      <div className="container mx-auto max-w-4xl mt-20 px-8">
-         <div className="glass-card p-10 md:p-20 border-white/5 relative overflow-hidden leading-relaxed">
+      <div className="container mx-auto max-w-4xl mt-8 sm:mt-20 px-3.5 sm:px-8">
+         <div className="glass-card p-5 sm:p-10 md:p-20 border-white/5 relative overflow-hidden leading-relaxed">
             {/* Design accents */}
-            <div className="absolute top-0 right-0 p-10 opacity-5 pointer-events-none">
-               <Zap className="w-[400px] h-[400px] text-primary" />
+            <div className="absolute top-0 right-0 p-6 sm:p-10 opacity-5 pointer-events-none">
+               <Zap className="w-[220px] h-[220px] sm:w-[400px] sm:h-[400px] text-primary" />
             </div>
 
-            <div className="relative z-10 space-y-8">
-               <div className="text-xl md:text-2xl text-white font-light italic whitespace-pre-line group">
+            <div className="relative z-10 space-y-6 sm:space-y-8">
+               <div className="text-base sm:text-xl md:text-2xl text-white font-light italic whitespace-pre-line group">
                   {news.content}
                </div>
 

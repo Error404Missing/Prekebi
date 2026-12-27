@@ -191,10 +191,10 @@ export function TeamsClient({ teams }: { teams: Team[] }) {
                   </div>
                   <div className="space-y-4 text-center md:text-left">
                     <div className="flex flex-col md:flex-row items-center gap-4">
-                       <h2 className={`text-6xl md:text-7xl font-black italic tracking-tighter uppercase leading-none drop-shadow-2xl ${
+                       <h2 className={`text-3xl sm:text-6xl md:text-7xl font-black italic tracking-tighter uppercase leading-none drop-shadow-2xl break-words ${
                          selectedTeam.is_vip ? 'text-secondary text-glow' : 'text-white'
                        }`}>{selectedTeam.team_name}</h2>
-                       <Badge variant={selectedTeam.is_vip ? 'gold' : 'outline'} className="text-2xl font-black py-1 px-4 italic">
+                       <Badge variant={selectedTeam.is_vip ? 'gold' : 'outline'} className="text-base sm:text-2xl font-black py-1 px-3 sm:px-4 italic">
                          [{selectedTeam.team_tag}]
                        </Badge>
                     </div>
@@ -207,9 +207,9 @@ export function TeamsClient({ teams }: { teams: Team[] }) {
                 </div>
               </div>
 
-              <div className="p-10 lg:p-14 pt-10 space-y-16">
+              <div className="p-5 sm:p-10 lg:p-14 pt-6 sm:pt-10 space-y-8 sm:space-y-16">
                  {/* Commander Briefing */}
-                 <div className="grid md:grid-cols-5 gap-12">
+                 <div className="grid md:grid-cols-5 gap-6 sm:gap-12">
                     <div className="md:col-span-3 space-y-8">
                        <div className="flex items-center justify-between mb-4">
                           <h3 className="text-xs font-black text-white/20 uppercase tracking-[0.5em] italic">Operation_Manager_Brief</h3>
@@ -237,7 +237,7 @@ export function TeamsClient({ teams }: { teams: Team[] }) {
                                 <div className="space-y-4 flex-1 text-center md:text-left">
                                    <div className="space-y-1">
                                       <div className="text-xs font-black text-primary/60 uppercase tracking-widest italic leading-none">Commanding_Officer</div>
-                                      <div className="text-4xl font-black text-white uppercase italic tracking-tight">{selectedTeam.profiles?.username || 'ANONYMOUS'}</div>
+                                      <div className="text-2xl sm:text-4xl font-black text-white uppercase italic tracking-tight break-words">{selectedTeam.profiles?.username || 'ANONYMOUS'}</div>
                                    </div>
                                    <p className="text-base text-white/50 font-medium leading-relaxed italic max-w-xl">
                                       {selectedTeam.profiles?.bio || "ოპერატორის ბიოგრაფია ჯერჯერობით არ არის ხელმისაწვდომი. დაშიფრული მონაცემები."}

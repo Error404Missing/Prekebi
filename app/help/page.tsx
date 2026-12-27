@@ -43,16 +43,16 @@ export default function HelpPage() {
   ]
 
   return (
-    <div className="min-h-screen py-32 px-4">
+    <div className="min-h-screen pt-24 pb-32 sm:py-32 px-3.5 sm:px-4">
       <div className="container mx-auto max-w-5xl">
-        <div className="mb-20 text-center animate-reveal">
-           <div className="inline-flex items-center justify-center w-20 h-20 rounded-[2rem] glass border border-primary/20 mb-8">
-            <HelpCircle className="w-10 h-10 text-primary" />
+        <div className="mb-10 sm:mb-20 text-center animate-reveal">
+           <div className="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-[1.75rem] sm:rounded-[2rem] glass border border-primary/20 mb-5 sm:mb-8">
+            <HelpCircle className="w-8 h-8 sm:w-10 sm:h-10 text-primary" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-6 text-white tracking-tighter italic uppercase">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black mb-4 sm:mb-6 text-white tracking-tighter italic uppercase">
             Help <span className="text-primary tracking-normal">Center</span>
           </h1>
-          <p className="text-xl text-muted-foreground font-light max-w-2xl mx-auto">
+          <p className="text-sm sm:text-xl text-muted-foreground font-light max-w-2xl mx-auto">
             ხშირად დასმული შეკითხვები
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function HelpPage() {
           ))}
         </div>
 
-        <div className="glass-card p-12 lg:p-16 text-center animate-reveal relative overflow-hidden group">
+        <div className="glass-card p-6 sm:p-12 lg:p-16 text-center animate-reveal relative overflow-hidden group">
            <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
            <h2 className="text-3xl lg:text-4xl font-black text-white mb-6 italic tracking-tighter uppercase relative z-10">ჯერ კიდევ გაქვთ შეკითხვები?</h2>
            <p className="text-muted-foreground font-light italic mb-10 max-w-2xl mx-auto relative z-10">

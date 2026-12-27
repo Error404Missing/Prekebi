@@ -117,7 +117,7 @@ export function NotificationBell({ userId }: { userId: string }) {
 
       {/* Dropdown Panel */}
       {isOpen && (
-        <div className="absolute top-14 right-0 w-80 sm:w-96 ios-glass-sheet border border-white/15 rounded-3xl shadow-2xl shadow-black/60 z-[200] overflow-hidden animate-reveal">
+        <div className="fixed left-3 right-3 top-[calc(env(safe-area-inset-top,0px)+4.5rem)] sm:fixed-none sm:absolute sm:left-auto sm:top-14 sm:right-0 sm:w-96 ios-glass-sheet border border-white/15 rounded-3xl shadow-2xl shadow-black/60 z-[200] overflow-hidden animate-reveal">
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
             <div className="flex items-center gap-2">

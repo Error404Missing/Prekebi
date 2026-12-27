@@ -51,18 +51,18 @@ export default async function RoomInfoPage() {
   }
 
   return (
-    <div className="min-h-screen py-32 px-4 relative overflow-hidden bg-[#020204]">
+    <div className="min-h-screen pt-24 pb-32 sm:py-32 px-3.5 sm:px-4 relative overflow-hidden bg-[#020204]">
       {/* Background Decor */}
       <div className="fixed inset-0 bg-mesh opacity-30 -z-10" />
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 -z-10 animate-pulse-soft" />
+      <div className="absolute top-0 right-0 w-[360px] h-[360px] sm:w-[800px] sm:h-[800px] bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2 -z-10 animate-pulse-soft" />
       <div className="container mx-auto max-w-5xl relative">
-        <div className="mb-24 text-center animate-reveal">
-          <div className="relative inline-block mb-10">
-            <div className="w-24 h-24 rounded-[2.5rem] glass border border-primary/20 flex items-center justify-center relative group">
-              <Radio className="w-11 h-11 text-primary animate-pulse" />
+        <div className="mb-12 sm:mb-24 text-center animate-reveal">
+          <div className="relative inline-block mb-6 sm:mb-10">
+            <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-[1.75rem] sm:rounded-[2.5rem] glass border border-primary/20 flex items-center justify-center relative group">
+              <Radio className="w-8 h-8 sm:w-11 sm:h-11 text-primary animate-pulse" />
             </div>
           </div>
-          <h1 className="text-6xl md:text-8xl font-black mb-6 text-white tracking-tighter italic uppercase text-glow">
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-black mb-4 sm:mb-6 text-white tracking-tighter italic uppercase text-glow">
             Tactical <span className="text-primary opacity-80">Intel</span>
           </h1>
           <p className="text-xs text-muted-foreground font-black uppercase tracking-[0.5em] italic">Operation_Secure_Link</p>
@@ -83,14 +83,14 @@ export default async function RoomInfoPage() {
                     </div>
                   )}
 
-                  <div className={`p-8 md:p-10 border-b border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-6 ${isApproved ? 'bg-emerald-500/5' : 'bg-rose-500/[0.02]'}`}>
-                    <div className="flex items-center gap-6">
-                      <div className={`w-14 h-14 rounded-2xl flex items-center justify-center border-2 transition-all ${isApproved ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400' : 'bg-white/5 border-white/10 text-white/20'}`}>
-                        {isApproved ? <Activity className="w-7 h-7 animate-pulse" /> : <Lock className="w-7 h-7" />}
+                  <div className={`p-5 sm:p-8 md:p-10 border-b border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 ${isApproved ? 'bg-emerald-500/5' : 'bg-rose-500/[0.02]'}`}>
+                    <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0">
+                      <div className={`w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl flex items-center justify-center border-2 transition-all ${isApproved ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400' : 'bg-white/5 border-white/10 text-white/20'}`}>
+                        {isApproved ? <Activity className="w-6 h-6 sm:w-7 sm:h-7 animate-pulse" /> : <Lock className="w-6 h-6 sm:w-7 sm:h-7" />}
                       </div>
-                      <div>
-                        <div className="flex items-center gap-3 mb-1">
-                           <h2 className="text-3xl font-black text-white italic uppercase tracking-tighter leading-none">{schedule.title}</h2>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
+                           <h2 className="text-xl sm:text-3xl font-black text-white italic uppercase tracking-tighter leading-tight">{schedule.title}</h2>
                            {isApproved ? (
                               <Badge className="bg-emerald-500 text-white font-black text-[9px] px-3 py-1 rounded-sm italic animate-reveal">MATCH_READY_AUTHORIZED</Badge>
                            ) : (
@@ -105,7 +105,7 @@ export default async function RoomInfoPage() {
                     </div>
                   </div>
 
-                  <div className="p-8 lg:p-12">
+                  <div className="p-5 sm:p-8 lg:p-12">
                     {isApproved ? (
                       <div className="space-y-12">
                         {/* Status Message */}
@@ -125,13 +125,13 @@ export default async function RoomInfoPage() {
                            <div className="space-y-6">
                               <div className="text-[11px] font-black text-white/30 uppercase tracking-[0.4em] mb-4 italic">Mission_Briefing_Secure_Link</div>
                               
-                              <div className="glass-darker p-8 rounded-[2rem] border border-white/5 space-y-8 relative overflow-hidden group">
+                              <div className="glass-darker p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2rem] border border-white/5 space-y-6 sm:space-y-8 relative overflow-hidden group">
                                  <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 blur-[40px] rounded-full" />
                                  
-                                 <div className="flex items-center justify-between relative group">
-                                    <div>
-                                       <div className="text-[10px] font-black text-primary uppercase tracking-[0.3em] italic mb-3">Room_ID</div>
-                                       <div className="text-4xl font-black text-white italic tracking-tighter">
+                                 <div className="flex items-center justify-between gap-3 relative group">
+                                    <div className="min-w-0">
+                                       <div className="text-[10px] font-black text-primary uppercase tracking-[0.3em] italic mb-2 sm:mb-3">Room_ID</div>
+                                       <div className="text-2xl sm:text-4xl font-black text-white italic tracking-tighter break-all">
                                           {schedule.room_id || "NOT_ASSIGNED"}
                                        </div>
                                     </div>

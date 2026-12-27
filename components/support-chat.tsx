@@ -423,10 +423,10 @@ export function SupportChat() {
   }
 
   return (
-    <div className="fixed bottom-24 right-4 sm:bottom-8 sm:right-8 z-[1000]">
+    <div className="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+5.5rem)] right-3.5 sm:bottom-8 sm:right-8 z-[1000]">
       {/* Chat Window */}
       {isOpen && (
-        <div className="absolute bottom-16 sm:bottom-20 right-0 w-[calc(100vw-2rem)] max-w-[390px] sm:max-w-[450px] h-[540px] sm:h-[650px] ios-glass-sheet border border-white/15 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden animate-reveal">
+        <div className="fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom,0px)+9.75rem)] sm:inset-x-auto sm:absolute sm:bottom-20 sm:right-0 sm:w-[430px] h-[min(540px,calc(100dvh-13rem))] sm:h-[620px] ios-glass-sheet border border-white/15 rounded-[2rem] sm:rounded-[2.5rem] shadow-[0_20px_60px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden animate-reveal">
            {/* Header */}
            <div className="p-4 bg-gradient-to-r from-primary to-accent flex flex-col gap-4">
               <div className="flex items-center justify-between">
