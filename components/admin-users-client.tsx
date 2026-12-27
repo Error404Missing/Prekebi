@@ -229,7 +229,7 @@ export function AdminUsersClient({
 
       await supabase.from("notifications").insert({
         user_id: userId,
-        title: "VIP სტატუსი გააქტიურდა! 🌟",
+        title: "VIP სტატუსი გააქტიურდა",
         message: `გილოცავთ! თქვენ მოგენიჭათ VIP სტატუსი ${durationText}. ისიამოვნეთ პრივილეგიებით.`,
         type: "success"
       })
@@ -335,7 +335,7 @@ export function AdminUsersClient({
       // Send notification
       await supabase.from("notifications").insert({
         user_id: userId,
-        title: newRole === 'manager' ? "ადმინისტრაციამ მოგანიჭა მენეჯერის როლი შენი 🏆" : "მენეჯერის როლი გაუქმდა ❌",
+        title: newRole === 'manager' ? "ადმინისტრაციამ მოგანიჭა მენეჯერის როლი" : "მენეჯერის როლი გაუქმდა",
         message: newRole === 'manager'
           ? "თქვენ ახლა გაქვთ Room Info გვერდზე."
           : "ადმინისტრაციამ ჩამოართა თქვენს მენეჯერის როლი და Room Info-ზე წვდომა.",
@@ -383,7 +383,7 @@ export function AdminUsersClient({
       )
       await supabase.from("notifications").insert({
         user_id: userId,
-        title: amount > 0 ? "ბალანსი შეივსო 💰" : "ბალანსი შემცირდა 💸",
+        title: amount > 0 ? "ბალანსი შეივსო" : "ბალანსი შემცირდა",
         message: amount > 0 
           ? `თქვენს ბალანსს დაერიცხა ${amount} ლარი. მიმდინარე ბალანსი: ${newBalance}₾`
           : `თქვენი ბალანსიდან ჩამოიჭრა ${Math.abs(amount)} ლარი. მიმდინარე ბალანსი: ${newBalance}₾`,
@@ -642,10 +642,10 @@ export function AdminUsersClient({
                                     <SelectValue />
                                   </SelectTrigger>
                                   <SelectContent className="bg-zinc-950 border-white/10">
-                                    <SelectItem value="info">ℹ️ ინფო</SelectItem>
-                                    <SelectItem value="success">✅ წარმატება</SelectItem>
-                                    <SelectItem value="warning">⚠️ გაფრთხილება</SelectItem>
-                                    <SelectItem value="error">❌ შეცდომა</SelectItem>
+                                    <SelectItem value="info">ინფო</SelectItem>
+                                    <SelectItem value="success">წარმატება</SelectItem>
+                                    <SelectItem value="warning">გაფრთხილება</SelectItem>
+                                    <SelectItem value="error">შეცდომა</SelectItem>
                                   </SelectContent>
                                 </Select>
                               </div>
@@ -830,7 +830,7 @@ export function AdminUsersClient({
                           title={u.role === 'manager' ? 'Manager-ის როლის ჩამორთმევა' : 'Manager-ის როლის მინიჭება'}
                         >
                           {u.role === 'manager' ? (
-                            <><ShieldOff className="w-4 h-4 mr-2" />მენეჯერი ✕</>
+                            <><ShieldOff className="w-4 h-4 mr-2" />მენეჯერი</>
                           ) : (
                             <><Shield className="w-4 h-4 mr-2" />მენეჯერი</>
                           )}

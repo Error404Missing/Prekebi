@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, Download, Smartphone, Share, PlusSquare, ChevronDown } from "lucide-react"
+import { X, Download, Smartphone, Share, PlusSquare, ChevronDown, Zap, Bell, Maximize2, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 export function InstallPrompt() {
@@ -70,7 +70,7 @@ export function InstallPrompt() {
 
          {/* Modal */}
          <div data-swipe-ignore className="fixed bottom-0 left-0 right-0 z-[201] p-4 pb-safe sm:p-0 sm:flex sm:items-center sm:justify-center sm:inset-0">
-            <div className="w-full max-w-md mx-auto bg-[#0a0f1c] border border-white/10 rounded-3xl overflow-hidden shadow-2xl shadow-primary/10 animate-in slide-in-from-bottom-10 duration-500">
+            <div className="w-full max-w-md mx-auto ios-glass-card rounded-[2rem] overflow-hidden shadow-2xl shadow-primary/15 animate-in slide-in-from-bottom-10 duration-500">
                
                {/* Header with gradient */}
                <div className="relative p-8 pb-6 text-center overflow-hidden">
@@ -103,15 +103,18 @@ export function InstallPrompt() {
                   {/* Features */}
                   <div className="grid grid-cols-3 gap-3 mb-6">
                      {[
-                        { icon: "⚡", label: "სწრაფი" },
-                        { icon: "🔔", label: "შეტყობინებები" },
-                        { icon: "📱", label: "სრული ეკრანი" },
-                     ].map((f, i) => (
-                        <div key={i} className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-white/5 border border-white/5">
-                           <span className="text-xl">{f.icon}</span>
-                           <span className="text-[10px] font-bold text-white/60 uppercase tracking-wider">{f.label}</span>
-                        </div>
-                     ))}
+                        { icon: Zap, label: "სწრაფი", color: "text-amber-300" },
+                        { icon: Bell, label: "შეტყობინებები", color: "text-sky-300" },
+                        { icon: Maximize2, label: "სრული ეკრანი", color: "text-emerald-300" },
+                     ].map((f, i) => {
+                        const Icon = f.icon
+                        return (
+                           <div key={i} className="flex flex-col items-center gap-2 p-3 rounded-2xl ios-pill">
+                              <Icon className={`w-5 h-5 ${f.color}`} />
+                              <span className="text-[10px] font-bold text-white/75 uppercase tracking-wider">{f.label}</span>
+                           </div>
+                        )
+                     })}
                   </div>
 
                   {platform === "android" && (
@@ -145,7 +148,7 @@ export function InstallPrompt() {
                                     </div>
                                     <div>
                                        <p className="text-sm font-bold text-white">1. დააჭირე Share ღილაკს</p>
-                                       <p className="text-xs text-white/40">ქვემოთ Safari-ს ზოლში (📤)</p>
+                                       <p className="text-xs text-white/45">ქვემოთ Safari-ს ზოლში (Share)</p>
                                     </div>
                                  </div>
                                  <div className="flex items-center gap-4 p-3 rounded-xl bg-white/5">
@@ -158,8 +161,8 @@ export function InstallPrompt() {
                                     </div>
                                  </div>
                                  <div className="flex items-center gap-4 p-3 rounded-xl bg-white/5">
-                                    <div className="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
-                                       <span className="text-lg">✅</span>
+                                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/25 flex items-center justify-center shrink-0">
+                                       <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                                     </div>
                                     <div>
                                        <p className="text-sm font-bold text-white">3. დააჭირე "Add"</p>

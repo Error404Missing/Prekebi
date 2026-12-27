@@ -70,7 +70,7 @@ export default function AdminSettingsPage() {
           }, { onConflict: 'key' })
         if (error) throw error
       }
-      setToast({ message: "პარამეტრები წარმატებით შეინახა! ✅", type: 'success' })
+      setToast({ message: "პარამეტრები წარმატებით შეინახა!", type: 'success' })
       fetchSettings()
     } catch (error: any) {
       console.error("Error saving settings:", error)

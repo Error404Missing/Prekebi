@@ -6,7 +6,7 @@ import {
    User, Mail, Shield, Edit3, Camera,
    Award, Zap, Hash, MessageSquare,
    ChevronRight, Save, LogOut, ExternalLink, X,
-   AlertTriangle, CheckCircle2, Trash2, Instagram, Music2, Wallet,
+   AlertTriangle, CheckCircle2, XCircle, Clock, Trash2, Instagram, Music2, Wallet,
    Check, Ban, Crown, Loader2, Calendar, Info, MapPin, Users
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -565,16 +565,21 @@ export default function ProfilePage() {
                                        <div className="text-xl font-black text-white/20 italic tracking-widest mt-4">[{userTeam.team_tag}]</div>
                                     </div>
                                     <div className="flex flex-col items-end gap-2">
-                                       <Badge className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest italic border ${
+                                       <Badge className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest italic border flex items-center gap-1.5 ${
                                           userTeam.status === 'approved' ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' :
                                           userTeam.status === 'rejected' ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' :
                                           userTeam.status === 'blocked' ? 'bg-red-600/20 text-red-500 border-red-600/30' :
                                           'bg-amber-500/20 text-amber-400 border-amber-500/30'
                                        }`}>
-                                          {userTeam.status === 'approved' ? '✅ დადასტურებულია' :
-                                           userTeam.status === 'rejected' ? '❌ უარყოფილია' :
-                                           userTeam.status === 'blocked' ? '⛔ დაბლოკილია' :
-                                           '⏳ განხილვაშია'}
+                                          {userTeam.status === 'approved' ? (
+                                             <><CheckCircle2 className="w-3.5 h-3.5" /> დადასტურებულია</>
+                                          ) : userTeam.status === 'rejected' ? (
+                                             <><XCircle className="w-3.5 h-3.5" /> უარყოფილია</>
+                                          ) : userTeam.status === 'blocked' ? (
+                                             <><Ban className="w-3.5 h-3.5" /> დაბლოკილია</>
+                                          ) : (
+                                             <><Clock className="w-3.5 h-3.5" /> განხილვაშია</>
+                                          )}
                                        </Badge>
                                        {userTeam.slot_number && (
                                           <div className="text-xs font-black text-emerald-400 italic">

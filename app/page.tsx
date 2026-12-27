@@ -47,7 +47,7 @@ export default function HomePage() {
       toast.info("თქვენ უკვე გავლილი გაქვთ ავტორიზაცია. გადადით განრიგში და აირჩიეთ პრეკი!", {
         duration: 4000,
         action: {
-          label: "განრიგი ➔",
+          label: "განრიგი",
           onClick: () => router.push("/schedule")
         },
       })
@@ -104,7 +104,7 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base sm:text-xl md:text-2xl text-slate-300/90 mb-8 sm:mb-12 max-w-2xl mx-auto leading-relaxed font-light italic px-2">
-              გადადი შემდეგ დონეზე. შემოუერთდი საქართველოს ყველაზე ელიტურ PUBG პლატფორმას და იბრძოლე ჩემპიონობისთვის! 🏆🔥
+              გადადი შემდეგ დონეზე. შემოუერთდი საქართველოს ყველაზე ელიტურ PUBG პლატფორმას და იბრძოლე ჩემპიონობისთვის!
             </p>
 
             {/* Hero CTAs */}

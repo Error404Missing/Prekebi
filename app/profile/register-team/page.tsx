@@ -235,7 +235,7 @@ function RegisterTeamContent() {
           await supabase.from("notifications").insert(
             admins.map(a => ({
               user_id: a.id,
-              title: "ახალი თამაშის მოთხოვნა 🎮",
+              title: "ახალი თამაშის მოთხოვნა",
               message: `გუნდმა '${formData.teamName}' გამოგზავნა თამაშის მოთხოვნა.`,
               type: "info",
               is_read: false,
@@ -247,7 +247,7 @@ function RegisterTeamContent() {
       // 5. Notify the user
       await supabase.from("notifications").insert({
         user_id: user.id,
-        title: "მოთხოვნა გაგზავნილია ⚔️",
+        title: "მოთხოვნა გაგზავნილია",
         message: `თქვენი გუნდი "${formData.teamName}" რეგისტრირებულია და ადმინისტრაციის განხილვაშია.`,
         type: "info",
       })

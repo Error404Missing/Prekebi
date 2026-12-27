@@ -163,7 +163,7 @@ export default async function AdminPage() {
                  </Badge>
               </div>
               <p className="text-slate-400 font-light tracking-wider text-sm sm:text-base italic">
-                სრული ადმინისტრაციული კონტროლი PUBG Arena-ს სისტემაზე 🛠️
+                სრული ადმინისტრაციული კონტროლი PUBG Arena-ს სისტემაზე
               </p>
             </div>
           </div>
@@ -228,7 +228,7 @@ export default async function AdminPage() {
                </div>
             </div>
             <Button asChild className="btn-gold h-14 px-8 text-xs font-black uppercase tracking-widest italic rounded-2xl">
-               <Link href="/admin/settings">კონფიგურაცია ➔</Link>
+               <Link href="/admin/settings">კონფიგურაცია</Link>
             </Button>
         </div>
       </div>

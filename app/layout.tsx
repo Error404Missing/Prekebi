@@ -60,12 +60,16 @@ export default function RootLayout({
       </head>
       <body className={`font-sans antialiased bg-background min-h-[100dvh] relative overflow-x-hidden selection:bg-primary/30 selection:text-white`}>
         <div className="fixed inset-0 bg-mesh -z-20 opacity-50 pointer-events-none" />
-        {/* ambient app glow behind everything (iOS/Android both) */}
+        {/* ambient aurora light field refracted by Liquid Glass surfaces */}
         <div className="fixed inset-0 -z-20 pointer-events-none overflow-hidden">
-          <div className="aurora-layer absolute -top-32 -left-24 w-[70vw] h-[70vw] max-w-[520px] max-h-[520px] rounded-full bg-primary/20 blur-[110px]" />
+          <div className="aurora-layer absolute -top-36 -left-24 w-[78vw] h-[78vw] max-w-[560px] max-h-[560px] rounded-full bg-sky-500/24 blur-[120px]" />
           <div
-            className="aurora-layer absolute top-1/3 -right-28 w-[65vw] h-[65vw] max-w-[480px] max-h-[480px] rounded-full bg-accent/15 blur-[120px]"
+            className="aurora-layer absolute top-[28%] -right-28 w-[72vw] h-[72vw] max-w-[520px] max-h-[520px] rounded-full bg-indigo-500/20 blur-[130px]"
             style={{ animationDelay: "-6s" }}
+          />
+          <div
+            className="aurora-layer absolute -bottom-24 left-[18%] w-[64vw] h-[64vw] max-w-[460px] max-h-[460px] rounded-full bg-cyan-500/14 blur-[130px]"
+            style={{ animationDelay: "-11s" }}
           />
         </div>
         <UserActivity />

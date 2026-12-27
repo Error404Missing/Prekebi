@@ -239,7 +239,7 @@ export default function AdminTeamsPage() {
       if (isApproved || isRejected || isBlocked) {
         await supabase.from("notifications").insert({
           user_id: teamData.leader_id,
-          title: isApproved ? "თამაში დადასტურდა! ✅" : isBlocked ? "თამაში დაიბლოკა 🚫" : "თამაში უარყოფილია ❌",
+          title: isApproved ? "თამაში დადასტურდა" : isBlocked ? "თამაში დაიბლოკა" : "თამაში უარყოფილია",
           message: isApproved
             ? `თქვენი მოთხოვნა პრეკზე თამაშზე დადასტურდა. დაელოდეთ Team List-ს, რომელსაც ნახავთ გუნდების სექციაში.`
             : isBlocked ? `თქვენი გუნდის "${teamData.team_name}" მოთხოვნა დაბლოკილია ადმინისტრაციის მიერ. მიზეზი: ${banReason || 'წესების დარღვევა'}. ვადა: ${banUntil ? new Date(banUntil).toLocaleString('ka-GE') : 'სამუდამოდ'}`
@@ -376,7 +376,7 @@ export default function AdminTeamsPage() {
         // Send notification
         await supabase.from("notifications").insert({
           user_id: teamData.leader_id,
-          title: "თქვენი გუნდი წაიშალა ❌",
+          title: "თქვენი გუნდი წაიშალა",
           message: `ადმინისტრაციამ წაშალა თქვენი გუნდი "${teamData.team_name}". როიმ შეგიძლიათ ახალი გუნდის აგება.`,
           type: "error",
         })

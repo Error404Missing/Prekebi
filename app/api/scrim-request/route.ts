@@ -277,7 +277,7 @@ async function notifyAdminsViaServiceRole(teamName: string) {
 
     const notifications = admins.map((a) => ({
       user_id: a.id,
-      title: "ახალი თამაშის მოთხოვნა 🎮",
+      title: "ახალი თამაშის მოთხოვნა",
       message: `გუნდმა '${teamName}' გამოგზავნა თამაშის მოთხოვნა.`,
       type: "info",
       is_read: false,

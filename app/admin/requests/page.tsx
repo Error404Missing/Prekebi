@@ -96,7 +96,7 @@ export default async function AdminRequestsPage() {
                 GAME <span className="text-emerald-400">REQUESTS</span>
               </h1>
               <p className="text-slate-400 font-light tracking-wider text-sm sm:text-base mt-2 italic">
-                თამაშის მოთხოვნებისა და სლოტების დადასტურება 🎮
+                თამაშის მოთხოვნებისა და სლოტების დადასტურება
               </p>
             </div>
           </div>

@@ -143,7 +143,7 @@ export function AdminRequestActions({ requestId, teamId: initialTeamId }: AdminR
         const slotMsg = slotNumber && isApproved ? ` სლოტი: #${slotNumber}` : ""
         const { error: notificationError } = await supabase.from("notifications").insert({
           user_id: teamData.leader_id,
-          title: isApproved ? "გუნდი დადასტურდა ✅" : "გუნდი უარყოფილდა ❌",
+          title: isApproved ? "გუნდი დადასტურდა" : "გუნდი უარყოფილდა",
           message: isApproved
             ? `თქვენი გუნდი "${teamData.team_name}" დადასტურდა!${slotMsg} ახლა შეგიძლიათ "Room Info" ნავიგაციაში ნახოთ.`
             : `სამწუხაროდ, თქვენი გუნდის "${teamData.team_name}" მოთხოვნა უარყოფილიკია ადმინისტრაციის მიერ.`,

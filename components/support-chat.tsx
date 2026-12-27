@@ -278,7 +278,7 @@ export function SupportChat() {
           if (admins && admins.length > 0) {
             const notifications = admins.map(admin => ({
               user_id: admin.id,
-              title: "დახმარება საჭიროა ⚠️",
+              title: "დახმარება საჭიროა",
               message: `${currentUsername}-ს დახმარება სჭირდება მხარდაჭერის ჩატში`,
               type: "info",
               is_read: false
@@ -644,13 +644,13 @@ export function SupportChat() {
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-16 h-16 rounded-[1.5rem] flex items-center justify-center transition-all duration-500 shadow-2xl relative ${
-          isOpen 
-            ? 'bg-white text-black rotate-90' 
-            : 'bg-primary text-white hover:scale-110 active:scale-95'
+        className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center transition-all duration-300 relative active:scale-95 ${
+          isOpen
+            ? 'bg-white text-black rotate-90 shadow-[0_12px_36px_rgba(255,255,255,0.28)]'
+            : 'ios-glass-dock text-white hover:scale-105'
         }`}
       >
-        {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-8 h-8" />}
+        {isOpen ? <X className="w-6 h-6" /> : <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7" />}
         {!isOpen && unreadCount > 0 && (
           <div className="absolute -top-1 -right-1 w-7 h-7 bg-rose-500 text-white text-[10px] font-black rounded-full flex items-center justify-center border-4 border-background animate-bounce shadow-lg">
             +{unreadCount}

@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { 
   Menu, X, KeyRound, Users, Shield, LogOut, Wallet, Plus, Home, 
   Calendar, Trophy, Gift, Zap, Newspaper, FileText, 
-  Phone, Ban, Sparkles, Crown, ChevronRight, LayoutGrid, Flame
+  Phone, Ban, Sparkles, Crown, ChevronRight, LayoutGrid, Flame, Gamepad2, Info
 } from "lucide-react"
 import { useState, useEffect, useRef, type TouchEvent as ReactTouchEvent } from "react"
 import { createClient } from "@/lib/supabase/client"
@@ -371,20 +371,20 @@ export function Navigation() {
       {/* 3. MOBILE FLOATING iOS BOTTOM TAB BAR DOCK (< xl)              */}
       {/* ============================================================== */}
       <nav className="xl:hidden fixed app-dock left-1/2 -translate-x-1/2 z-[85] w-[94%] max-w-md">
-        <div data-swipe-ignore className="ios-glass-dock rounded-[2.1rem] p-1.5 shadow-[0_18px_50px_rgba(0,0,0,0.9)] relative grid grid-cols-5 items-center">
-          {/* Sliding active pill — springs between tabs */}
+        <div data-swipe-ignore className="ios-glass-dock rounded-full p-1.5 relative grid grid-cols-5 items-center">
+          {/* Sliding liquid glass lens pill — springs between tabs */}
           <div
             aria-hidden
-            className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 rounded-[1.65rem] border border-white/15"
+            className="pointer-events-none absolute top-1.5 bottom-1.5 left-1.5 rounded-full border border-white/25"
             style={{
               width: "calc((100% - 0.75rem) / 5)",
               transform: `translateX(${Math.max(activeTabIndex, 0) * 100}%)`,
               opacity: activeTabIndex < 0 ? 0 : 1,
               background: pillGradient,
-              boxShadow: "inset 0 1px 0 rgba(255,255,255,0.28), 0 8px 22px -10px rgba(59,130,246,0.85)",
+              boxShadow: "inset 0 1.25px 0.5px rgba(255,255,255,0.42), inset 0 -1px 0 rgba(255,255,255,0.12), 0 8px 24px -10px rgba(59,130,246,0.65)",
               transitionProperty: "transform, opacity, background",
               transitionDuration: "0.5s",
-              transitionTimingFunction: "cubic-bezier(0.34, 1.42, 0.5, 1)",
+              transitionTimingFunction: "cubic-bezier(0.32, 0.72, 0, 1)",
             }}
           />
           {bottomTabs.map((tab) => {
@@ -400,7 +400,7 @@ export function Navigation() {
                 prefetch={true}
                 onClick={() => haptics.tap()}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[1.65rem] ios-touch ${
+                className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full ios-touch ${
                   isActive
                     ? tab.isSpecial
                       ? "text-amber-200"
@@ -431,7 +431,7 @@ export function Navigation() {
               haptics.tap()
               setIsDrawerOpen(!isDrawerOpen)
             }}
-            className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-[1.65rem] ios-touch ${
+            className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full ios-touch ${
               isDrawerOpen ? "text-white" : "text-slate-400/90"
             }`}
             aria-label="მენიუს გახსნა"
@@ -509,8 +509,16 @@ export function Navigation() {
                       <div className="text-xs font-black text-white truncate max-w-[170px]">
                         {user.email || "PUBG Player"}
                       </div>
-                      <div className="text-[10px] text-primary uppercase font-bold tracking-wider">
-                        {isOwner ? "👑 მფლობელი" : isAdmin ? "🛡️ ადმინისტრატორი" : userRole === "manager" ? "⚡ მენეჯერი" : "🎮 მოთამაშე"}
+                      <div className="text-[10px] text-primary uppercase font-bold tracking-wider flex items-center gap-1 mt-0.5">
+                        {isOwner ? (
+                          <><Crown className="w-3 h-3 text-amber-400" /> მფლობელი</>
+                        ) : isAdmin ? (
+                          <><Shield className="w-3 h-3 text-sky-400" /> ადმინისტრატორი</>
+                        ) : userRole === "manager" ? (
+                          <><Zap className="w-3 h-3 text-yellow-400" /> მენეჯერი</>
+                        ) : (
+                          <><Gamepad2 className="w-3 h-3 text-emerald-400" /> მოთამაშე</>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -573,8 +581,8 @@ export function Navigation() {
             )}
 
             {/* Esports & Tournament Group */}
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest italic mb-2 mt-2">
-              🏆 ტურნირები და სერვისები
+            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 mt-2 flex items-center gap-1.5">
+              <Trophy className="w-3.5 h-3.5 text-amber-400" /> ტურნირები და სერვისები
             </div>
             <div className="grid grid-cols-2 gap-2 mb-4">
               {[
@@ -606,8 +614,8 @@ export function Navigation() {
             </div>
 
             {/* Community & Rules Group */}
-            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest italic mb-2">
-              ℹ️ წესები და მხარდაჭერა
+            <div className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center gap-1.5">
+              <Info className="w-3.5 h-3.5 text-sky-400" /> წესები და მხარდაჭერა
             </div>
             <div className="grid grid-cols-2 gap-2 mb-5">
               {[

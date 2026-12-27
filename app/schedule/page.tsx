@@ -85,7 +85,7 @@ export default async function SchedulePage() {
             მატჩების <span className="text-gradient-cyan">განრიგი</span>
           </h1>
           <p className="text-sm sm:text-xl text-slate-400 font-light max-w-2xl mx-auto italic px-2">
-            დაგეგმილი scrim მატჩები, ტურნირები და ოთახების სლოტები 🏆
+            დაგეგმილი scrim მატჩები, ტურნირები და ოთახების სლოტები
           </p>
         </div>
 
